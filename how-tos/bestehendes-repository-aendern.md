@@ -33,7 +33,28 @@ sbx port publish meine-aenderung 127.0.0.1:5173:5173
 
 Gib Pi Ziel und Akzeptanzkriterien. Ergänze den Arbeitsauftrag zum Beispiel so:
 
-> Erstelle `feat/meine-aenderung` auf Basis von `main`. Setze nur die beschriebene Änderung um, aktualisiere die betroffene Dokumentation und führe die relevanten Prüfungen aus. Committe die Änderung in der Sandbox und nenne die gelaufenen Prüfungen und offenen Punkte. Pushe nicht nach GitHub.
+> Erstelle `feat/meine-aenderung` auf Basis von `main`. Setze nur die beschriebene Änderung um, aktualisiere die betroffene Dokumentation und führe die relevanten Prüfungen aus. Nenne die gelaufenen Prüfungen und offenen Punkte. Pushe nicht nach GitHub.
+
+### In der Sandbox committen
+
+Bleib in der laufenden Pi-Sitzung. Du kannst Pi den Commit überlassen oder Git selbst ausführen.
+
+**Pi beauftragen:**
+
+> Prüfe `git status` und den Diff. Nimm nur die Dateien für diese Änderung in den Commit auf und committe sie auf `feat/meine-aenderung`. Nenne mir den Branch und den Commit-Hash. Pushe nicht nach GitHub.
+
+**Selbst committen:** Gib die folgenden Zeilen einzeln in Pi ein. Mit `!` führst du den Befehl direkt in der Sandbox aus, statt ihn als Auftrag ans Modell zu schicken. Prüfe mit `git status`, ob du auf `feat/meine-aenderung` bist. Ersetze `pfad/zur/datei` durch den tatsächlichen Pfad und prüfe vor dem Commit mit `git diff --cached`, ob nur die gewünschten Änderungen vorgemerkt sind.
+
+```text
+!git status
+!git diff
+!git add -- pfad/zur/datei
+!git diff --cached
+!git commit -m "Änderung kurz beschreiben"
+!git log -1 --oneline
+```
+
+Der Commit liegt zunächst nur im Sandbox-Klon. Übernimm ihn im nächsten Schritt auf den Host.
 
 ## 4. Ergebnis auf den Host holen und prüfen
 
