@@ -5,3 +5,7 @@ How-tos für einzelne Arbeitsschritte im persönlichen Entwicklungsworkflow mit 
 Agenten arbeiten in `sbx`: standardmäßig mit `--clone`, im Direct-Modus nur für kurzlebige Projekte und Experimente. Der Anwender prüft und validiert die Ergebnisse in VS Code und pusht sie anschließend selbst nach GitHub.
 
 Die [Projektanweisungen für Agenten](./AGENTS.md) halten diesen Arbeitsablauf für Pi und GitHub Copilot fest. Dort stehen auch die [offiziellen Online-Dokumentationen für `sbx` und Pi](./AGENTS.md#offizielle-online-dokumentation-für-agenten) als direkt lesbare Markdown-Quellen.
+
+## How-tos
+
+- [Ein bestehendes Repository mit Pi ändern](./how-tos/bestehendes-repository-aendern.md)

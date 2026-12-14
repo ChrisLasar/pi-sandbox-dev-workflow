@@ -1,0 +1,13 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Python development
+
+capabilities:
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - command: [apt-get, update]
+          user: "0"
+        - command: [apt-get, install, -y, --no-install-recommends, python3, python3-venv]
+          user: "0"
