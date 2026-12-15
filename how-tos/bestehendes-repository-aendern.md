@@ -37,6 +37,12 @@ Die Kit-Konfiguration wird beim Erstellen der Sandbox übernommen. Für eine bes
 
 Das offizielle Pi-Kit liefert Pi, Node.js und npm. Das lokale Python-Mixin ergänzt Python 3 und `venv` aus Debian. TypeScript, Frameworks und Testwerkzeuge bleiben Projektabhängigkeiten. Halte dich an die Versionen und Lockfiles des jeweiligen Projekts (z. B. `npm ci` mit npm-Lockfile und `python3 -m venv .venv` für eine Python-Umgebung).
 
+### Hinweis für Apple Silicon (z. B. MacBook Air M1 mit 16 GB RAM)
+
+- [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/install/) benötigt auf dem Mac Apple Silicon und macOS 14 oder neuer, aber kein Docker Desktop. Das OpenRouter-Modell läuft remote; auf dem Mac brauchen vor allem die Sandbox, VS Code und Builds oder Tests Ressourcen.
+- Starte mit einer Sandbox im Clone-Modus und den Standardwerten. Bleibt der Speicherdruck in der macOS-Aktivitätsanzeige länger gelb oder rot, stoppe zuerst ungenutzte Sandboxes. Falls nötig, probiere bei einer neuen Sandbox für leichte Projekte testweise `sandboxOptions.memory: 4g` und `sandboxOptions.cpus: 4` in einer [lokalen Override-Datei](https://docs.docker.com/ai/sandboxes/configuration/environment-files/#combine-team-defaults-and-personal-settings) statt in der gemeinsamen Konfiguration.
+- Achte bei nativen Abhängigkeiten auf `linux/arm64`. Installiere Node- und Python-Abhängigkeiten in der Sandbox, statt `node_modules` oder `.venv` vom Mac zu übernehmen.
+
 ### Optional: Web-Vorschau öffnen
 
 Starte den Dev-Server in der Sandbox so, dass er auf `0.0.0.0` lauscht, etwa mit `npm run dev -- --host 0.0.0.0` bei Vite. Gib den Port bei laufender Sandbox auf dem Host frei:
