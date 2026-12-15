@@ -8,7 +8,7 @@ Halte das Setup möglichst einfach: Bevorzuge wenige Voraussetzungen und kurze, 
 
 ## Arbeitsablauf
 
-1. Agentische Arbeit läuft in einer `sbx`-Sandbox. Verwende für reguläre Projektarbeit den `--clone`-Modus. Der Direct-Modus ist nur für temporäre, kurzlebige Projekte oder Experimente vorgesehen.
+1. Der dokumentierte `sbx`-Workflow ist dafür gedacht, dass der Entwickler Pi ausdrücklich in der Sandbox startet und interaktiv in der Pi-Shell arbeitet. In diesem Workflow ist `--clone` für reguläre Projektarbeit vorgesehen; der Direct-Modus ist nur für kurzlebige Projekte oder Experimente gedacht. Änderungen an diesem Repository dürfen direkt im vorhandenen Arbeitsbaum erfolgen. Lege dafür nicht eigens eine `sbx`-Sandbox an, sofern der Anwender das nicht ausdrücklich verlangt.
 2. Bereite Änderungen so vor, dass der Anwender sie in VS Code prüfen und validieren kann. Gib an, welche Prüfungen gelaufen sind und was noch offen ist.
 3. Der Anwender validiert die Ergebnisse in VS Code und pusht sie anschließend selbst nach GitHub. Agenten übernehmen den Push nicht.
 
