@@ -2,20 +2,38 @@
 
 Pi arbeitet in einer lokalen `sbx`-Sandbox im Clone-Modus. Der lokale Arbeitsbaum bleibt unverändert, bis du die Ergebnisse über Git übernimmst. Du prüfst die Änderung in VS Code und pushst sie selbst nach GitHub.
 
+## Einmalig pro Rechner: `sbx` und OpenRouter einrichten
+
+Wenn Pi auf diesem Rechner bereits über OpenRouter funktioniert, überspringe diesen Abschnitt.
+
+1. Installiere Git und [Docker Sandboxes (`sbx`)](https://docs.docker.com/ai/sandboxes/install/) auf dem Host. Melde dich dort mit `sbx login` bei Docker an. Pi selbst musst du auf dem Host nicht installieren.
+2. Erstelle unter [OpenRouter → API Keys](https://openrouter.ai/settings/keys) einen API-Schlüssel für den neuen Rechner und lege bei Bedarf ein Ausgabenlimit fest.
+3. Hinterlege den Schlüssel **auf dem Host**. Das hier verwendete Pi-Kit deklariert OpenRouter nicht als Anbieter für die Zugangsdaten des `sbx`-Proxys. Verwende deshalb ein [benutzerdefiniertes `sbx`-Secret](https://docs.docker.com/reference/cli/sbx/secret/set-custom/):
+
+   ```bash
+   sbx secret set-custom --host openrouter.ai --env OPENROUTER_API_KEY --header Authorization
+   ```
+
+   Gib den Schlüssel erst an der interaktiven Eingabeaufforderung ein. Das Secret steht standardmäßig allen lokalen Sandboxes zur Verfügung, ist aber an `openrouter.ai` gebunden. In der Sandbox erhält Pi nur einen Platzhalter; der Proxy ersetzt ihn im `Authorization`-Header. Hinterlege den echten Schlüssel weder in Pi noch in der Projektkonfiguration.
+
 ## 1. Ausgangsstand vorbereiten
 
 Öffne ein Terminal im Stamm des lokalen Git-Repositorys. Prüfe mit `git status`, ob du auf dem gewünschten Basisbranch bist, und aktualisiere ihn bei Bedarf. Im Beispiel heißt er `main`. Nicht committe Änderungen werden nicht in den Sandbox-Klon übernommen. Wenn Pi sie als Grundlage braucht, committe sie vorher auf dem Basisbranch.
 
 ## 2. Sandbox anlegen und Pi starten
 
-Kopiere für ein anderes Projekt die [`sbxenv.yaml`](../sbxenv.yaml) und den Ordner [`sandbox/python`](../sandbox/python) in dessen Repository-Stamm. Starte auf dem Host aus diesem Stamm (getestet mit `sbx` v0.56.0):
+Kopiere für ein anderes Projekt die [`sbxenv.yaml`](../sbxenv.yaml) und den Ordner [`sandbox`](../sandbox) in dessen Repository-Stamm. Führe die folgenden Befehle auf dem Host aus diesem Stamm aus:
 
 ```bash
 sbx env plan --name meine-aenderung .
 sbx env run --name meine-aenderung .
 ```
 
-Prüfe den Plan vor der Freigabe: Er muss `clone: true` anzeigen. `sbx env run` startet Pi direkt. Falls noch kein Modellanbieter eingerichtet ist, melde dich mit `/login` in Pi an. Lege keine Zugangsdaten in der Konfiguration ab.
+Prüfe den Plan vor der Freigabe: Er muss `clone: true` anzeigen. Das [OpenRouter-Mixin](../sandbox/openrouter/openrouter.yaml) erlaubt der Sandbox zur Laufzeit den Zugriff auf `openrouter.ai:443`. Eine manuelle Freigabe per `sbx policy allow` ist nicht nötig.
+
+Die Kit-Konfiguration wird beim Erstellen der Sandbox übernommen. Für eine bestehende Sandbox verwende entweder einen neuen Namen oder hole zuerst alle benötigten Commits auf den Host und erstelle die Sandbox danach neu (siehe Schritt 4).
+
+`sbx env run` startet Pi direkt. Wähle in Pi mit `/model` ein Modell **unter dem Anbieter `openrouter`** aus. Wenn der Schlüssel auf dem Host hinterlegt ist, brauchst du in Pi kein `/login`. Prüfe die Verbindung mit einem kurzen Prompt ohne Projektinhalte, etwa „Antworte nur mit OK.“
 
 Das offizielle Pi-Kit liefert Pi, Node.js und npm. Das lokale Python-Mixin ergänzt Python 3 und `venv` aus Debian. TypeScript, Frameworks und Testwerkzeuge bleiben Projektabhängigkeiten. Halte dich an die Versionen und Lockfiles des jeweiligen Projekts (z. B. `npm ci` mit npm-Lockfile und `python3 -m venv .venv` für eine Python-Umgebung).
 
