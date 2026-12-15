@@ -6,3 +6,4 @@ workspace:
 kits:
   - docker.io/sbx/pi@sha256:101f2c61615b80e50880fa1bc909d5b42180f5d26bee8d549c6ec21e7ddc2230
   - ./sandbox/python
+  - ./sandbox/openrouter
