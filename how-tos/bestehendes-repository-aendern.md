@@ -23,6 +23,13 @@ Wenn Pi auf diesem Rechner bereits über OpenRouter funktioniert, überspringe d
    ```
 
    `sbx env` lädt `~/.sbxenv.yaml` automatisch, wenn du keinen Pfad angibst. Die Kits referenziert die globale Konfiguration über `${{ env.fileDir }}/.sbx-kits/...`; `env.fileDir` ist das Verzeichnis der Datei, also dein Home-Verzeichnis. Deshalb müssen die Symlinks dort liegen und dürfen nicht durch Kopien ersetzt werden. Änderungen an `sbxenv.global.yaml` oder den Kits wirken so sofort in allen Projekten.
+5. Erlaube der Sandbox, Text in die Host-Zwischenablage zu schreiben. Ohne diese Einstellung schlägt Pis `/copy` mit `Clipboard unavailable: install wl-clipboard ...` fehl, und auch das Kopieren per Mausauswahl in Pi funktioniert nicht:
+
+   ```bash
+   sbx settings set clipboard.textCopy true
+   ```
+
+   Die Einstellung gilt für alle lokalen Sandboxes und auch für bereits laufende Sandboxes. Sie erlaubt Prozessen in der Sandbox, den Text der Host-Zwischenablage zu ersetzen; prüfe den Inhalt vor dem Einfügen, wenn du nicht vertrauenswürdigen Code ausführst. Für die native Terminalauswahl in Ghostty kannst du zusätzlich `Shift` beim Markieren gedrückt halten.
 
 ## 1. Ausgangsstand vorbereiten
 
