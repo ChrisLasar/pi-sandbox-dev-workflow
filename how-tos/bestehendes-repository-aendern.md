@@ -45,7 +45,7 @@ Die Kit-Konfiguration wird beim Erstellen der Sandbox übernommen. Für eine bes
 
 `sbx env run` startet Pi direkt. Wähle in Pi mit `/model` ein Modell **unter dem Anbieter `openrouter`** aus. Wenn der Schlüssel auf dem Host hinterlegt ist, brauchst du in Pi kein `/login`. Prüfe die Verbindung mit einem kurzen Prompt ohne Projektinhalte, etwa „Antworte nur mit OK.“
 
-Das offizielle Pi-Kit liefert Pi, Node.js und npm. Das lokale Python-Mixin ergänzt Python 3 und `venv` aus Debian. TypeScript, Frameworks und Testwerkzeuge bleiben Projektabhängigkeiten. Halte dich an die Versionen und Lockfiles des jeweiligen Projekts (z. B. `npm ci` mit npm-Lockfile und `python3 -m venv .venv` für eine Python-Umgebung).
+Das offizielle Pi-Kit liefert Pi, Node.js und npm. Das Mixin `sbx/pi-sessions:latest` bindet Pi-Sitzungen, Erweiterungen, Skills, Prompts und Themes an das Host-Verzeichnis, sodass sie beim Entfernen der Sandbox erhalten bleiben. Das lokale Python-Mixin ergänzt Python 3 und `venv` aus Debian. TypeScript, Frameworks und Testwerkzeuge bleiben Projektabhängigkeiten. Halte dich an die Versionen und Lockfiles des jeweiligen Projekts (z. B. `npm ci` mit npm-Lockfile und `python3 -m venv .venv` für eine Python-Umgebung).
 
 ### Hinweis für Apple Silicon (z. B. MacBook Air M1 mit 16 GB RAM)
 
