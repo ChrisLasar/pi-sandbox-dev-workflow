@@ -14,7 +14,7 @@ Wenn Pi auf diesem Rechner bereits über OpenRouter funktioniert, überspringe d
    sbx secret set-custom --host openrouter.ai --env OPENROUTER_API_KEY --header Authorization
    ```
 
-   Gib den Schlüssel erst an der interaktiven Eingabeaufforderung ein. Das Secret steht standardmäßig allen lokalen Sandboxes zur Verfügung, ist aber an `openrouter.ai` gebunden. In der Sandbox erhält Pi nur einen Platzhalter; der Proxy ersetzt ihn im `Authorization`-Header. Hinterlege den echten Schlüssel weder in Pi noch in der Projektkonfiguration.
+   Gib den Schlüssel erst an der interaktiven Eingabeaufforderung ein. Das Secret steht standardmäßig allen lokalen Sandboxes zur Verfügung, ist aber an `openrouter.ai` gebunden. In der Sandbox erhält Pi nur einen Platzhalter; der Proxy ersetzt ihn im `Authorization`-Header. Hinterlege den echten Schlüssel weder in Pi noch in der Projektkonfiguration. Das Secret wird beim Erstellen der Sandbox übernommen: Eine bereits vorhandene Sandbox muss neu angelegt werden, damit sie die Umgebungsvariable `OPENROUTER_API_KEY` mit dem Platzhalter erhält.
 4. Richte die globale Sandbox-Konfiguration ein. Klone dieses Repository an einen festen Ort, etwa nach `~/dev/pi-sandbox-dev-workflow`, und verlinke die globale Konfiguration sowie die Kits in dein Home-Verzeichnis:
 
    ```bash
