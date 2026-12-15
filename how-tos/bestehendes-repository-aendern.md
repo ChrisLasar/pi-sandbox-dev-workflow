@@ -15,6 +15,14 @@ Wenn Pi auf diesem Rechner bereits über OpenRouter funktioniert, überspringe d
    ```
 
    Gib den Schlüssel erst an der interaktiven Eingabeaufforderung ein. Das Secret steht standardmäßig allen lokalen Sandboxes zur Verfügung, ist aber an `openrouter.ai` gebunden. In der Sandbox erhält Pi nur einen Platzhalter; der Proxy ersetzt ihn im `Authorization`-Header. Hinterlege den echten Schlüssel weder in Pi noch in der Projektkonfiguration.
+4. Richte die globale Sandbox-Konfiguration ein. Klone dieses Repository an einen festen Ort, etwa nach `~/dev/pi-sandbox-dev-workflow`, und verlinke die globale Konfiguration sowie die Kits in dein Home-Verzeichnis:
+
+   ```bash
+   ln -s ~/dev/pi-sandbox-dev-workflow/sbxenv.global.yaml ~/.sbxenv.yaml
+   ln -s ~/dev/pi-sandbox-dev-workflow/sandbox ~/.sbx-kits
+   ```
+
+   `sbx env` lädt `~/.sbxenv.yaml` automatisch, wenn du keinen Pfad angibst. Die Kits referenziert die globale Konfiguration über `${{ env.fileDir }}/.sbx-kits/...`; `env.fileDir` ist das Verzeichnis der Datei, also dein Home-Verzeichnis. Deshalb müssen die Symlinks dort liegen und dürfen nicht durch Kopien ersetzt werden. Änderungen an `sbxenv.global.yaml` oder den Kits wirken so sofort in allen Projekten.
 
 ## 1. Ausgangsstand vorbereiten
 
@@ -22,11 +30,13 @@ Wenn Pi auf diesem Rechner bereits über OpenRouter funktioniert, überspringe d
 
 ## 2. Sandbox anlegen und Pi starten
 
-Kopiere für ein anderes Projekt die [`sbxenv.yaml`](../sbxenv.yaml) und den Ordner [`sandbox`](../sandbox) in dessen Repository-Stamm. Führe die folgenden Befehle auf dem Host aus diesem Stamm aus:
+Die globale Konfiguration [`sbxenv.global.yaml`](../sbxenv.global.yaml) gilt automatisch für jedes Projekt. Projektspezifische Einstellungen sind optional: Kopiere bei Bedarf [`sbxenv.project.yaml`](../sbxenv.project.yaml) als `sbxenv.yaml` in den Projektstamm und ergänze dort nur, was dieses Projekt zusätzlich braucht (z. B. `env`, `ports`, zusätzliche `kits` oder `sandboxOptions`). Projektspezifische Werte überschreiben einzelne globale Werte; Listen wie `kits` werden ergänzt.
+
+Führe die folgenden Befehle auf dem Host aus dem Projektstamm aus – **ohne Pfadangabe**, denn ein expliziter Pfad überspringt `~/.sbxenv.yaml`:
 
 ```bash
-sbx env plan --name meine-aenderung .
-sbx env run --name meine-aenderung .
+sbx env plan --name meine-aenderung
+sbx env run --name meine-aenderung
 ```
 
 Prüfe den Plan vor der Freigabe: Er muss `clone: true` anzeigen. Das [OpenRouter-Mixin](../sandbox/openrouter/openrouter.yaml) erlaubt der Sandbox zur Laufzeit den Zugriff auf `openrouter.ai:443`. Eine manuelle Freigabe per `sbx policy allow` ist nicht nötig.
@@ -97,6 +107,6 @@ Vergleiche den Branch in VS Code mit `main` und wiederhole die für die Abnahme 
 git push -u origin feat/meine-aenderung
 ```
 
-Wenn alle benötigten Commits auf dem Host vorliegen, stoppe die Sandbox mit `sbx stop meine-aenderung` und entferne die Umgebung mit `sbx env rm --name meine-aenderung .`. Dabei wird auch das Sandbox-Remote entfernt.
+Wenn alle benötigten Commits auf dem Host vorliegen, stoppe die Sandbox mit `sbx stop meine-aenderung` und entferne die Umgebung mit `sbx env rm --name meine-aenderung` (ebenfalls aus dem Projektstamm, ohne Pfadangabe). Dabei wird auch das Sandbox-Remote entfernt.
 
 Weitere Details: [Docker-Dokumentation zum Clone-Modus](https://docs.docker.com/ai/sandboxes/workflows/git/#clone-mode).

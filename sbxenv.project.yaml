@@ -1,0 +1,17 @@
+# Projektspezifische Ergänzungen zur globalen Konfiguration (~/.sbxenv.yaml).
+# Als sbxenv.yaml in den Projektstamm kopieren und nur bei Bedarf anpassen.
+schemaVersion: "1"
+
+# env:
+#   NODE_ENV: development
+
+# ports:
+#   - sandbox: 5173
+#     host: 5173
+
+# kits:
+#   - ./sandbox/projekt-spezifisches-kit
+
+# sandboxOptions:
+#   memory: 4g
+#   cpus: 4
