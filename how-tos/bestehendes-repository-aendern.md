@@ -4,6 +4,45 @@ Pi arbeitet in einer lokalen `sbx`-Sandbox im Clone-Modus. Der lokale Arbeitsbau
 
 Voraussetzung: [Rechner für Pi und `sbx` einrichten](./rechner-einrichten.md).
 
+## Wie die Git-Repositories zusammenspielen
+
+```mermaid
+sequenceDiagram
+    actor Nutzer as Anwender
+    participant GitHub as GitHub (origin)
+    participant Host as Host-Repository
+    participant Sandbox as Sandbox-Klon
+
+    Note over GitHub,Host: GitHub und Host bestehen bereits
+    Nutzer->>Host: Basisbranch vorbereiten
+    opt Remote-Stand aktualisieren
+        Host->>GitHub: git fetch origin
+        GitHub-->>Host: Commits und Remote-Branchreferenzen
+    end
+    Nutzer->>Host: sbx env run --name meine-aenderung
+    Host->>Sandbox: Sandbox und separaten Klon erstellen
+    Note over Host: sbx richtet das Sandbox-Remote ein
+    Nutzer->>Sandbox: Pi beauftragen
+    Sandbox->>Sandbox: Dateien ändern und committen
+    Nutzer->>Host: git fetch sandbox-meine-aenderung
+    Host->>Sandbox: Commits und Branchreferenzen abrufen
+    Sandbox-->>Host: Committete Änderungen
+    Nutzer->>Host: git switch: lokalen Branch auschecken
+    Nutzer->>Host: Änderungen prüfen und git push ausführen
+    Host->>GitHub: Branch übertragen
+    Nutzer->>Host: sbx stop und sbx env rm
+    Host->>Sandbox: Sandbox und Klon entfernen
+    Note over Host: Sandbox-Remote entfernt, lokaler Branch bleibt erhalten
+    Note over GitHub: Gepushter Branch bleibt erhalten
+```
+
+- **GitHub und Host:** Das GitHub-Repository und dein Host-Repository existieren unabhängig von der Sandbox, etwa nachdem du das Projekt auf dem Host geklont hast. Sie bleiben beim Entfernen der Sandbox erhalten. `origin` bezeichnet üblicherweise das GitHub-Repository; es ist eine Remote-Konfiguration, keine weitere lokale Kopie. `git fetch origin` aktualisiert Remote-Branchreferenzen, nicht automatisch den lokalen Branch `main`.
+- **Sandbox:** `sbx env run` erstellt beim ersten Start einen separaten Klon des Host-Repositories. Pi bearbeitet und committet dort; spätere Änderungen werden nicht automatisch zwischen Host und Sandbox synchronisiert. Ein erneuter Start einer bestehenden Sandbox verwendet den vorhandenen Klon. Der Klon übernimmt standardmäßig auch Netzwerk-Remotes wie `origin`; im beschriebenen Ablauf wird trotzdem erst vom Host gepusht.
+- **Sandbox-Remote:** Beim Erstellen richtet `sbx` im Host-Repository `sandbox-meine-aenderung` als Verbindung zum Klon ein, nicht als weiteres Arbeitsverzeichnis. `git fetch` überträgt Commits und Remote-Branchreferenzen, ändert aber noch keine Dateien im Host-Arbeitsverzeichnis. `git switch` erstellt den lokalen Branch und checkt ihn aus. Erst `git push` überträgt ihn in diesem Ablauf nach GitHub.
+- **Aufräumen:** `sbx stop` hält die Sandbox an, löscht ihren Klon aber nicht; das Sandbox-Remote ist bis zum nächsten Start nicht erreichbar. `sbx env rm` entfernt Sandbox, Klon und Sandbox-Remote. Sichere vorher alle benötigten Commits auf einem lokalen Branch: Nur in der Sandbox vorhandene Commits und nicht committete Änderungen gehen beim Entfernen verloren. Der Host-Branch und bereits nach GitHub gepushte Commits bleiben erhalten.
+
+**Wichtig:** Nicht committete Host-Änderungen werden nicht in den Klon übernommen. Das Host-Repository ist in der Sandbox jedoch zusätzlich unter `/run/sandbox/source` lesbar eingebunden; auch nicht committete Dateien können dort gelesen werden. Der Klon ist kein mit dem Host verknüpfter Git-Worktree.
+
 ## 1. Ausgangsstand vorbereiten
 
 Öffne ein Terminal im Stamm des lokalen Git-Repositorys. Prüfe mit `git status`, ob du auf dem gewünschten Basisbranch bist, und aktualisiere ihn bei Bedarf. Im Beispiel heißt er `main`. Nicht committe Änderungen werden nicht in den Sandbox-Klon übernommen. Wenn Pi sie als Grundlage braucht, committe sie vorher auf dem Basisbranch.
