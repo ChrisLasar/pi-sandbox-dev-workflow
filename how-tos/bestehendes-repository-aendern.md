@@ -19,12 +19,12 @@ sequenceDiagram
         Host->>GitHub: git fetch origin
         GitHub-->>Host: Commits und Remote-Branchreferenzen
     end
-    Nutzer->>Host: sbx env run --name meine-aenderung
+    Nutzer->>Host: sbx env run --name <meine-aenderung>
     Host->>Sandbox: Sandbox und separaten Klon erstellen
     Note over Host: sbx richtet das Sandbox-Remote ein
     Nutzer->>Sandbox: Pi beauftragen
     Sandbox->>Sandbox: Dateien ändern und committen
-    Nutzer->>Host: git fetch sandbox-meine-aenderung
+    Nutzer->>Host: git fetch sandbox-<meine-aenderung>
     Host->>Sandbox: Commits und Branchreferenzen abrufen
     Sandbox-->>Host: Committete Änderungen
     Nutzer->>Host: git switch: lokalen Branch auschecken
@@ -38,7 +38,7 @@ sequenceDiagram
 
 - **GitHub und Host:** Das GitHub-Repository und dein Host-Repository existieren unabhängig von der Sandbox, etwa nachdem du das Projekt auf dem Host geklont hast. Sie bleiben beim Entfernen der Sandbox erhalten. `origin` bezeichnet üblicherweise das GitHub-Repository; es ist eine Remote-Konfiguration, keine weitere lokale Kopie. `git fetch origin` aktualisiert Remote-Branchreferenzen, nicht automatisch den lokalen Branch `main`.
 - **Sandbox:** `sbx env run` erstellt beim ersten Start einen separaten Klon des Host-Repositories. Pi bearbeitet und committet dort; spätere Änderungen werden nicht automatisch zwischen Host und Sandbox synchronisiert. Ein erneuter Start einer bestehenden Sandbox verwendet den vorhandenen Klon. Der Klon übernimmt standardmäßig auch Netzwerk-Remotes wie `origin`; im beschriebenen Ablauf wird trotzdem erst vom Host gepusht.
-- **Sandbox-Remote:** Beim Erstellen richtet `sbx` im Host-Repository `sandbox-meine-aenderung` als Verbindung zum Klon ein, nicht als weiteres Arbeitsverzeichnis. `git fetch` überträgt Commits und Remote-Branchreferenzen, ändert aber noch keine Dateien im Host-Arbeitsverzeichnis. `git switch` erstellt den lokalen Branch und checkt ihn aus. Erst `git push` überträgt ihn in diesem Ablauf nach GitHub.
+- **Sandbox-Remote:** Beim Erstellen richtet `sbx` im Host-Repository `sandbox-<meine-aenderung>` als Verbindung zum Klon ein, nicht als weiteres Arbeitsverzeichnis. `git fetch` überträgt Commits und Remote-Branchreferenzen, ändert aber noch keine Dateien im Host-Arbeitsverzeichnis. `git switch` erstellt den lokalen Branch und checkt ihn aus. Erst `git push` überträgt ihn in diesem Ablauf nach GitHub.
 - **Aufräumen:** `sbx stop` hält die Sandbox an, löscht ihren Klon aber nicht; das Sandbox-Remote ist bis zum nächsten Start nicht erreichbar. `sbx env rm` entfernt Sandbox, Klon und Sandbox-Remote. Sichere vorher alle benötigten Commits auf einem lokalen Branch: Nur in der Sandbox vorhandene Commits und nicht committete Änderungen gehen beim Entfernen verloren. Der Host-Branch und bereits nach GitHub gepushte Commits bleiben erhalten.
 
 **Wichtig:** Nicht committete Host-Änderungen werden nicht in den Klon übernommen. Das Host-Repository ist in der Sandbox jedoch zusätzlich unter `/run/sandbox/source` lesbar eingebunden; auch nicht committete Dateien können dort gelesen werden. Der Klon ist kein mit dem Host verknüpfter Git-Worktree.
@@ -54,8 +54,8 @@ Die globale Konfiguration [`sbxenv.global.yaml`](../sbxenv.global.yaml) gilt aut
 Führe die folgenden Befehle auf dem Host aus dem Projektstamm aus – **ohne Pfadangabe**, denn ein expliziter Pfad überspringt `~/.sbxenv.yaml`:
 
 ```bash
-sbx env plan --name meine-aenderung
-sbx env run --name meine-aenderung
+sbx env plan --name <meine-aenderung>
+sbx env run --name <meine-aenderung>
 ```
 
 Prüfe den Plan vor der Freigabe: Er muss `clone: true` anzeigen. Die globale Konfiguration ergänzt Pi um Sitzungen, Pakete, Python und OpenRouter-Zugriff. Pi-Sitzungen und persönliche Einstellungen bleiben auf dem Host beim Entfernen der Sandbox erhalten. Welche Pakete installiert und Netzwerkziele freigegeben werden, steht in den [lokalen Kits](../sandbox/). Projektabhängigkeiten installierst du gemäß den Versionen und Lockfiles des Projekts in der Sandbox.
@@ -70,7 +70,7 @@ Optionale Hinweise zu [Websuche](#pi-websuche-für-ein-projekt), [Web-Vorschau](
 
 Gib Pi Ziel und Akzeptanzkriterien. Ergänze den Arbeitsauftrag zum Beispiel so:
 
-> Erstelle `feat/meine-aenderung` auf Basis von `main`. Setze nur die beschriebene Änderung um, aktualisiere die betroffene Dokumentation und führe die relevanten Prüfungen aus. Nenne die gelaufenen Prüfungen und offenen Punkte. Pushe nicht nach GitHub.
+> Erstelle `feat/<meine-aenderung>` auf Basis von `main`. Setze nur die beschriebene Änderung um, aktualisiere die betroffene Dokumentation und führe die relevanten Prüfungen aus. Nenne die gelaufenen Prüfungen und offenen Punkte. Pushe nicht nach GitHub.
 
 ### In der Sandbox committen
 
@@ -78,9 +78,9 @@ Bleib in der laufenden Pi-Sitzung. Du kannst Pi den Commit überlassen oder Git 
 
 **Pi beauftragen:**
 
-> Prüfe `git status` und den Diff. Nimm nur die Dateien für diese Änderung in den Commit auf und committe sie auf `feat/meine-aenderung`. Nenne mir den Branch und den Commit-Hash. Pushe nicht nach GitHub.
+> Prüfe `git status` und den Diff. Nimm nur die Dateien für diese Änderung in den Commit auf und committe sie auf `feat/<meine-aenderung>`. Nenne mir den Branch und den Commit-Hash. Pushe nicht nach GitHub.
 
-**Selbst committen:** Gib die folgenden Zeilen einzeln in Pi ein. Mit `!` führst du den Befehl direkt in der Sandbox aus, statt ihn als Auftrag ans Modell zu schicken. Prüfe mit `git status`, ob du auf `feat/meine-aenderung` bist. Ersetze `pfad/zur/datei` durch den tatsächlichen Pfad und prüfe vor dem Commit mit `git diff --cached`, ob nur die gewünschten Änderungen vorgemerkt sind.
+**Selbst committen:** Gib die folgenden Zeilen einzeln in Pi ein. Mit `!` führst du den Befehl direkt in der Sandbox aus, statt ihn als Auftrag ans Modell zu schicken. Prüfe mit `git status`, ob du auf `feat/<meine-aenderung>` bist. Ersetze `pfad/zur/datei` durch den tatsächlichen Pfad und prüfe vor dem Commit mit `git diff --cached`, ob nur die gewünschten Änderungen vorgemerkt sind.
 
 ```text
 !git status
@@ -98,17 +98,31 @@ Der Commit liegt zunächst nur im Sandbox-Klon. Übernimm ihn im nächsten Schri
 Lass die Sandbox laufen. Hole den Branch in einem Terminal **auf dem Host**, nicht in der Sandbox:
 
 ```bash
-git fetch sandbox-meine-aenderung
-git switch --no-track -c feat/meine-aenderung sandbox-meine-aenderung/feat/meine-aenderung
+git fetch sandbox-<meine-aenderung>
+git switch --no-track -c feat/<meine-aenderung> sandbox-<meine-aenderung>/feat/<meine-aenderung>
 ```
 
 Der lokale Branch darf noch nicht existieren. `--no-track` verhindert, dass er das kurzlebige Sandbox-Remote als Upstream verwendet. Per `git fetch` kommen nur committe Änderungen an.
 
 Vergleiche den Branch in VS Code mit `main` (siehe unten) und wiederhole die für die Abnahme nötigen Prüfungen.
 
+### Weitere Änderungen aus der Sandbox übernehmen
+
+Wenn du nach der ersten Übernahme in der Sandbox weiterarbeitest, committe die zusätzlichen Änderungen dort und lass die Sandbox laufen. Prüfe auf dem Host im VS-Code-Terminal mit `git status`, ob der Arbeitsbaum sauber ist; sichere offene Änderungen gegebenenfalls zuerst. Ersetze `<meine-aenderung>` einschließlich der spitzen Klammern durch den verwendeten Namen und aktualisiere den bereits vorhandenen Branch:
+
+```bash
+git fetch sandbox-<meine-aenderung>
+git switch feat/<meine-aenderung>
+git merge --ff-only sandbox-<meine-aenderung>/feat/<meine-aenderung>
+```
+
+`git fetch` holt nur die Commits; erst der Merge aktualisiert den lokalen Branch und die Dateien. Da der Branch bereits existiert, entfällt `-c`. VS Code zeigt die aktualisierten Dateien normalerweise automatisch an. Prüfe die Änderungen und führe die nötigen Tests erneut aus.
+
+Schlägt `git merge --ff-only` fehl, haben sich die Branches möglicherweise unabhängig voneinander weiterentwickelt. Der Merge verändert in diesem Fall nichts; prüfe die Branch-Historie und kläre die Zusammenführung, bevor du fortfährst.
+
 ### Branch in VS Code mit `main` vergleichen
 
-1. Öffne in VS Code die **Quellcodeverwaltung** und klicke im **Quellcodeverwaltungsdiagramm** mit der rechten Maustaste auf den obersten Commit von `feat/meine-aenderung`.
+1. Öffne in VS Code die **Quellcodeverwaltung** und klicke im **Quellcodeverwaltungsdiagramm** mit der rechten Maustaste auf den obersten Commit von `feat/<meine-aenderung>`.
 2. Wähle **Vergleichen mit…** und dann `main` (lokaler Branch) oder `origin/main` (Remote-Stand). Aktualisiere bei Bedarf den Remote-Stand vorher mit `git fetch origin`; der lokale Branch `main` wird dadurch nicht aktualisiert.
 3. Der Multi-Datei-Diff zeigt die Änderungen seit dem gemeinsamen Vorfahren (Merge Base). Der Vergleich wechselt keinen Branch und verändert keine Arbeitsdateien.
 
@@ -117,10 +131,10 @@ Die Aktion **Vergleich mit Mergebasis** ist hier nicht geeignet: VS Code leitet 
 Wenn alles passt, pushe den Branch selbst und öffne bei Bedarf einen Pull Request:
 
 ```bash
-git push -u origin feat/meine-aenderung
+git push -u origin feat/<meine-aenderung>
 ```
 
-Wenn alle benötigten Commits auf dem Host vorliegen, stoppe die Sandbox mit `sbx stop meine-aenderung` und entferne die Umgebung mit `sbx env rm --name meine-aenderung` (ebenfalls aus dem Projektstamm, ohne Pfadangabe). Dabei wird auch das Sandbox-Remote entfernt.
+Wenn alle benötigten Commits auf dem Host vorliegen, stoppe die Sandbox mit `sbx stop <meine-aenderung>` und entferne die Umgebung mit `sbx env rm --name <meine-aenderung>` (ebenfalls aus dem Projektstamm, ohne Pfadangabe). Dabei wird auch das Sandbox-Remote entfernt.
 
 Weitere Details: [Docker-Dokumentation zum Clone-Modus](https://docs.docker.com/ai/sandboxes/workflows/git/#clone-mode).
 
@@ -136,7 +150,7 @@ kits:
   - /Users/DEIN-NAME/.sbx-kits/pi-web-access
 ```
 
-Prüfe mit `sbx env plan --name meine-aenderung`, ob das Kit zusätzlich zu den globalen Kits aufgeführt ist, und erstelle eine neue Sandbox. Das Kit installiert [`pi-web-access`](https://pi.dev/packages/pi-web-access); die freigegebenen Ziele stehen in der Kit-Datei. Exa funktioniert standardmäßig ohne Schlüssel. DuckDuckGo muss ausdrücklich als Anbieter gewählt oder in `searchRouting` konfiguriert werden. Private GitHub-Inhalte benötigen passende Zugangsdaten.
+Prüfe mit `sbx env plan --name <meine-aenderung>`, ob das Kit zusätzlich zu den globalen Kits aufgeführt ist, und erstelle eine neue Sandbox. Das Kit installiert [`pi-web-access`](https://pi.dev/packages/pi-web-access); die freigegebenen Ziele stehen in der Kit-Datei. Exa funktioniert standardmäßig ohne Schlüssel. DuckDuckGo muss ausdrücklich als Anbieter gewählt oder in `searchRouting` konfiguriert werden. Private GitHub-Inhalte benötigen passende Zugangsdaten.
 
 Für die YouTube-Videoanalyse hinterlege zusätzlich einen Gemini-API-Schlüssel auf dem Host und erstelle danach die Sandbox neu:
 
@@ -153,7 +167,7 @@ Die Netzwerkfreigaben gelten für die gesamte Sandbox. Suchanfragen und bei der 
 Starte den Dev-Server in der Sandbox so, dass er auf `0.0.0.0` lauscht, etwa mit `npm run dev -- --host 0.0.0.0` bei Vite. Gib den Port bei laufender Sandbox auf dem Host frei:
 
 ```bash
-sbx port publish meine-aenderung 127.0.0.1:5173:5173
+sbx port publish <meine-aenderung> 127.0.0.1:5173:5173
 ```
 
 Öffne `http://127.0.0.1:5173` im Browser. Passe die Portnummer an das Projekt an.
