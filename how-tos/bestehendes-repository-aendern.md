@@ -52,7 +52,34 @@ Die Kit-Konfiguration wird beim Erstellen der Sandbox übernommen. Für eine bes
 
 `sbx env run` startet Pi direkt. Wähle in Pi mit `/model` ein Modell **unter dem Anbieter `openrouter`** aus. Wenn der Schlüssel auf dem Host hinterlegt ist, brauchst du in Pi kein `/login`. Prüfe die Verbindung mit einem kurzen Prompt ohne Projektinhalte, etwa „Antworte nur mit OK.“
 
-Das offizielle Pi-Kit liefert Pi, Node.js und npm. Das Mixin `sbx/pi-sessions:latest` bindet Pi-Sitzungen, Erweiterungen, Skills, Prompts und Themes an das Host-Verzeichnis, sodass sie beim Entfernen der Sandbox erhalten bleiben. Das lokale Python-Mixin ergänzt Python 3 und `venv` aus Debian. TypeScript, Frameworks und Testwerkzeuge bleiben Projektabhängigkeiten. Halte dich an die Versionen und Lockfiles des jeweiligen Projekts (z. B. `npm ci` mit npm-Lockfile und `python3 -m venv .venv` für eine Python-Umgebung).
+Das offizielle Pi-Kit liefert Pi, Node.js und npm. Das Mixin `sbx/pi-sessions:latest` bindet Pi-Sitzungen, Erweiterungen, Skills, Prompts und Themes an das Host-Verzeichnis, sodass sie beim Entfernen der Sandbox erhalten bleiben. Das lokale Mixin [`pi-packages`](../sandbox/pi-packages/pi-packages.yaml) installiert beim Erstellen jeder Sandbox das Pi-Package `@juicesharp/rpiv-ask-user-question` mit `pi install`; dafür erlaubt es `registry.npmjs.org:443` in der Installationsphase. Die Packages liegen im Sandbox-Profil unter `/home/agent/.pi/agent`; Änderungen an der Package-Liste wirken erst in einer neu erstellten Sandbox. Das lokale Python-Mixin ergänzt Python 3 und `venv` aus Debian. TypeScript, Frameworks und Testwerkzeuge bleiben Projektabhängigkeiten. Halte dich an die Versionen und Lockfiles des jeweiligen Projekts (z. B. `npm ci` mit npm-Lockfile und `python3 -m venv .venv` für eine Python-Umgebung).
+
+### Optional: Pi-Websuche für ein Projekt
+
+Füge das lokale Mixin [`pi-web-access`](../sandbox/pi-web-access/pi-web-access.yaml) in der `sbxenv.yaml` des Projekts hinzu. Ersetze den Pfad durch den absoluten Pfad zu deinem Home-Verzeichnis; `${{ env.fileDir }}` bezeichnet in der Projektdatei das Projektverzeichnis, nicht das Home-Verzeichnis:
+
+```yaml
+schemaVersion: "1"
+kits:
+  - /Users/DEIN-NAME/.sbx-kits/pi-web-access
+```
+
+Prüfe anschließend mit `sbx env plan --name meine-aenderung`, ob das Kit zusätzlich zu den globalen Kits aufgeführt ist, und erstelle eine neue Sandbox. Das Kit installiert [`pi-web-access`](https://pi.dev/packages/pi-web-access) und erlaubt während der Installation `registry.npmjs.org:443`. Zur Laufzeit gibt es folgende Ziele frei:
+
+- `mcp.exa.ai:443` für die standardmäßige Exa-Suche ohne API-Schlüssel.
+- `html.duckduckgo.com:443` für DuckDuckGo ohne API-Schlüssel. DuckDuckGo muss in der Suchanfrage ausdrücklich als Anbieter gewählt oder in `searchRouting` konfiguriert werden; die automatische Anbieterauswahl verwendet es nicht.
+- `github.com:443`, `api.github.com:443` und `raw.githubusercontent.com:443` für GitHub-Repositories, Issues, Pull Requests und öffentliche Dateien. Private Inhalte benötigen passende Zugangsdaten.
+- `youtube.com:443`, `www.youtube.com:443`, `m.youtube.com:443`, `youtu.be:443` und `img.youtube.com:443` für YouTube-URLs und Vorschaubilder sowie `generativelanguage.googleapis.com:443` für die Videoanalyse über die Gemini-API.
+
+Für die YouTube-Videoanalyse reicht die Netzwerkfreigabe allein nicht: Hinterlege einen Gemini-API-Schlüssel auf dem Host und erstelle danach die Sandbox neu:
+
+```bash
+sbx secret set-custom --host generativelanguage.googleapis.com --env GEMINI_API_KEY --header x-goog-api-key
+```
+
+Gib den Schlüssel nur an der interaktiven Eingabeaufforderung ein. Das Secret gilt standardmäßig für alle lokalen Sandboxes, ist aber an den Gemini-Host gebunden; in der Sandbox steht nur ein Platzhalter. Die Bildextraktion aus YouTube-Videos benötigt zusätzlich `yt-dlp`, `ffmpeg` und möglicherweise weitere Freigaben für Video-Hosts; das Kit installiert diese Werkzeuge nicht.
+
+Die Freigaben gelten für die gesamte Sandbox. Suchanfragen und bei der Videoanalyse auch Video-URLs und Prompts werden an externe Anbieter übertragen; verwende keine vertraulichen Inhalte und beachte mögliche Kosten. Direkte Seitenabrufe anderer Domains, zusätzliche GitHub-Ziele und andere Suchanbieter benötigen gegebenenfalls weitere Netzwerkfreigaben. Auch eine Exa-Suche mit API-Schlüssel verwendet `api.exa.ai` statt des freigegebenen MCP-Endpunkts. Gib weitere Ziele nur bewusst frei. Teste die Suche in Pi mit einem öffentlichen, unverfänglichen Begriff.
 
 ### Hinweis für Apple Silicon (z. B. MacBook Air M1 mit 16 GB RAM)
 
@@ -108,7 +135,18 @@ git switch --no-track -c feat/meine-aenderung sandbox-meine-aenderung/feat/meine
 
 Der lokale Branch darf noch nicht existieren. `--no-track` verhindert, dass er das kurzlebige Sandbox-Remote als Upstream verwendet. Per `git fetch` kommen nur committe Änderungen an.
 
-Vergleiche den Branch in VS Code mit `main` und wiederhole die für die Abnahme nötigen Prüfungen. Wenn alles passt, pushe den Branch selbst und öffne bei Bedarf einen Pull Request:
+Vergleiche den Branch in VS Code mit `main` (siehe unten) und wiederhole die für die Abnahme nötigen Prüfungen.
+
+### Branch in VS Code mit `main` vergleichen
+
+1. Öffne den Projektordner in VS Code und die Ansicht **Quellcodeverwaltung** (`Ctrl+Shift+G` bzw. `⌃⇧G`).
+2. Klappe im **Quellcodeverwaltungsdiagramm** (Source Control Graph) den obersten Commit von `feat/meine-aenderung` auf oder klicke ihn mit der rechten Maustaste an.
+3. Wähle **Vergleichen mit…** und dann `main` (lokaler Branch) oder `origin/main` (Remote-Stand) aus. Ist `main` auf dem Host veraltet, hole ihn vorher mit `git fetch origin` auf den aktuellen Stand.
+4. VS Code öffnet einen Multi-Datei-Diff mit `main` links und dem Branch-Commit rechts. Klicke eine Datei an, um den Detail-Diff zu sehen. Angezeigt werden die Änderungen seit dem gemeinsamen Vorfahren (Merge Base); der Vergleich wechselt keinen Branch und verändert keine Arbeitsdateien.
+
+Die Aktion **Vergleich mit Mergebasis** ist hier nicht geeignet: VS Code leitet die Basis aus dem Branch-Ursprung ab und vergleicht dann mit dem Sandbox-Remote statt mit `main`.
+
+Wenn alles passt, pushe den Branch selbst und öffne bei Bedarf einen Pull Request:
 
 ```bash
 git push -u origin feat/meine-aenderung
