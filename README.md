@@ -8,5 +8,5 @@ Die [Projektanweisungen für Agenten](./AGENTS.md) halten diesen Arbeitsablauf f
 
 ## How-tos
 
-- [Neuen Rechner für `sbx` und OpenRouter einrichten](./how-tos/bestehendes-repository-aendern.md#einmalig-pro-rechner-sbx-und-openrouter-einrichten)
+- [Neuen Rechner für `sbx` und OpenRouter einrichten](./how-tos/rechner-einrichten.md)
 - [Ein bestehendes Repository mit Pi ändern](./how-tos/bestehendes-repository-aendern.md)

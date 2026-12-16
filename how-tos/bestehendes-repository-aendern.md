@@ -2,34 +2,7 @@
 
 Pi arbeitet in einer lokalen `sbx`-Sandbox im Clone-Modus. Der lokale Arbeitsbaum bleibt unverändert, bis du die Ergebnisse über Git übernimmst. Du prüfst die Änderung in VS Code und pushst sie selbst nach GitHub.
 
-## Einmalig pro Rechner: `sbx` und OpenRouter einrichten
-
-Wenn Pi auf diesem Rechner bereits über OpenRouter funktioniert, überspringe diesen Abschnitt.
-
-1. Installiere Git und [Docker Sandboxes (`sbx`)](https://docs.docker.com/ai/sandboxes/install/) auf dem Host. Melde dich dort mit `sbx login` bei Docker an. Pi selbst musst du auf dem Host nicht installieren.
-2. Erstelle unter [OpenRouter → API Keys](https://openrouter.ai/settings/keys) einen API-Schlüssel für den neuen Rechner und lege bei Bedarf ein Ausgabenlimit fest.
-3. Hinterlege den Schlüssel **auf dem Host**. Das hier verwendete Pi-Kit deklariert OpenRouter nicht als Anbieter für die Zugangsdaten des `sbx`-Proxys. Verwende deshalb ein [benutzerdefiniertes `sbx`-Secret](https://docs.docker.com/reference/cli/sbx/secret/set-custom/):
-
-   ```bash
-   sbx secret set-custom --host openrouter.ai --env OPENROUTER_API_KEY --header Authorization
-   ```
-
-   Gib den Schlüssel erst an der interaktiven Eingabeaufforderung ein. Das Secret steht standardmäßig allen lokalen Sandboxes zur Verfügung, ist aber an `openrouter.ai` gebunden. In der Sandbox erhält Pi nur einen Platzhalter; der Proxy ersetzt ihn im `Authorization`-Header. Hinterlege den echten Schlüssel weder in Pi noch in der Projektkonfiguration. Das Secret wird beim Erstellen der Sandbox übernommen: Eine bereits vorhandene Sandbox muss neu angelegt werden, damit sie die Umgebungsvariable `OPENROUTER_API_KEY` mit dem Platzhalter erhält.
-4. Richte die globale Sandbox-Konfiguration ein. Klone dieses Repository an einen festen Ort, etwa nach `~/dev/pi-sandbox-dev-workflow`, und verlinke die globale Konfiguration sowie die Kits in dein Home-Verzeichnis:
-
-   ```bash
-   ln -s ~/dev/pi-sandbox-dev-workflow/sbxenv.global.yaml ~/.sbxenv.yaml
-   ln -s ~/dev/pi-sandbox-dev-workflow/sandbox ~/.sbx-kits
-   ```
-
-   `sbx env` lädt `~/.sbxenv.yaml` automatisch, wenn du keinen Pfad angibst. Die Kits referenziert die globale Konfiguration über `${{ env.fileDir }}/.sbx-kits/...`; `env.fileDir` ist das Verzeichnis der Datei, also dein Home-Verzeichnis. Deshalb müssen die Symlinks dort liegen und dürfen nicht durch Kopien ersetzt werden. Änderungen an `sbxenv.global.yaml` oder den Kits wirken so sofort in allen Projekten.
-5. Erlaube der Sandbox, Text in die Host-Zwischenablage zu schreiben. Ohne diese Einstellung schlägt Pis `/copy` mit `Clipboard unavailable: install wl-clipboard ...` fehl, und auch das Kopieren per Mausauswahl in Pi funktioniert nicht:
-
-   ```bash
-   sbx settings set clipboard.textCopy true
-   ```
-
-   Die Einstellung gilt für alle lokalen Sandboxes und auch für bereits laufende Sandboxes. Sie erlaubt Prozessen in der Sandbox, den Text der Host-Zwischenablage zu ersetzen; prüfe den Inhalt vor dem Einfügen, wenn du nicht vertrauenswürdigen Code ausführst. Für die native Terminalauswahl in Ghostty kannst du zusätzlich `Shift` beim Markieren gedrückt halten.
+Voraussetzung: [Rechner für Pi und `sbx` einrichten](./rechner-einrichten.md).
 
 ## 1. Ausgangsstand vorbereiten
 
@@ -46,56 +19,13 @@ sbx env plan --name meine-aenderung
 sbx env run --name meine-aenderung
 ```
 
-Prüfe den Plan vor der Freigabe: Er muss `clone: true` anzeigen. Das [OpenRouter-Mixin](../sandbox/openrouter/openrouter.yaml) erlaubt der Sandbox zur Laufzeit den Zugriff auf `openrouter.ai:443`. Eine manuelle Freigabe per `sbx policy allow` ist nicht nötig.
+Prüfe den Plan vor der Freigabe: Er muss `clone: true` anzeigen. Die globale Konfiguration ergänzt Pi um Sitzungen, Pakete, Python und OpenRouter-Zugriff. Pi-Sitzungen und persönliche Einstellungen bleiben auf dem Host beim Entfernen der Sandbox erhalten. Welche Pakete installiert und Netzwerkziele freigegeben werden, steht in den [lokalen Kits](../sandbox/). Projektabhängigkeiten installierst du gemäß den Versionen und Lockfiles des Projekts in der Sandbox.
 
-Die Kit-Konfiguration wird beim Erstellen der Sandbox übernommen. Für eine bestehende Sandbox verwende entweder einen neuen Namen oder hole zuerst alle benötigten Commits auf den Host und erstelle die Sandbox danach neu (siehe Schritt 4).
+Kit-Konfiguration und Secrets werden beim Erstellen übernommen. Für Änderungen daran verwende einen neuen Sandbox-Namen oder hole zuerst alle benötigten Commits auf den Host und erstelle die Sandbox neu (siehe Schritt 4).
 
-`sbx env run` startet Pi direkt. Wähle in Pi mit `/model` ein Modell **unter dem Anbieter `openrouter`** aus. Wenn der Schlüssel auf dem Host hinterlegt ist, brauchst du in Pi kein `/login`. Prüfe die Verbindung mit einem kurzen Prompt ohne Projektinhalte, etwa „Antworte nur mit OK.“
+`sbx env run` startet Pi direkt. Wähle mit `/model` ein Modell **unter dem Anbieter `openrouter`** aus. Ist der Schlüssel auf dem Host hinterlegt, brauchst du kein `/login`. Prüfe die Verbindung mit einem kurzen Prompt ohne Projektinhalte, etwa „Antworte nur mit OK.“
 
-Das offizielle Pi-Kit liefert Pi, Node.js und npm. Das Mixin `sbx/pi-sessions:latest` bindet Pi-Sitzungen, Erweiterungen, Skills, Prompts und Themes an das Host-Verzeichnis, sodass sie beim Entfernen der Sandbox erhalten bleiben. Das lokale Mixin [`pi-packages`](../sandbox/pi-packages/pi-packages.yaml) installiert beim Erstellen jeder Sandbox das Pi-Package `@juicesharp/rpiv-ask-user-question` mit `pi install`; dafür erlaubt es `registry.npmjs.org:443` in der Installationsphase. Die Packages liegen im Sandbox-Profil unter `/home/agent/.pi/agent`; Änderungen an der Package-Liste wirken erst in einer neu erstellten Sandbox. Das lokale Python-Mixin ergänzt Python 3 und `venv` aus Debian. TypeScript, Frameworks und Testwerkzeuge bleiben Projektabhängigkeiten. Halte dich an die Versionen und Lockfiles des jeweiligen Projekts (z. B. `npm ci` mit npm-Lockfile und `python3 -m venv .venv` für eine Python-Umgebung).
-
-### Optional: Pi-Websuche für ein Projekt
-
-Füge das lokale Mixin [`pi-web-access`](../sandbox/pi-web-access/pi-web-access.yaml) in der `sbxenv.yaml` des Projekts hinzu. Ersetze den Pfad durch den absoluten Pfad zu deinem Home-Verzeichnis; `${{ env.fileDir }}` bezeichnet in der Projektdatei das Projektverzeichnis, nicht das Home-Verzeichnis:
-
-```yaml
-schemaVersion: "1"
-kits:
-  - /Users/DEIN-NAME/.sbx-kits/pi-web-access
-```
-
-Prüfe anschließend mit `sbx env plan --name meine-aenderung`, ob das Kit zusätzlich zu den globalen Kits aufgeführt ist, und erstelle eine neue Sandbox. Das Kit installiert [`pi-web-access`](https://pi.dev/packages/pi-web-access) und erlaubt während der Installation `registry.npmjs.org:443`. Zur Laufzeit gibt es folgende Ziele frei:
-
-- `mcp.exa.ai:443` für die standardmäßige Exa-Suche ohne API-Schlüssel.
-- `html.duckduckgo.com:443` für DuckDuckGo ohne API-Schlüssel. DuckDuckGo muss in der Suchanfrage ausdrücklich als Anbieter gewählt oder in `searchRouting` konfiguriert werden; die automatische Anbieterauswahl verwendet es nicht.
-- `github.com:443`, `api.github.com:443` und `raw.githubusercontent.com:443` für GitHub-Repositories, Issues, Pull Requests und öffentliche Dateien. Private Inhalte benötigen passende Zugangsdaten.
-- `youtube.com:443`, `www.youtube.com:443`, `m.youtube.com:443`, `youtu.be:443` und `img.youtube.com:443` für YouTube-URLs und Vorschaubilder sowie `generativelanguage.googleapis.com:443` für die Videoanalyse über die Gemini-API.
-
-Für die YouTube-Videoanalyse reicht die Netzwerkfreigabe allein nicht: Hinterlege einen Gemini-API-Schlüssel auf dem Host und erstelle danach die Sandbox neu:
-
-```bash
-sbx secret set-custom --host generativelanguage.googleapis.com --env GEMINI_API_KEY --header x-goog-api-key
-```
-
-Gib den Schlüssel nur an der interaktiven Eingabeaufforderung ein. Das Secret gilt standardmäßig für alle lokalen Sandboxes, ist aber an den Gemini-Host gebunden; in der Sandbox steht nur ein Platzhalter. Die Bildextraktion aus YouTube-Videos benötigt zusätzlich `yt-dlp`, `ffmpeg` und möglicherweise weitere Freigaben für Video-Hosts; das Kit installiert diese Werkzeuge nicht.
-
-Die Freigaben gelten für die gesamte Sandbox. Suchanfragen und bei der Videoanalyse auch Video-URLs und Prompts werden an externe Anbieter übertragen; verwende keine vertraulichen Inhalte und beachte mögliche Kosten. Direkte Seitenabrufe anderer Domains, zusätzliche GitHub-Ziele und andere Suchanbieter benötigen gegebenenfalls weitere Netzwerkfreigaben. Auch eine Exa-Suche mit API-Schlüssel verwendet `api.exa.ai` statt des freigegebenen MCP-Endpunkts. Gib weitere Ziele nur bewusst frei. Teste die Suche in Pi mit einem öffentlichen, unverfänglichen Begriff.
-
-### Hinweis für Apple Silicon (z. B. MacBook Air M1 mit 16 GB RAM)
-
-- [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/install/) benötigt auf dem Mac Apple Silicon und macOS 14 oder neuer, aber kein Docker Desktop. Das OpenRouter-Modell läuft remote; auf dem Mac brauchen vor allem die Sandbox, VS Code und Builds oder Tests Ressourcen.
-- Starte mit einer Sandbox im Clone-Modus und den Standardwerten. Bleibt der Speicherdruck in der macOS-Aktivitätsanzeige länger gelb oder rot, stoppe zuerst ungenutzte Sandboxes. Falls nötig, probiere bei einer neuen Sandbox für leichte Projekte testweise `sandboxOptions.memory: 4g` und `sandboxOptions.cpus: 4` in einer [lokalen Override-Datei](https://docs.docker.com/ai/sandboxes/configuration/environment-files/#combine-team-defaults-and-personal-settings) statt in der gemeinsamen Konfiguration.
-- Achte bei nativen Abhängigkeiten auf `linux/arm64`. Installiere Node- und Python-Abhängigkeiten in der Sandbox, statt `node_modules` oder `.venv` vom Mac zu übernehmen.
-
-### Optional: Web-Vorschau öffnen
-
-Starte den Dev-Server in der Sandbox so, dass er auf `0.0.0.0` lauscht, etwa mit `npm run dev -- --host 0.0.0.0` bei Vite. Gib den Port bei laufender Sandbox auf dem Host frei:
-
-```bash
-sbx port publish meine-aenderung 127.0.0.1:5173:5173
-```
-
-Öffne `http://127.0.0.1:5173` im Browser. Passe die Portnummer an das Projekt an.
+Optionale Hinweise zu [Websuche](#pi-websuche-für-ein-projekt), [Web-Vorschau](#web-vorschau-öffnen) und [Apple Silicon](#apple-silicon) stehen am Ende.
 
 ## 3. Änderung in der Sandbox umsetzen
 
@@ -139,10 +69,9 @@ Vergleiche den Branch in VS Code mit `main` (siehe unten) und wiederhole die fü
 
 ### Branch in VS Code mit `main` vergleichen
 
-1. Öffne den Projektordner in VS Code und die Ansicht **Quellcodeverwaltung** (`Ctrl+Shift+G` bzw. `⌃⇧G`).
-2. Klappe im **Quellcodeverwaltungsdiagramm** (Source Control Graph) den obersten Commit von `feat/meine-aenderung` auf oder klicke ihn mit der rechten Maustaste an.
-3. Wähle **Vergleichen mit…** und dann `main` (lokaler Branch) oder `origin/main` (Remote-Stand) aus. Ist `main` auf dem Host veraltet, hole ihn vorher mit `git fetch origin` auf den aktuellen Stand.
-4. VS Code öffnet einen Multi-Datei-Diff mit `main` links und dem Branch-Commit rechts. Klicke eine Datei an, um den Detail-Diff zu sehen. Angezeigt werden die Änderungen seit dem gemeinsamen Vorfahren (Merge Base); der Vergleich wechselt keinen Branch und verändert keine Arbeitsdateien.
+1. Öffne in VS Code die **Quellcodeverwaltung** und klicke im **Quellcodeverwaltungsdiagramm** mit der rechten Maustaste auf den obersten Commit von `feat/meine-aenderung`.
+2. Wähle **Vergleichen mit…** und dann `main` (lokaler Branch) oder `origin/main` (Remote-Stand). Aktualisiere bei Bedarf den Remote-Stand vorher mit `git fetch origin`; der lokale Branch `main` wird dadurch nicht aktualisiert.
+3. Der Multi-Datei-Diff zeigt die Änderungen seit dem gemeinsamen Vorfahren (Merge Base). Der Vergleich wechselt keinen Branch und verändert keine Arbeitsdateien.
 
 Die Aktion **Vergleich mit Mergebasis** ist hier nicht geeignet: VS Code leitet die Basis aus dem Branch-Ursprung ab und vergleicht dann mit dem Sandbox-Remote statt mit `main`.
 
@@ -155,3 +84,43 @@ git push -u origin feat/meine-aenderung
 Wenn alle benötigten Commits auf dem Host vorliegen, stoppe die Sandbox mit `sbx stop meine-aenderung` und entferne die Umgebung mit `sbx env rm --name meine-aenderung` (ebenfalls aus dem Projektstamm, ohne Pfadangabe). Dabei wird auch das Sandbox-Remote entfernt.
 
 Weitere Details: [Docker-Dokumentation zum Clone-Modus](https://docs.docker.com/ai/sandboxes/workflows/git/#clone-mode).
+
+## Optionale Hinweise
+
+### Pi-Websuche für ein Projekt
+
+Füge das Mixin [`pi-web-access`](../sandbox/pi-web-access/pi-web-access.yaml) in der `sbxenv.yaml` des Projekts hinzu. Ersetze den Pfad durch den absoluten Pfad zu deinem Home-Verzeichnis; `${{ env.fileDir }}` bezeichnet in der Projektdatei das Projektverzeichnis:
+
+```yaml
+schemaVersion: "1"
+kits:
+  - /Users/DEIN-NAME/.sbx-kits/pi-web-access
+```
+
+Prüfe mit `sbx env plan --name meine-aenderung`, ob das Kit zusätzlich zu den globalen Kits aufgeführt ist, und erstelle eine neue Sandbox. Das Kit installiert [`pi-web-access`](https://pi.dev/packages/pi-web-access); die freigegebenen Ziele stehen in der Kit-Datei. Exa funktioniert standardmäßig ohne Schlüssel. DuckDuckGo muss ausdrücklich als Anbieter gewählt oder in `searchRouting` konfiguriert werden. Private GitHub-Inhalte benötigen passende Zugangsdaten.
+
+Für die YouTube-Videoanalyse hinterlege zusätzlich einen Gemini-API-Schlüssel auf dem Host und erstelle danach die Sandbox neu:
+
+```bash
+sbx secret set-custom --host generativelanguage.googleapis.com --env GEMINI_API_KEY --header x-goog-api-key
+```
+
+Gib den Schlüssel nur an der interaktiven Eingabeaufforderung ein. Das Secret gilt standardmäßig für alle lokalen Sandboxes, ist aber an den Gemini-Host gebunden; in der Sandbox steht nur ein Platzhalter. Die Bildextraktion aus YouTube-Videos benötigt zusätzlich `yt-dlp`, `ffmpeg` und möglicherweise weitere Freigaben für Video-Hosts; das Kit installiert diese Werkzeuge nicht.
+
+Die Netzwerkfreigaben gelten für die gesamte Sandbox. Suchanfragen und bei der Videoanalyse auch Video-URLs und Prompts werden an externe Anbieter übertragen; verwende keine vertraulichen Inhalte und beachte mögliche Kosten. Direkte Seitenabrufe anderer Domains, zusätzliche GitHub-Ziele und andere Suchanbieter benötigen gegebenenfalls weitere Netzwerkfreigaben. Auch Exa mit API-Schlüssel verwendet einen anderen als den freigegebenen Endpunkt. Gib weitere Ziele nur bewusst frei. Teste die Suche mit einem öffentlichen, unverfänglichen Begriff.
+
+### Web-Vorschau öffnen
+
+Starte den Dev-Server in der Sandbox so, dass er auf `0.0.0.0` lauscht, etwa mit `npm run dev -- --host 0.0.0.0` bei Vite. Gib den Port bei laufender Sandbox auf dem Host frei:
+
+```bash
+sbx port publish meine-aenderung 127.0.0.1:5173:5173
+```
+
+Öffne `http://127.0.0.1:5173` im Browser. Passe die Portnummer an das Projekt an.
+
+### Apple Silicon
+
+[Docker Sandboxes](https://docs.docker.com/ai/sandboxes/install/) benötigt auf dem Mac Apple Silicon und macOS 14 oder neuer, aber kein Docker Desktop. Das OpenRouter-Modell läuft remote; lokal benötigen vor allem Sandbox, VS Code und Builds oder Tests Ressourcen.
+
+Starte mit den Standardwerten und stoppe bei anhaltend hohem Speicherdruck zunächst ungenutzte Sandboxes. Falls nötig, probiere für eine neue Sandbox mit leichtem Projekt `sandboxOptions.memory: 4g` und `sandboxOptions.cpus: 4` in einer [lokalen Override-Datei](https://docs.docker.com/ai/sandboxes/configuration/environment-files/#combine-team-defaults-and-personal-settings). Achte bei nativen Abhängigkeiten auf `linux/arm64` und installiere Node- und Python-Abhängigkeiten in der Sandbox, statt `node_modules` oder `.venv` vom Mac zu übernehmen.
