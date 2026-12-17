@@ -78,7 +78,7 @@ Bleib in der laufenden Pi-Sitzung. Du kannst Pi den Commit überlassen oder Git 
 
 **Pi beauftragen:**
 
-> Prüfe `git status` und den Diff. Nimm nur die Dateien für diese Änderung in den Commit auf und committe sie auf `feat/<meine-aenderung>`. Nenne mir den Branch und den Commit-Hash. Pushe nicht nach GitHub.
+> Prüfe `git status` und den Diff. Nimm nur die Dateien für diese Änderung in den Commit auf und committe sie. Nenne mir den Branch und den Commit-Hash. Pushe nicht nach GitHub.
 
 **Selbst committen:** Gib die folgenden Zeilen einzeln in Pi ein. Mit `!` führst du den Befehl direkt in der Sandbox aus, statt ihn als Auftrag ans Modell zu schicken. Prüfe mit `git status`, ob du auf `feat/<meine-aenderung>` bist. Ersetze `pfad/zur/datei` durch den tatsächlichen Pfad und prüfe vor dem Commit mit `git diff --cached`, ob nur die gewünschten Änderungen vorgemerkt sind.
 
