@@ -51,7 +51,7 @@ sequenceDiagram
 
 Die globale Konfiguration [`sbxenv.global.yaml`](../sbxenv.global.yaml) gilt automatisch für jedes Projekt. Projektspezifische Einstellungen sind optional: Kopiere bei Bedarf [`sbxenv.project.yaml`](../sbxenv.project.yaml) als `sbxenv.yaml` in den Projektstamm und ergänze dort nur, was dieses Projekt zusätzlich braucht (z. B. `env`, `ports`, zusätzliche `kits` oder `sandboxOptions`). Projektspezifische Werte überschreiben einzelne globale Werte; Listen wie `kits` werden ergänzt.
 
-Führe die folgenden Befehle auf dem Host aus dem Projektstamm aus – **ohne Pfadangabe**, denn ein expliziter Pfad überspringt `~/.sbxenv.yaml`:
+Ersetze in allen Befehlen `<meine-aenderung>` einschließlich der spitzen Klammern durch deinen Sandbox-Namen, etwa `login-formular`. Führe die Befehle auf dem Host im Projektstamm aus – **ohne Pfadangabe**, denn ein expliziter Pfad überspringt `~/.sbxenv.yaml`:
 
 ```bash
 sbx env plan --name <meine-aenderung>
@@ -106,20 +106,6 @@ Der lokale Branch darf noch nicht existieren. `--no-track` verhindert, dass er d
 
 Vergleiche den Branch in VS Code mit `main` (siehe unten) und wiederhole die für die Abnahme nötigen Prüfungen.
 
-### Weitere Änderungen aus der Sandbox übernehmen
-
-Wenn du nach der ersten Übernahme in der Sandbox weiterarbeitest, committe die zusätzlichen Änderungen dort und lass die Sandbox laufen. Prüfe auf dem Host im VS-Code-Terminal mit `git status`, ob der Arbeitsbaum sauber ist; sichere offene Änderungen gegebenenfalls zuerst. Ersetze `<meine-aenderung>` einschließlich der spitzen Klammern durch den verwendeten Namen und aktualisiere den bereits vorhandenen Branch:
-
-```bash
-git fetch sandbox-<meine-aenderung>
-git switch feat/<meine-aenderung>
-git merge --ff-only sandbox-<meine-aenderung>/feat/<meine-aenderung>
-```
-
-`git fetch` holt nur die Commits; erst der Merge aktualisiert den lokalen Branch und die Dateien. Da der Branch bereits existiert, entfällt `-c`. VS Code zeigt die aktualisierten Dateien normalerweise automatisch an. Prüfe die Änderungen und führe die nötigen Tests erneut aus.
-
-Schlägt `git merge --ff-only` fehl, haben sich die Branches möglicherweise unabhängig voneinander weiterentwickelt. Der Merge verändert in diesem Fall nichts; prüfe die Branch-Historie und kläre die Zusammenführung, bevor du fortfährst.
-
 ### Branch in VS Code mit `main` vergleichen
 
 1. Öffne in VS Code die **Quellcodeverwaltung** und klicke im **Quellcodeverwaltungsdiagramm** mit der rechten Maustaste auf den obersten Commit von `feat/<meine-aenderung>`.
@@ -128,13 +114,90 @@ Schlägt `git merge --ff-only` fehl, haben sich die Branches möglicherweise una
 
 Die Aktion **Vergleich mit Mergebasis** ist hier nicht geeignet: VS Code leitet die Basis aus dem Branch-Ursprung ab und vergleicht dann mit dem Sandbox-Remote statt mit `main`.
 
-Wenn alles passt, pushe den Branch selbst und öffne bei Bedarf einen Pull Request:
+## 5. Nach der Prüfung entscheiden
+
+| Was möchtest du tun? | Nächster Schritt |
+| --- | --- |
+| Pi soll die Änderung noch nachbessern, etwa nach einem Test oder Review. | [Auf demselben Branch nachbessern](#auf-demselben-branch-nachbessern) – auch vor dem ersten Push. |
+| Die Änderung ist fertig und soll nach GitHub. | [Feature-Branch pushen](#feature-branch-pushen). |
+| Die Änderung ist schon in meinem lokalen `main`. Pi soll darauf aufbauen. | [In derselben Sandbox von `main` aus weiterarbeiten](#in-derselben-sandbox-von-main-aus-weiterarbeiten). |
+| Ich brauche die Sandbox nicht mehr. | [Aufräumen](#6-aufräumen). |
+
+### Auf demselben Branch nachbessern
+
+**In Pi:** Lass Pi auf `feat/<meine-aenderung>` nachbessern und wie in Schritt 3 committen. Lass die Sandbox laufen.
+
+**Auf dem Host:** Prüfe mit `git status`, ob der Arbeitsbaum sauber ist. Sichere offene Änderungen zuerst. Der Branch aus Schritt 4 existiert bereits. Aktualisiere ihn, statt ihn neu anzulegen:
+
+```bash
+git fetch sandbox-<meine-aenderung>
+git switch feat/<meine-aenderung>
+git merge --ff-only sandbox-<meine-aenderung>/feat/<meine-aenderung>
+```
+
+`fetch` holt die neuen Commits, `merge` aktualisiert die Dateien. Prüfe und teste den neuen Stand wie in Schritt 4. Wiederhole diesen Ablauf bei Bedarf oder pushe den geprüften Branch.
+
+### Feature-Branch pushen
+
+**Auf dem Host:** Pushe den geprüften Branch beim ersten Mal mit:
 
 ```bash
 git push -u origin feat/<meine-aenderung>
 ```
 
-Wenn alle benötigten Commits auf dem Host vorliegen, stoppe die Sandbox mit `sbx stop <meine-aenderung>` und entferne die Umgebung mit `sbx env rm --name <meine-aenderung>` (ebenfalls aus dem Projektstamm, ohne Pfadangabe). Dabei wird auch das Sandbox-Remote entfernt.
+Danach genügt auf diesem Branch `git push`. Öffne bei Bedarf einen Pull Request. Wenn du keine weiteren Änderungen erwartest, kannst du [aufräumen](#6-aufräumen).
+
+### In derselben Sandbox von `main` aus weiterarbeiten
+
+Nach einem Merge auf dem Host arbeitet Pi noch auf dem alten Branch. Hole deshalb zuerst den lokalen `main` in die Sandbox. Das funktioniert auch ohne Push und ohne GitHub-Zugriff aus der Sandbox.
+
+**1. Auf dem Host: Basis prüfen**
+
+Prüfe mit `git status`, dass `main` ausgecheckt ist und keine Änderungen offen sind. Kontrolliere mit `git log -1 --oneline`, ob der gewünschte Stand vorliegt. Wurde der Pull Request auf GitHub gemergt, aktualisiere zuerst deinen lokalen `main`.
+
+**2. In Pi: Neuen Branch vom Host-Stand abzweigen**
+
+Gib die Befehle einzeln in Pi ein. Prüfe mit `!git status`, dass du auf dem bisherigen Feature-Branch bist. Sichere offene Änderungen, bevor du fortfährst.
+
+```text
+!git fetch /run/sandbox/source main
+```
+
+Nur wenn der Abruf erfolgreich war, bezeichnet `FETCH_HEAD` jetzt den `main` vom Host. Vergleiche ihn mit dem aktuellen Sandbox-Branch:
+
+```text
+!git diff FETCH_HEAD HEAD
+```
+
+Kläre unerwartete Unterschiede, damit keine benötigte Änderung fehlt. Erstelle dann vor dem nächsten `fetch` einen neuen Branch mit einem noch freien Namen:
+
+```text
+!git switch -c feat/<meine-aenderung>-fortsetzung FETCH_HEAD
+```
+
+Der alte Branch bleibt erhalten. Auch nach einem Squash-Merge startet die Fortsetzung so mit der Historie von `main`, nicht mit den alten Einzelcommits. Lass Pi auf dem neuen Branch arbeiten und committen. Lass die Sandbox laufen.
+
+**3. Auf dem Host: Fortsetzung prüfen und übernehmen**
+
+Wiederhole Schritt 4 mit dem neuen Branch. Der Sandbox-Name bleibt gleich. Bei sauberem Arbeitsbaum lauten die Befehle:
+
+```bash
+git fetch sandbox-<meine-aenderung>
+git switch --no-track -c feat/<meine-aenderung>-fortsetzung sandbox-<meine-aenderung>/feat/<meine-aenderung>-fortsetzung
+```
+
+Vergleiche die Fortsetzung in VS Code mit `main` und teste sie. Wenn alles passt, wähle den für dein Projekt vorgesehenen Weg:
+
+- **Pull Request:** Pushe mit `git push -u origin feat/<meine-aenderung>-fortsetzung` und öffne einen Pull Request. Nutze diesen Weg, wenn direkte Pushes auf `main` gesperrt sind.
+- **Direkt in `main` übernehmen:** Prüfe, ob dein lokaler `main` aktuell ist. Wechsle mit `git switch main` auf diesen Branch und führe `git merge --ff-only feat/<meine-aenderung>-fortsetzung` aus. Teste nach erfolgreichem Merge erneut und pushe selbst mit `git push origin main`.
+
+### Wenn `git merge --ff-only` scheitert
+
+Der Zielbranch bleibt unverändert. Prüfe, ob auf dem Host, in der Sandbox oder auf GitHub unabhängig voneinander neue Commits entstanden sind. Kläre zuerst, wie du diese Änderungen zusammenführst, bevor du pushst.
+
+## 6. Aufräumen
+
+Wenn alle benötigten Commits auf dem Host vorliegen und du nicht mehr in der Sandbox weiterarbeiten möchtest, stoppe sie mit `sbx stop <meine-aenderung>` und entferne die Umgebung mit `sbx env rm --name <meine-aenderung>` (ebenfalls aus dem Projektstamm, ohne Pfadangabe). Dabei wird auch das Sandbox-Remote entfernt.
 
 Weitere Details: [Docker-Dokumentation zum Clone-Modus](https://docs.docker.com/ai/sandboxes/workflows/git/#clone-mode).
 
