@@ -70,7 +70,7 @@ Optionale Hinweise zu [Websuche](#pi-websuche-für-ein-projekt), [Web-Vorschau](
 
 Gib Pi Ziel und Akzeptanzkriterien. Ergänze den Arbeitsauftrag zum Beispiel so:
 
-> Erstelle `feat/<meine-aenderung>` auf Basis von `main`. Setze nur die beschriebene Änderung um, aktualisiere die betroffene Dokumentation und führe die relevanten Prüfungen aus. Nenne die gelaufenen Prüfungen und offenen Punkte. Pushe nicht nach GitHub.
+> Erstelle den Git Branch `feat/<meine-aenderung>` auf Basis von `main`. Setze nur die beschriebene Änderung um, aktualisiere die betroffene Dokumentation und führe die relevanten Prüfungen aus. Nenne die gelaufenen Prüfungen und offenen Punkte. Pushe nicht nach GitHub.
 
 ### In der Sandbox committen
 
