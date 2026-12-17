@@ -6,10 +6,20 @@ Diese Einrichtung ist einmalig pro Rechner nötig. Danach kannst du [ein bestehe
 2. Erstelle unter [OpenRouter → API Keys](https://openrouter.ai/settings/keys) einen API-Schlüssel und lege bei Bedarf ein Ausgabenlimit fest. Hinterlege ihn **auf dem Host**:
 
    ```bash
-   sbx secret set-custom --host openrouter.ai --env OPENROUTER_API_KEY --header Authorization
+   sbx --cloud=false secret set-custom --host openrouter.ai --env OPENROUTER_API_KEY \
+     --header Authorization --header X-Api-Key
    ```
 
-   Gib den Schlüssel erst an der interaktiven Eingabeaufforderung ein. Das Secret gilt standardmäßig für alle lokalen Sandboxes, ist aber an `openrouter.ai` gebunden. Pi erhält nur einen Platzhalter; der Proxy ersetzt ihn im `Authorization`-Header. Hinterlege den echten Schlüssel weder in Pi noch in der Projektkonfiguration. Das Secret wird beim Erstellen übernommen; vorhandene Sandboxes müssen dafür neu angelegt werden.
+   Gib den Schlüssel erst an der interaktiven Eingabeaufforderung ein. Das Secret gilt standardmäßig für alle lokalen Sandboxes, ist aber an `openrouter.ai` gebunden. Pi erhält nur einen Platzhalter; der Proxy ersetzt ihn in den freigegebenen Headern `Authorization` und `X-Api-Key`. Letzteren benötigen insbesondere Anthropic-Modelle über OpenRouter. Hinterlege den echten Schlüssel weder in Pi noch in der Projektkonfiguration. Das Secret wird beim Erstellen übernommen; vorhandene Sandboxes müssen für ein neu hinterlegtes Secret neu angelegt werden.
+
+   Ist das OpenRouter-Secret bereits nur für `Authorization` hinterlegt, kannst du die Header auf dem Host ergänzen, ohne den Schlüssel erneut einzugeben. Ersetze `<platzhalter>` durch den in der Fehlermeldung genannten Secret-Platzhalter:
+
+   ```bash
+   sbx --cloud=false secret set-custom --placeholder='<platzhalter>' \
+     --header Authorization --header X-Api-Key
+   ```
+
+   Wurde das Secret nur für eine bestimmte Sandbox hinterlegt, ergänze nach `set-custom` außerdem `--sandbox=<name>`.
 3. Klone dieses Repository an einen festen Ort, etwa `~/dev/pi-sandbox-dev-workflow`, und verlinke die globale Konfiguration und die Kits:
 
    ```bash
