@@ -30,6 +30,10 @@ Check for `agent: pi`, `clone: true`, a workspace ending in `/project`, and loca
 ./scripts/test-sandbox.sh
 ```
 
+**The worktree is not the test repository.** The worktree supplies the configuration. The script creates a separate temporary Git repository on the host, and Pi works in a clone of that temporary repository. Only the temporary repository has the test sandbox remote.
+
+If you want to verify Git transfer, **copy the `git -C …` command before answering `y`**. Paste it into a second host terminal, but wait until you have created the `smoke` commit in Pi before running it. Each run uses a new path and remote.
+
 Review the fresh plan, enter `y` and review any `sbx` approval prompts. In Pi, enter each command separately:
 
 ```text
@@ -55,15 +59,31 @@ In Pi, create a disposable commit:
 !git rev-parse HEAD
 ```
 
-While Pi is running, open a second **host** terminal. Substitute the test repository path and remote printed by the script:
+**1. Identify the expected hash in Pi.** Keep the full commit hash printed by `!git rev-parse HEAD` visible, not the short ID in the commit summary. Leave Pi running.
 
-```bash
-cd '<test repository>'
-git fetch '<sandbox remote>'
-git rev-parse '<sandbox remote>/smoke'
+**2. Get the actual hash on the host.** In the second host terminal, run the command you copied before startup. You can stay in `workflow-test` or any other directory: `git -C` targets the temporary repository for both commands. Look for the full hash printed by `git rev-parse` after the fetch messages.
+
+**3. Compare the two hashes.** Example of a passing test (your hash will differ):
+
+```text
+Pi (HEAD):            7b2a193e04fd81c56709b4a18d362fce928ab650
+Host (remote smoke):  7b2a193e04fd81c56709b4a18d362fce928ab650
 ```
 
-The two hashes must match. Nothing needs to be pushed.
+- **PASS:** The fetch succeeded and both full hashes match exactly. The host fetched the same commit you created in Pi. No push is needed.
+- **FAIL:** A command failed, a hash is missing, or the hashes differ. Keep Pi running and check that you fetched the `smoke` branch from this run’s sandbox remote before retrying.
+
+If you missed the command, run `sbx --cloud=false ls` on the host. Find your `pi-test-…` sandbox and copy its **WORKSPACE** path ending in `/project`. Use that path, not the worktree. Replace the placeholder below, then copy the full `sandbox-pi-test-…` name from the remote list, including `sandbox-`:
+
+```bash
+cd '<WORKSPACE path>'
+git remote
+```
+
+```bash
+git fetch '<full remote name>'
+git rev-parse '<full remote name>/smoke'
+```
 
 ## Clean up
 

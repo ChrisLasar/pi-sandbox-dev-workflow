@@ -29,6 +29,10 @@ git -C "$project" -c user.name=Test -c user.email=test@example.invalid commit -q
 args=(--name "$name" "$project/sbxenv.yaml" "$tmp/sbxenv.yaml")
 sbx --cloud=false env plan "${args[@]}"
 if [[ ${1:-} == --plan ]]; then exit 0; fi
+remote="sandbox-$name"
+printf '\nGit transfer: the temporary repository is separate from your worktree.\n'
+printf 'Copy this command now. After committing smoke in Pi, run it in a second host terminal from any directory:\n\n'
+printf 'git -C %q fetch %q && git -C %q rev-parse %q\n\n' "$project" "$remote" "$project" "$remote/smoke"
 read -r -p 'Check clone: true, the temporary project and kit paths. Start Pi? [y/N] ' answer
 case $answer in y|Y) ;; *) exit 0 ;; esac
 
