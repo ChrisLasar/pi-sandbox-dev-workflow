@@ -1,0 +1,72 @@
+# Test sandbox changes before installing them
+
+Run [test-sandbox.sh](../scripts/test-sandbox.sh) on the **host**, not inside the Pi sandbox that developed the change. You need Bash, Git, a local `sbx` installation and a Docker login. See [machine setup](./rechner-einrichten.md) for the optional OpenRouter check. You do not need to install the candidate configuration globally.
+
+## Keep the installed version stable
+
+The documented installation uses **symlinks**. Switching branches in the linked checkout changes what future sandboxes load, even without an installation step. Keep that checkout on a known-good commit. For example, after Pi commits to `feat/workflow-doku` in a running sandbox named `workflow-doku`, use a separate worktree on the host:
+
+```bash
+git fetch sandbox-workflow-doku
+git worktree add --detach ../workflow-test sandbox-workflow-doku/feat/workflow-doku
+cd ../workflow-test
+```
+
+If your checkout is not linked to the global settings, you can test directly from its root. The script reads the working files, including uncommitted edits. Review configuration and kit changes before running them: a disposable workspace does not isolate host commands, shared Pi settings, sessions or globally configured credentials.
+
+## Preview the candidate
+
+```bash
+./scripts/test-sandbox.sh --plan
+```
+
+The script copies [the global template](../sbxenv.global.yaml) and [kits](../sandbox/) into a temporary directory and creates a small Git repository with an initial commit. Two explicit environment paths bypass the installed defaults. The first file sets the project directory and contains only the schema version. The second resolves its kit paths relative to the temporary installation. This tests the global defaults, not optional project overrides.
+
+Check for `agent: pi`, `clone: true`, a workspace ending in `/project`, and local kits under the temporary `.sbx-kits` directory. The Git remote should belong to the temporary project. A plan does not install kits or prove that Pi starts. Preview mode removes the temporary files on exit.
+
+## Run a smoke test
+
+```bash
+./scripts/test-sandbox.sh
+```
+
+Review the fresh plan, enter `y` and review any `sbx` approval prompts. In Pi, enter each command separately:
+
+```text
+!git status -sb
+!git log -1 --oneline
+!pi --version
+!pi list
+!python3 --version
+!python3 -m venv .venv && .venv/bin/python --version
+```
+
+Expect a clean `main` with `Initialize test project`, the Pi version, the package declared in [the Pi package kit](../sandbox/pi-packages/pi-packages.yaml), and Python working both directly and in a virtual environment. Add a check specific to the change under test.
+
+Optionally select an OpenRouter model with `/model` and send `Reply only with OK.` This uses the configured provider and may incur charges. Do not paste a key into Pi.
+
+## Verify Git transfer (optional)
+
+In Pi, create a disposable commit:
+
+```text
+!git switch -c smoke
+!git -c user.name=Test -c user.email=test@example.invalid commit --allow-empty -m smoke
+!git rev-parse HEAD
+```
+
+While Pi is running, open a second **host** terminal. Substitute the test repository path and remote printed by the script:
+
+```bash
+cd '<test repository>'
+git fetch '<sandbox remote>'
+git rev-parse '<sandbox remote>/smoke'
+```
+
+The two hashes must match. Nothing needs to be pushed.
+
+## Clean up
+
+Exit Pi normally. The script force-removes the named test sandbox and deletes the temporary project, including all test commits. If startup or cleanup fails or you interrupt the run, use the recovery command printed before Pi started. If no sandbox was created, verify that first and remove only the printed temporary directory.
+
+If you created the detached worktree above, return to the original checkout and run `git worktree remove ../workflow-test` after saving any edits. Only update the linked checkout once the candidate passes review and testing.

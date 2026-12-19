@@ -10,3 +10,4 @@ Die [Projektanweisungen für Agenten](./AGENTS.md) halten diesen Arbeitsablauf f
 
 - [Neuen Rechner für `sbx` und OpenRouter einrichten](./how-tos/rechner-einrichten.md)
 - [Ein bestehendes Repository mit Pi ändern](./how-tos/bestehendes-repository-aendern.md)
+- [Test sandbox changes before installing them](./how-tos/test-sandbox.md)
