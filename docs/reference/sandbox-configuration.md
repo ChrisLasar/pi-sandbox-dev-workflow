@@ -39,7 +39,7 @@ Without path arguments, `sbx env` combines the installed global settings with pr
 | [`pi-packages`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-packages/pi-packages.yaml) | The global Pi package `npm:@juicesharp/rpiv-ask-user-question`. |
 | [`pi-prompts`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-prompts/pi-prompts.yaml) | The `/commit` prompt template. |
 | [`python`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/python/python.yaml) | Python 3 and support for virtual environments. |
-| [`openrouter`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/openrouter/openrouter.yaml) | Runtime access to `openrouter.ai:443`. The API key is configured separately during [machine setup](../how-tos/set-up-a-machine.md). |
+| [`openrouter`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/openrouter/openrouter.yaml) | Runtime access to `openrouter.ai:443`. The API key is configured separately when you [connect a model provider](../how-tos/connect-a-model-provider.md). |
 
 ## Optional kits
 

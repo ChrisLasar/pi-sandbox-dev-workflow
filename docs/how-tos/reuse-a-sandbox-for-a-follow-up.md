@@ -1,7 +1,7 @@
 ---
 title: Reuse a sandbox for a follow-up
 parent: How-to guides
-nav_order: 9
+nav_order: 8
 ---
 
 # Reuse a sandbox for a follow-up

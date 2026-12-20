@@ -60,6 +60,6 @@ Keep needed commits on a host branch before removing the sandbox. Removal discar
 
 ## Where the work runs
 
-OpenRouter handles model requests remotely, while the sandbox uses local CPU and memory for commands such as builds and tests. The [project override settings](../reference/sandbox-configuration.md#project-overrides) control the resources assigned to the sandbox.
+Your configured model provider handles model requests remotely, while the sandbox uses local CPU and memory for commands such as builds and tests. The [project override settings](../reference/sandbox-configuration.md#project-overrides) control the resources assigned to the sandbox.
 
 For the commands to fetch, review, and remove a sandbox, see [Change an existing repository](../how-tos/change-an-existing-repository.md).

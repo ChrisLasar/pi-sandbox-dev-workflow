@@ -1,12 +1,12 @@
 ---
 title: Test sandbox changes
 parent: How-to guides
-nav_order: 3
+nav_order: 4
 ---
 
 # Test sandbox changes before installing them
 
-Check a candidate sandbox configuration before installing it. Run the script on the host with the [script prerequisites](../reference/test-sandbox-script.md). The optional model check also needs the OpenRouter key from [machine setup](./set-up-a-machine.md).
+Check a candidate sandbox configuration before installing it. Run the script on the host with the [script prerequisites](../reference/test-sandbox-script.md).
 
 ## Keep the installed version stable
 
@@ -52,7 +52,7 @@ Review the fresh plan, enter `y` and review any `sbx` approval prompts. In Pi, e
 
 Expect a clean `main` with `Initialize test project`, the Pi version, the package declared in [the Pi package kit](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-packages/pi-packages.yaml), the `/commit` template from [the prompt template kit](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-prompts/pi-prompts.yaml) (type `/` to see it in the command list), and Python working both directly and in a virtual environment. Add a check specific to the change under test.
 
-Optionally select an OpenRouter model with `/model` and send `Reply only with OK.` This uses the configured provider and may incur charges. Do not paste a key into Pi.
+Optionally select a model with `/model` under your configured provider and send `Reply only with OK.` This uses the configured provider and may incur charges. Do not paste a key into Pi.
 
 ## Verify Git transfer (optional)
 
