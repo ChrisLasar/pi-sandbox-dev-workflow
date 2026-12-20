@@ -18,6 +18,25 @@ capabilities:
         - command: [apt-get, install, -y, --no-install-recommends, ruby, ruby-dev, bundler, build-essential]
           user: "0"
           description: Install Ruby, Bundler and native gem build tools
+      startup:
+        - command: |
+            set -eu
+            state_dir="$HOME/.local/state/jekyll-preview"
+            mkdir -p "$state_dir"
+            exec 9>"$state_dir/server.lock"
+            flock -n 9 || exit 0
+            exec >"$state_dir/preview.log" 2>&1
+
+            cd "${WORKSPACE_DIR:?No workspace assigned}"
+            export BUNDLE_FROZEN=true
+            bundle config set --local path vendor/bundle
+            bundle check || bundle install
+            exec bundle exec jekyll serve --source docs --host 0.0.0.0 --port 4000 --watch
+          user: agent
+          env: [WORKSPACE_DIR]
+          background: true
+          description: Start and watch the Jekyll preview
+  - type: com.docker.sandbox/long-running@1
   - type: com.docker.sandbox/port@1
     config:
       name: jekyll

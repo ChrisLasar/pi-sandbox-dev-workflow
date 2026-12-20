@@ -6,7 +6,7 @@ Start with the [documentation](./docs/index.md) or browse the [published site](h
 
 ## Preview the documentation locally
 
-Use the [Jekyll sandbox kit](./docs/how-tos/preview-documentation.md) to build and preview the site without installing Ruby on your host.
+Use the [Jekyll sandbox kit](./docs/how-tos/preview-documentation.md) to start a local preview automatically when the sandbox starts. Jekyll rebuilds the site when files in `docs/` change, without requiring Ruby on your host.
 
 Alternatively, from the repository root with Ruby 3.3 and Bundler installed:
 

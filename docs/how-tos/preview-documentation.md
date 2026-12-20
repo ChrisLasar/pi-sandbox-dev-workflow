@@ -6,7 +6,7 @@ render_with_liquid: false
 
 # Build and preview this site locally
 
-Use the optional Jekyll kit to build and preview this site in a **local** Pi sandbox without installing Ruby on your host. First [set up your machine for Pi and `sbx`](./set-up-a-machine.md).
+Use the optional Jekyll kit to build and preview this site in a **local** Pi sandbox without installing Ruby on your host. First [set up your machine for Pi and `sbx`](./set-up-a-machine.md). The kit requires `sbx` v0.47.0 or later.
 
 ## 1. Enable the kit for this repository
 
@@ -27,34 +27,30 @@ sbx --cloud=false env run --name jekyll-preview
 
 The preview uses the sandbox clone, not the host checkout. Commit host edits before creating the clone if you want them in the preview, or edit the files in the sandbox.
 
-## 2. Install gems and build
+## 2. Open the preview
 
-Leave Pi running. In a second host terminal at the repository root, open a shell in the same sandbox:
+Jekyll starts in the background each time the sandbox starts. Bundler installs missing gems into `vendor/bundle/` without changing `Gemfile.lock`, so the first start may take a little longer. Jekyll builds the site into `_site/` and watches `docs/` for changes.
 
-```bash
-sbx --cloud=false env exec --name jekyll-preview -it bash
-```
-
-In the sandbox shell, run these commands from the repository root. Bundler installs the gems from `Gemfile.lock` into `vendor/bundle/`. Jekyll writes the generated site to `_site/`.
-
-```bash
-bundle config set --local path vendor/bundle
-bundle install
-bundle exec jekyll build --source docs
-```
-
-## 3. Open the preview
-
-In the sandbox shell, start the preview server:
-
-```bash
-bundle exec jekyll serve --source docs --host 0.0.0.0 --port 4000
-```
-
-The kit forwards sandbox port 4000 to a loopback port chosen by `sbx`. In a host terminal, look up the forwarded port:
+The kit forwards sandbox port 4000 to a loopback port chosen by `sbx`. In a second host terminal, look up the current port:
 
 ```bash
 sbx --cloud=false port ls jekyll-preview
 ```
 
-Open `http://127.0.0.1:<host-port>/` in your host browser, replacing `<host-port>` with the listed host port. Jekyll rebuilds when files in the sandbox’s `docs/` directory change; refresh the browser to see the result. Press Ctrl+C in the sandbox shell to stop the server. See [the cleanup steps](./change-an-existing-repository.md#6-clean-up) when you no longer need the sandbox.
+Open `http://127.0.0.1:<host-port>/` in your host browser, replacing `<host-port>` with the listed host port. Save changes under `docs/` in the sandbox clone, then refresh the browser to see the rebuilt page.
+
+## 3. Check the log or stop the preview
+
+If the page does not load, check the preview log from a host terminal:
+
+```bash
+sbx --cloud=false exec jekyll-preview tail -n 50 /home/agent/.local/state/jekyll-preview/preview.log
+```
+
+Closing Pi does not stop the sandbox or the preview. To stop both while keeping your work, run this on the host:
+
+```bash
+sbx --cloud=false stop jekyll-preview
+```
+
+Run `sbx --cloud=false env run --name jekyll-preview` from the repository root to start them again. Look up the forwarded port again in case it changed. To remove the sandbox after saving your work, follow [the cleanup steps](./change-an-existing-repository.md#6-clean-up).
