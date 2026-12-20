@@ -2,7 +2,7 @@
 
 ## Purpose of this repository
 
-This repository documents workflows that let developers run agentic development work on their own machines, with the agent isolated in a sandbox and the developer reviewing the result before publishing it. The motivation is to avoid dependence on a single provider: a hosted agent platform or a single model provider sets prices and limits for the whole workflow, and a price rise or tighter limits forces the developer to accept new conditions or rebuild the workflow. Keep the workflows flexible instead: describe each workflow in terms of an agent harness, an isolation mechanism, a model provider, and a host review step, so individual tools can be replaced and the workflow can adapt to the project. Pi is the first agent harness and Docker Sandboxes (`sbx`) the first isolation mechanism. The only workflow documented so far is a simple Git-based one; temporary projects without Git and workflows with closer GitHub interaction are planned directions, so do not present them as documented until a page describes them. The [home page](./docs/index.md) covers the motivation, the starter-kit contents, and the abstract idea of adaptable workflows without listing unbuilt workflows. Write documentation in English.
+This repository documents workflows that let developers run agentic development work on their own machines, with the agent isolated in a sandbox and the developer reviewing the result before publishing it. The motivation is to avoid dependence on a single provider: a hosted agent platform or a single model provider sets prices and limits for the whole workflow, and a price rise or tighter limits forces the developer to accept new conditions or rebuild the workflow. Keep the workflows flexible instead: describe each workflow in terms of an agent harness, an isolation mechanism, a model provider, and a host review step, so individual tools can be replaced and the workflow can adapt to the project. Pi is the first agent harness and Docker Sandboxes (`sbx`) the first isolation mechanism. The only workflow documented so far is a simple Git-based one; temporary projects without Git and workflows with closer GitHub interaction are planned directions, so do not present them as documented until a page describes them. The [home page](./docs/index.md) covers the motivation, the starter-kit contents, and the abstract idea of adaptable workflows without naming a specific model provider or listing unbuilt workflows. Write documentation in English.
 
 Keep the setup simple. Prefer few prerequisites and short, easy-to-follow steps. Add tools, dependencies, configuration, or automation only when they meet a concrete need that the existing setup cannot reasonably handle.
 
@@ -19,9 +19,11 @@ Follow [Diátaxis](https://diataxis.fr/) for all documentation in `docs/`. Choos
 | `docs/reference/` | Look up facts | Configuration keys, defaults, commands, and behavior. |
 | `docs/explanation/` | Understand the workflow | Concepts, rationale, and trade-offs. |
 
+Keep workflow documentation for users adapting the starter kit in their own projects separate from guides for maintaining this repository or its site. Put repository and site maintenance guides under `Contributing and maintenance` (`docs/contributing/`).
+
 Give each page one primary purpose. If a topic needs several types, split the content and link between them rather than duplicating it. When changing a script, kit, or configuration key, check the relevant how-to, reference, and `sbxenv` examples. Update any that no longer match.
 
-Give new content pages `title`, `parent` (the section index title), and `nav_order` in their YAML front matter. Use relative links with the `.md` extension for other documentation pages. When adding or moving pages or changing `docs/_config.yml` or a Mermaid diagram, use the [Jekyll preview](./docs/how-tos/preview-documentation.md) to check affected navigation, links, and diagrams in the browser. A successful build alone does not verify browser rendering.
+Give new content pages `title`, `parent` (the section index title), and `nav_order` in their YAML front matter. Use relative links with the `.md` extension for other documentation pages. When adding or moving pages or changing `docs/_config.yml`, custom styles, or a Mermaid diagram, verify the rendered navigation, links, styles, and diagrams in a browser; a successful `jekyll build` alone does not verify browser rendering. In this repository's sandbox, `sandbox/jekyll/jekyll.yaml` already runs a persistent Jekyll preview server on port `4000`. Do not run `pkill -f "jekyll serve"` or bind a temporary server to port `4000`. For isolated checks (such as testing `--baseurl /pi-sandbox-dev-workflow`), use a temporary `--destination` and a different port, stop only your own PID, and use `chromium-headless-shell` (`--no-sandbox --disable-dev-shm-usage`) to inspect the rendered pages. See [Preview the documentation](./docs/how-tos/preview-documentation.md) for host preview details.
 
 ## Workflow
 
@@ -29,7 +31,7 @@ Give new content pages `title`, `parent` (the section index title), and `nav_ord
 2. Prepare changes so the user can review and validate them in VS Code. In clone mode, distinguish uncommitted changes from commits the user can fetch. Report which checks ran, what remains unverified, and any required host steps with the actual sandbox name.
 3. The user validates the results in VS Code and pushes them to GitHub. Agents do not push.
 
-Use `.pi/settings.json` for Pi settings that apply only to this repository. Do not change global Pi settings or document repository-specific model choices as workflow defaults.
+Use `.pi/settings.json` for Pi settings that apply only to this repository. Do not change global Pi settings or document repository-specific Pi settings as workflow defaults.
 
 ## Official online documentation for agents
 
