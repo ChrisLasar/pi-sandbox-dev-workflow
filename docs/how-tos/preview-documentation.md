@@ -1,12 +1,13 @@
 ---
 title: Preview the documentation
-nav_order: 5
+parent: How-to guides
+nav_order: 4
 render_with_liquid: false
 ---
 
 # Build and preview this site locally
 
-Use the optional Jekyll kit to build and preview this site in a **local** Pi sandbox without installing Ruby on your host. First [set up your machine for Pi and `sbx`](./set-up-a-machine.md). The kit requires `sbx` v0.47.0 or later.
+Use the optional Jekyll kit to build and preview this site in a **local** Pi sandbox without installing Ruby on your host. First [set up your machine for Pi and `sbx`](./set-up-a-machine.md). The kit requires `sbx` v0.47.0 or later. If you already have Ruby on your machine, you can [preview the site on the host](#preview-the-site-on-the-host) instead.
 
 ## 1. Enable the kit for this repository
 
@@ -54,3 +55,14 @@ sbx --cloud=false stop jekyll-preview
 ```
 
 Run `sbx --cloud=false env run --name jekyll-preview` from the repository root to start them again. Look up the forwarded port again in case it changed. To remove the sandbox after saving your work, follow [the cleanup steps](./change-an-existing-repository.md#6-clean-up).
+
+## Preview the site on the host
+
+With Ruby 3.3 and Bundler installed, run these commands from the repository root:
+
+```bash
+bundle install
+bundle exec jekyll serve --source docs
+```
+
+Open <http://localhost:4000/>. Jekyll serves `docs/index.md` as the home page and rebuilds when you save changes under `docs/`.

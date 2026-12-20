@@ -1,7 +1,7 @@
 ---
 title: Change an existing repository
-nav_order: 3
-render_with_liquid: false
+parent: How-to guides
+nav_order: 2
 ---
 
 # Change an existing repository with Pi
@@ -10,44 +10,7 @@ Pi works in a local `sbx` sandbox in clone mode. Your host checkout stays unchan
 
 Before you start, [set up your machine for Pi and `sbx`](./set-up-a-machine.md).
 
-## How the Git repositories fit together
-
-```mermaid
-sequenceDiagram
-    actor User
-    participant GitHub as GitHub (origin)
-    participant Host as Host repository
-    participant Sandbox as Sandbox clone
-
-    Note over GitHub,Host: GitHub and the host repository already exist
-    User->>Host: Prepare the base branch
-    opt Update remote-tracking refs
-        Host->>GitHub: git fetch origin
-        GitHub-->>Host: Commits and remote-tracking refs
-    end
-    User->>Host: sbx env run --name <my-change>
-    Host->>Sandbox: Create a sandbox and a separate clone
-    Note over Host: sbx configures the sandbox remote
-    User->>Sandbox: Give Pi the task
-    Sandbox->>Sandbox: Edit and commit files
-    User->>Host: git fetch sandbox-<my-change>
-    Host->>Sandbox: Fetch commits and branch refs
-    Sandbox-->>Host: Committed changes
-    User->>Host: git switch: check out a local branch
-    User->>Host: Review changes and run git push
-    Host->>GitHub: Push the branch
-    User->>Host: sbx stop and sbx env rm
-    Host->>Sandbox: Remove the sandbox and its clone
-    Note over Host: The sandbox remote is removed; the local branch stays
-    Note over GitHub: The pushed branch stays
-```
-
-- **GitHub and host:** The GitHub repository and your host repository exist independently of the sandbox. Both survive sandbox removal. `origin` usually points to the GitHub repository; it is a remote configuration, not another local copy. `git fetch origin` updates remote-tracking refs without updating your local `main` branch.
-- **Sandbox:** On first launch, `sbx env run` creates a separate clone of the host repository. Pi edits and commits there. Changes are not automatically synced between the host and sandbox. Restarting an existing sandbox reuses its clone. The clone inherits network remotes such as `origin` by default, but in this workflow you push only from the host.
-- **Sandbox remote:** On creation, `sbx` configures `sandbox-<my-change>` in the host repository. This remote points to the clone; it is not another working directory. `git fetch` transfers commits and updates remote-tracking refs without changing files in the host working tree. `git switch` creates and checks out the local branch. Only `git push` sends the branch to GitHub.
-- **Cleanup:** `sbx stop` stops the sandbox without deleting its clone. The sandbox remote is unavailable until you restart the sandbox. `sbx env rm` removes the sandbox, clone, and sandbox remote. First make sure all commits you need are on a local branch: commits that exist only in the sandbox and uncommitted changes are lost when you remove it. The host branch and commits pushed to GitHub are unaffected.
-
-**Important:** Uncommitted host changes are not copied into the clone. However, the host repository is also mounted read-only at `/run/sandbox/source`, where the sandbox can read uncommitted files. The clone is not a Git worktree linked to the host repository.
+For an overview of the host, sandbox and GitHub repositories, see [why the workflow uses clone mode](../explanation/clone-mode.md).
 
 ## 1. Prepare the base branch
 
@@ -55,7 +18,7 @@ Open a terminal at the root of the Git repository on the host. Use `git status` 
 
 ## 2. Create the sandbox and start Pi
 
-The global configuration in [`sbxenv.global.yaml`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sbxenv.global.yaml) applies to every project automatically. Project-specific settings are optional. If needed, copy [`sbxenv.project.yaml`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sbxenv.project.yaml) to `sbxenv.yaml` in the project root and add only what the project needs (for example, `env`, `ports`, extra `kits`, or `sandboxOptions`). Project settings override individual global values and extend lists such as `kits`.
+The global configuration applies automatically. If the project needs additional settings, copy the [project template](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sbxenv.project.yaml) to `sbxenv.yaml` in the project root and add only what the project needs. See the [configuration reference](../reference/sandbox-configuration.md) for the available settings and kits.
 
 Replace `<my-change>`, including the angle brackets, with your sandbox name in every command, for example `login-form`. Run the commands on the host from the project root **without a path argument**. An explicit path skips `~/.sbxenv.yaml`:
 
@@ -64,13 +27,11 @@ sbx env plan --name <my-change>
 sbx env run --name <my-change>
 ```
 
-Check the plan before approving it: it must show `clone: true`. The global configuration sets up Pi sessions, packages, prompt templates, Python, and OpenRouter access. Pi sessions and personal settings stay on the host when the sandbox is removed. The [local kits](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/tree/main/sandbox) list the packages they install and the network destinations they allow. Install project dependencies in the sandbox using the versions and lockfiles the project specifies.
+Check the plan before approving it: it must show `clone: true`. Install project dependencies in the sandbox using the versions and lockfiles the project specifies.
 
-Kit configuration and secrets are applied at creation time. To change them, use a new sandbox name or fetch all needed commits to the host first and recreate the sandbox (see step 4).
+Kit configuration and secrets are applied at creation time. To change them, use a new sandbox name or [fetch all needed commits to the host](#4-fetch-and-review-the-result-on-the-host) before recreating the sandbox.
 
 `sbx env run` starts Pi directly. Use `/model` to pick a model **under the `openrouter` provider**. If the key is configured on the host, you do not need `/login`. Check the connection with a short prompt that contains no project data, such as “Reply only with OK.”
-
-See the optional notes on [web search](#enable-web-search-in-pi), [web previews](#open-a-web-preview), and [Apple Silicon](#apple-silicon) below.
 
 ## 3. Make the change in the sandbox
 
@@ -207,42 +168,7 @@ Once all the commits you need are on the host and you are done with the sandbox,
 
 For more details, see the [Docker documentation on clone mode](https://docs.docker.com/ai/sandboxes/workflows/git/#clone-mode).
 
-## Optional notes
+## Related tasks
 
-### Enable web search in Pi
-
-Add the [`pi-web-access`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-web-access/pi-web-access.yaml) mixin to the project's `sbxenv.yaml`. Replace the path with the absolute path to the kit in your home directory. In the project file, `${{ env.fileDir }}` refers to the project directory:
-
-```yaml
-schemaVersion: "1"
-kits:
-  - /Users/YOUR-NAME/.sbx-kits/pi-web-access
-```
-
-Check that `sbx env plan --name <my-change>` lists the kit in addition to the global kits, then create a new sandbox. The kit installs [`pi-web-access`](https://pi.dev/packages/pi-web-access) and lists the allowed network destinations. Exa works without a key by default. To use DuckDuckGo, select it explicitly as the provider or configure it in `searchRouting`. Private GitHub content requires the appropriate credentials.
-
-For YouTube video analysis, also store a Gemini API key on the host and recreate the sandbox:
-
-```bash
-sbx secret set-custom --host generativelanguage.googleapis.com --env GEMINI_API_KEY --header x-goog-api-key
-```
-
-Enter the key only at the interactive prompt. The secret is available to all local sandboxes by default, but is scoped to the Gemini host. Inside the sandbox, only a placeholder is visible. Extracting frames from YouTube videos also needs `yt-dlp`, `ffmpeg`, and possibly network access to additional video hosts. The kit does not install those tools.
-
-Network permissions apply to the entire sandbox. Search queries, as well as video URLs and prompts used for video analysis, are sent to external providers. Do not include confidential information and be aware of possible charges. Fetching pages from other domains, accessing other GitHub destinations, or using other search providers may require more network permissions. Exa with an API key also uses a different endpoint from the one already allowed. Grant access to additional destinations only when needed. Test the search with a public, innocuous query.
-
-### Open a web preview
-
-Start the development server in the sandbox so it listens on `0.0.0.0`, for example with `npm run dev -- --host 0.0.0.0` for Vite. With the sandbox running, publish the port on the host:
-
-```bash
-sbx port publish <my-change> 127.0.0.1:5173:5173
-```
-
-Open `http://127.0.0.1:5173` in your browser. Change the port number to match your project.
-
-### Apple Silicon
-
-On a Mac, [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/install/) requires Apple Silicon and macOS 14 or later, but not Docker Desktop. The OpenRouter model runs remotely. Local resources go mainly to the sandbox, VS Code, and builds or tests.
-
-Start with the defaults. If memory pressure stays high, stop unused sandboxes first. For a new sandbox running a lightweight project, try `sandboxOptions.memory: 4g` and `sandboxOptions.cpus: 4` in a [local override file](https://docs.docker.com/ai/sandboxes/configuration/environment-files/#combine-team-defaults-and-personal-settings) if needed. For native dependencies, use `linux/arm64` and install Node and Python dependencies in the sandbox rather than copying `node_modules` or `.venv` from your Mac.
+- [Enable web search in Pi](./enable-web-search.md)
+- [Open a web preview](./open-a-web-preview.md)

@@ -1,12 +1,12 @@
 ---
 title: Set up a machine
-nav_order: 2
-render_with_liquid: false
+parent: How-to guides
+nav_order: 1
 ---
 
 # Set up a machine for Pi and `sbx`
 
-Do this once on each machine. Then you can [change an existing repository with Pi](./change-an-existing-repository.md).
+Do this once on each machine. Then you can [try the workflow in a practice repository](../tutorials/first-sandbox-change.md) or [change an existing repository](./change-an-existing-repository.md).
 
 1. Install Git and [Docker Sandboxes (`sbx`)](https://docs.docker.com/ai/sandboxes/install/) on the host, then sign in to Docker with `sbx login`. You do not need to install Pi on the host.
 2. Create a key under [OpenRouter → API Keys](https://openrouter.ai/settings/keys) and set a spending limit if needed. Store the key **on the host**:
@@ -33,7 +33,7 @@ Do this once on each machine. Then you can [change an existing repository with P
    ln -s ~/dev/pi-sandbox-dev-workflow/sandbox ~/.sbx-kits
    ```
 
-   `sbx env` loads `~/.sbxenv.yaml` automatically when you do not specify a path. The kit paths use `${{ env.fileDir }}`, which resolves to the directory containing the configuration file in your home directory. Keep the symlinks there rather than replacing them with copies. Kit changes take effect when a sandbox is created.
+   Keep the symlinks there rather than replacing them with copies. The [configuration reference](../reference/sandbox-configuration.md) lists what `sbx env` loads from these paths.
 4. Allow the sandbox to write text to the host clipboard so Pi's `/copy` command and mouse selection work:
 
    ```bash

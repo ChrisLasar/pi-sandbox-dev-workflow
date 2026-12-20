@@ -10,9 +10,11 @@ This project documents a personal workflow for using Pi in Docker Sandboxes (`sb
 
 For regular project work, run Pi interactively in a sandbox in clone mode. Fetch the agent's commits back to the host, review and test them in VS Code, and push to GitHub yourself. Use direct mode only for short-lived projects or experiments.
 
-## How-tos
+## Find the right guide
 
-- [Set up a machine](./how-tos/set-up-a-machine.md) — install Docker Sandboxes and configure OpenRouter and the shared sandbox defaults.
-- [Change an existing repository](./how-tos/change-an-existing-repository.md) — run Pi in a sandbox, then bring the changes back to the host for review.
-- [Test sandbox changes](./how-tos/test-sandbox.md) — smoke-test a candidate configuration without replacing the installed version.
-- [Preview the documentation](./how-tos/preview-documentation.md) — build this Jekyll site in a sandbox and open it in your browser.
+| If you want to… | Go to… |
+| --- | --- |
+| Learn by making and fetching a small change in a practice repository | [Tutorials](./tutorials/index.md) |
+| Set up your machine, change a real project, or test a configuration | [How-to guides](./how-tos/index.md) |
+| Look up configuration, kits, or script behavior | [Reference](./reference/index.md) |
+| Understand why the workflow uses clone mode and how the Git repositories fit together | [Explanation](./explanation/index.md) |

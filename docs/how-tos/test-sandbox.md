@@ -1,6 +1,7 @@
 ---
 title: Test sandbox changes
-nav_order: 4
+parent: How-to guides
+nav_order: 3
 ---
 
 # Test sandbox changes before installing them
@@ -25,9 +26,7 @@ If your checkout is not linked to the global settings, you can test directly fro
 ./scripts/test-sandbox.sh --plan
 ```
 
-The script copies [the global template](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sbxenv.global.yaml) and [kits](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/tree/main/sandbox) into a temporary directory and creates a small Git repository with an initial commit. Two explicit environment paths bypass the installed defaults. The first file sets the project directory and contains only the schema version. The second resolves its kit paths relative to the temporary installation. This tests the global defaults, not optional project overrides.
-
-Check for `agent: pi`, `clone: true`, a workspace ending in `/project`, and local kits under the temporary `.sbx-kits` directory. The Git remote should belong to the temporary project. A plan does not install kits or prove that Pi starts. Preview mode removes the temporary files on exit.
+Check for `agent: pi`, `clone: true`, a workspace ending in `/project`, and local kits under the temporary `.sbx-kits` directory. The Git remote should belong to the temporary project. A plan does not install kits or prove that Pi starts. See the [script reference](../reference/test-sandbox-script.md) for how the temporary installation bypasses your installed settings.
 
 ## Run a smoke test
 
