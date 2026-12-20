@@ -18,7 +18,7 @@ capabilities:
             ---
             description: Commit only the files for this change, do not push
             ---
-            Prüfe git status und den Diff. Nimm nur die Dateien für diese Änderung in den Commit auf und committe sie. Nenne mir den Branch und den Commit-Hash. Pushe nicht nach GitHub.
+            Check `git status` and the diff. Stage only the files for this change and commit them. Tell me the branch name and commit hash. Do not push to GitHub.
             EOF
             # Register the directory in Pi's user settings without touching other entries.
             node - "$HOME/.pi/agent/settings.json" "$dir" <<'EOF'

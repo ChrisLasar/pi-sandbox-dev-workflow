@@ -82,7 +82,7 @@ Give Pi the goal and acceptance criteria. For example, add these instructions to
 
 Stay in the running Pi session. Ask Pi to commit for you or run Git yourself.
 
-**Ask Pi:** Enter `/commit`. The [prompt template kit](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-prompts/pi-prompts.yaml) expands it to the following instruction (in German), or you can type it yourself:
+**Ask Pi:** Enter `/commit`. The [prompt template kit](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-prompts/pi-prompts.yaml) expands it to the following instruction, or you can type it yourself:
 
 > Check `git status` and the diff. Stage only the files for this change and commit them. Tell me the branch name and commit hash. Do not push to GitHub.
 
