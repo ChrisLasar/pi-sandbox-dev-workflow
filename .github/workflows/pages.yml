@@ -1,4 +1,4 @@
-name: Dokumentation veröffentlichen
+name: Publish documentation
 
 on:
   push:
@@ -28,8 +28,8 @@ jobs:
           bundler-cache: true
       - uses: actions/configure-pages@v6
         id: pages
-      - name: Dokumentation mit Jekyll bauen
-        run: bundle exec jekyll build --baseurl "$PAGES_BASE_PATH"
+      - name: Build documentation with Jekyll
+        run: bundle exec jekyll build --source docs --baseurl "$PAGES_BASE_PATH"
         env:
           JEKYLL_ENV: production
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}

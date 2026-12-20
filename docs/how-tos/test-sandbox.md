@@ -1,20 +1,19 @@
 ---
 title: Test sandbox changes
 nav_order: 4
-lang: en
 ---
 
 # Test sandbox changes before installing them
 
-Run [test-sandbox.sh](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/scripts/test-sandbox.sh) on the **host**, not inside the Pi sandbox that developed the change. You need Bash, Git, a local `sbx` installation and a Docker login. See [machine setup](./rechner-einrichten.md) for the optional OpenRouter check. You do not need to install the candidate configuration globally.
+Run [test-sandbox.sh](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/scripts/test-sandbox.sh) on the **host**, not inside the Pi sandbox that developed the change. You need Bash, Git, a local `sbx` installation and a Docker login. See [machine setup](./set-up-a-machine.md) for the optional OpenRouter check. You do not need to install the candidate configuration globally.
 
 ## Keep the installed version stable
 
-The documented installation uses **symlinks**. Switching branches in the linked checkout changes what future sandboxes load, even without an installation step. Keep that checkout on a known-good commit. For example, after Pi commits to `feat/workflow-doku` in a running sandbox named `workflow-doku`, use a separate worktree on the host:
+The documented installation uses **symlinks**. Switching branches in the linked checkout changes what future sandboxes load, even without an installation step. Keep that checkout on a known-good commit. For example, after Pi commits to `feat/workflow-docs` in a running sandbox named `workflow-docs`, use a separate worktree on the host:
 
 ```bash
-git fetch sandbox-workflow-doku
-git worktree add --detach ../workflow-test sandbox-workflow-doku/feat/workflow-doku
+git fetch sandbox-workflow-docs
+git worktree add --detach ../workflow-test sandbox-workflow-docs/feat/workflow-docs
 cd ../workflow-test
 ```
 

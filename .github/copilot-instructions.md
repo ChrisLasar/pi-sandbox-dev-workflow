@@ -1,5 +1,5 @@
-# Repository-Anweisungen für GitHub Copilot
+# Repository instructions for GitHub Copilot
 
-Lies die [gemeinsamen Projektanweisungen](../AGENTS.md) und wende sie bei der Arbeit in diesem Repository an.
+Read the [shared project instructions](../AGENTS.md) and follow them when working in this repository.
 
-Copilot darf dieses Repository direkt im vorhandenen Arbeitsbaum ändern. Der dokumentierte `sbx`-Workflow gilt, wenn der Anwender Pi ausdrücklich startet und interaktiv in der Pi-Shell arbeitet.
+Copilot may edit this repository directly in the existing working tree. The documented `sbx` workflow applies when the user explicitly starts Pi and works interactively in the Pi shell.

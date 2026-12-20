@@ -1,32 +1,20 @@
----
-title: Startseite
-nav_order: 1
-permalink: /
----
-
 # pi-sandbox-dev-workflow
 
-How-tos für einzelne Arbeitsschritte im persönlichen Entwicklungsworkflow mit Pi und `sbx`. Das Repository dient als Einstieg für die Einrichtung auf neuen Rechnern und als Ablage für Basisskripte. Das Setup bleibt möglichst einfach und wächst erst bei konkretem Bedarf.
+A personal workflow for developing with Pi in Docker Sandboxes (`sbx`), with reusable configuration, sandbox kits, and a smoke-test script.
 
-Agenten arbeiten in `sbx`: standardmäßig mit `--clone`, im Direct-Modus nur für kurzlebige Projekte und Experimente. Der Anwender prüft und validiert die Ergebnisse in VS Code und pusht sie anschließend selbst nach GitHub.
+Start with the [documentation](./docs/index.md) or browse the [published site](https://chrislasar.github.io/pi-sandbox-dev-workflow/). The [agent instructions](./AGENTS.md) describe how Pi and GitHub Copilot should work in this repository.
 
-Die [Projektanweisungen für Agenten](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/AGENTS.md) halten diesen Arbeitsablauf für Pi und GitHub Copilot fest. Dort stehen auch die [offiziellen Online-Dokumentationen für `sbx` und Pi](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/AGENTS.md#offizielle-online-dokumentation-für-agenten) als direkt lesbare Markdown-Quellen.
+## Preview the documentation locally
 
-## How-tos
-
-- [Neuen Rechner für `sbx` und OpenRouter einrichten](./how-tos/rechner-einrichten.md)
-- [Ein bestehendes Repository mit Pi ändern](./how-tos/bestehendes-repository-aendern.md)
-- [Test sandbox changes before installing them](./how-tos/test-sandbox.md)
-
-## Dokumentationswebsite
-
-Wähle im GitHub-Repository einmalig unter **Settings → Pages → Build and deployment → Source** die Option **GitHub Actions**. Danach baut und veröffentlicht der Workflow **Dokumentation veröffentlichen** die Website bei jedem Push auf `main`. Für den ersten Lauf nach der Aktivierung kannst du den Workflow unter **Actions** auch manuell auf `main` starten.
-
-Für eine lokale Vorschau im VS-Code-Terminal brauchst du Ruby 3.3 und Bundler:
+From the repository root, with Ruby 3.3 and Bundler installed:
 
 ```bash
 bundle install
-bundle exec jekyll serve
+bundle exec jekyll serve --source docs
 ```
 
-Öffne anschließend <http://localhost:4000/>. Jekyll verwendet diese README als Startseite. Gib neuen How-tos in `how-tos/` einen YAML-Kopf mit `title` und `nav_order`, damit sie in der Seitennavigation erscheinen. Links zwischen Markdown-Seiten bleiben relativ und behalten die Endung `.md`.
+Open <http://localhost:4000/>. Jekyll uses `docs/index.md` as the home page. Add new guides under `docs/how-tos/` with `title` and `nav_order` in their YAML front matter. Use relative links with the `.md` extension between documentation pages.
+
+## Publish the documentation
+
+In the GitHub repository, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. The **Publish documentation** workflow builds and publishes the site on pushes to `main`. To publish right after enabling Pages, run the workflow manually on `main` from the **Actions** tab.

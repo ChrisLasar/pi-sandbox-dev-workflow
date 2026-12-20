@@ -1,20 +1,20 @@
-# Projektanweisungen für Agenten
+# Project instructions for agents
 
-## Zweck des Repositories
+## Purpose of this repository
 
-Dieses Repository dokumentiert den persönlichen Workflow für die agentische Entwicklung mit Pi als How-tos für einzelne Arbeitsschritte. Dazu gehören die Einrichtung auf neuen Rechnern und kleine Basisskripte für wiederkehrende Aufgaben. Aktualisiere bei Änderungen an einem Skript auch das zugehörige How-to.
+This repository documents a personal workflow for agent-assisted development with Pi. The English how-tos in `docs/` cover individual tasks, including setting up a new machine and using the small scripts for recurring tasks. When changing a script, update its how-to as well.
 
-Halte das Setup möglichst einfach: Bevorzuge wenige Voraussetzungen und kurze, nachvollziehbare Schritte. Füge Werkzeuge, Abhängigkeiten, Konfiguration oder Automatisierung erst hinzu, wenn sie eine konkrete Anforderung erfüllen, die sich mit dem bestehenden Setup nicht sinnvoll abdecken lässt.
+Keep the setup simple. Prefer few prerequisites and short, easy-to-follow steps. Add tools, dependencies, configuration, or automation only when they meet a concrete need that the existing setup cannot reasonably handle.
 
-## Arbeitsablauf
+## Workflow
 
-1. Der dokumentierte `sbx`-Workflow ist dafür gedacht, dass der Entwickler Pi ausdrücklich in der Sandbox startet und interaktiv in der Pi-Shell arbeitet. In diesem Workflow ist `--clone` für reguläre Projektarbeit vorgesehen; der Direct-Modus ist nur für kurzlebige Projekte oder Experimente gedacht. Änderungen an diesem Repository dürfen direkt im vorhandenen Arbeitsbaum erfolgen. Lege dafür nicht eigens eine `sbx`-Sandbox an, sofern der Anwender das nicht ausdrücklich verlangt.
-2. Bereite Änderungen so vor, dass der Anwender sie in VS Code prüfen und validieren kann. Gib an, welche Prüfungen gelaufen sind und was noch offen ist.
-3. Der Anwender validiert die Ergebnisse in VS Code und pusht sie anschließend selbst nach GitHub. Agenten übernehmen den Push nicht.
+1. The documented `sbx` workflow assumes the developer explicitly starts Pi in a sandbox and works interactively in the Pi shell. Use `--clone` for regular project work and direct mode only for short-lived projects or experiments. You may edit this repository in the existing working tree. Do not create a separate `sbx` sandbox unless the user asks for one.
+2. Prepare changes so the user can review and validate them in VS Code. Report which checks ran and what remains unverified.
+3. The user validates the results in VS Code and pushes them to GitHub. Agents do not push.
 
-## Offizielle Online-Dokumentation für Agenten
+## Official online documentation for agents
 
-Nutze bevorzugt die direkten Markdown-Links, um einzelne Themen ohne HTML-Navigation nachzuschlagen.
+Prefer direct Markdown links when looking up a topic so you do not have to navigate HTML pages.
 
-- **`sbx` (Docker Sandboxes):** [Übersicht](https://docs.docker.com/ai/sandboxes.md), [CLI-Referenz](https://docs.docker.com/reference/cli/sbx.md) und [`sbx create` mit `--clone`](https://docs.docker.com/reference/cli/sbx/create.md). Weitere Themen stehen im [Docker-Dokumentationsindex für LLMs](https://docs.docker.com/llms.txt).
-- **Pi:** [README des Coding Agents](https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/README.md) als Einstieg und [Einstellungen](https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/settings.md) als direkte Markdown-Referenz.
+- **`sbx` (Docker Sandboxes):** [Overview](https://docs.docker.com/ai/sandboxes.md), [CLI reference](https://docs.docker.com/reference/cli/sbx.md), and [`sbx create` with `--clone`](https://docs.docker.com/reference/cli/sbx/create.md). See the [Docker documentation index for LLMs](https://docs.docker.com/llms.txt) for more topics.
+- **Pi:** [Coding agent README](https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/README.md) for an overview and [settings](https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/settings.md) for a direct Markdown reference.

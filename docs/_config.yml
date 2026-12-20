@@ -1,6 +1,6 @@
 title: pi-sandbox-dev-workflow
-description: How-tos für den Entwicklungsworkflow mit Pi und sbx
-lang: de
+description: How-tos for developing with Pi in Docker Sandboxes
+lang: en
 url: https://chrislasar.github.io
 theme: just-the-docs
 
@@ -15,14 +15,7 @@ defaults:
       layout: default
 
 aux_links:
-  GitHub-Repository: https://github.com/ChrisLasar/pi-sandbox-dev-workflow
+  GitHub repository: https://github.com/ChrisLasar/pi-sandbox-dev-workflow
 
 mermaid:
   version: "11.17.2"
-
-exclude:
-  - AGENTS.md
-  - sandbox
-  - scripts
-  - sbxenv.global.yaml
-  - sbxenv.project.yaml
