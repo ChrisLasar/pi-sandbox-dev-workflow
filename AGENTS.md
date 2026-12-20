@@ -19,15 +19,17 @@ Follow [Diátaxis](https://diataxis.fr/) for all documentation in `docs/`. Choos
 | `docs/reference/` | Look up facts | Configuration keys, defaults, commands, and behavior. |
 | `docs/explanation/` | Understand the workflow | Concepts, rationale, and trade-offs. |
 
-Give each page one primary purpose. If a topic needs several types, split the content and link between them rather than duplicating it. When changing a script, update its how-to and any affected reference.
+Give each page one primary purpose. If a topic needs several types, split the content and link between them rather than duplicating it. When changing a script, kit, or configuration key, check the relevant how-to, reference, and `sbxenv` examples. Update any that no longer match.
 
-Give new content pages `title`, `parent` (the section index title), and `nav_order` in their YAML front matter. Use relative links with the `.md` extension for other documentation pages. When adding or moving pages, check navigation and links in the [Jekyll preview](./docs/how-tos/preview-documentation.md).
+Give new content pages `title`, `parent` (the section index title), and `nav_order` in their YAML front matter. Use relative links with the `.md` extension for other documentation pages. When adding or moving pages or changing `docs/_config.yml` or a Mermaid diagram, use the [Jekyll preview](./docs/how-tos/preview-documentation.md) to check affected navigation, links, and diagrams in the browser. A successful build alone does not verify browser rendering.
 
 ## Workflow
 
 1. The documented `sbx` workflow assumes the developer explicitly starts Pi in a sandbox and works interactively in the Pi shell. Use `--clone` for regular project work and direct mode only for short-lived projects or experiments. You may edit this repository in the existing working tree. Do not create a separate `sbx` sandbox unless the user asks for one.
-2. Prepare changes so the user can review and validate them in VS Code. Report which checks ran and what remains unverified.
+2. Prepare changes so the user can review and validate them in VS Code. In clone mode, distinguish uncommitted changes from commits the user can fetch. Report which checks ran, what remains unverified, and any required host steps with the actual sandbox name.
 3. The user validates the results in VS Code and pushes them to GitHub. Agents do not push.
+
+Use `.pi/settings.json` for Pi settings that apply only to this repository. Do not change global Pi settings or document repository-specific model choices as workflow defaults.
 
 ## Official online documentation for agents
 
