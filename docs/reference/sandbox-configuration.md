@@ -36,7 +36,7 @@ Kit configuration and secrets are applied when a sandbox is created. Existing sa
 | Kit | What it provides |
 | --- | --- |
 | [`pi-web-access`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-web-access/pi-web-access.yaml) | The Pi extension and network destinations used to [enable web search and video analysis](../how-tos/enable-web-search.md). |
-| [`pi-skills`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-skills/pi-skills.yaml) | The `documentation-writer` and `technical-writing` skills, installed globally for Pi with the skills.sh CLI. See [Install writing skills](../how-tos/install-writing-skills.md). |
+| [`pi-skills`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-skills/pi-skills.yaml) | The `documentation-writer` and `technical-writing` skills, installed with the skills.sh CLI in `~/.local/share/pi-skills/` and registered in Pi's user settings inside the sandbox. See [Install writing skills](../how-tos/install-writing-skills.md). |
 | [`jekyll`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/jekyll/jekyll.yaml) | Ruby, Bundler, and a server listening on sandbox port 4000 to [preview the documentation](../how-tos/preview-documentation.md). Requires `sbx` v0.47.0 or later. |
 
 ## Project overrides

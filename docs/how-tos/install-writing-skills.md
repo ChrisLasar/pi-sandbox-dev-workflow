@@ -12,7 +12,7 @@ Use the optional [`pi-skills`](https://github.com/ChrisLasar/pi-sandbox-dev-work
 - `documentation-writer` from [`github/awesome-copilot`](https://github.com/github/awesome-copilot)
 - `technical-writing` from [`riekelt/technical-writer`](https://github.com/riekelt/technical-writer)
 
-The kit installs both skills globally for Pi in `~/.agents/skills/`. Review the skills and the kit's install commands before enabling them: skills contain instructions that the agent follows with its normal permissions.
+The kit installs both skills in `~/.local/share/pi-skills/` inside the sandbox and registers that directory in Pi's user settings. It leaves the shared `~/.agents/skills/` directory untouched. Review the skills and the kit's install commands before enabling them: skills contain instructions that the agent follows with its normal permissions.
 
 ## 1. Enable the kit
 
@@ -24,7 +24,7 @@ kits:
   - /Users/YOUR-NAME/.sbx-kits/pi-skills
 ```
 
-Leave the global configuration unchanged. The kit needs network access to the npm registry, GitHub, and skills.sh while the sandbox is being created.
+Leave the global configuration unchanged. The kit needs network access to the npm registry and GitHub while the sandbox is being created. It disables skills.sh CLI telemetry.
 
 ## 2. Create and check the sandbox
 
@@ -33,10 +33,10 @@ Check that the plan lists `pi-skills` in addition to the global kits, then [crea
 In Pi, verify both installed files:
 
 ```text
-!ls ~/.agents/skills/documentation-writer/SKILL.md
-!ls ~/.agents/skills/technical-writing/SKILL.md
+!ls ~/.local/share/pi-skills/documentation-writer/SKILL.md
+!ls ~/.local/share/pi-skills/technical-writing/SKILL.md
 ```
 
-You can also list the skills and their sources with `!npx skills list --global`. Pi loads the skills from the global skills directory when it starts.
+Check that Pi offers `/skill:documentation-writer` and `/skill:technical-writing` in slash-command completion.
 
 To use different skills, copy the kit into your project, review the source with `npx skills add <source> --list`, and replace the `npx skills add` commands. Add network permissions for any additional source hosts.
