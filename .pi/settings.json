@@ -1,5 +1,6 @@
 {
   "defaultProvider": "openrouter",
   "defaultModel": "openrouter/auto-code",
-  "defaultThinkingLevel": "high"
+  "defaultThinkingLevel": "high",
+  "externalEditor": "nano --softwrap --nowrap"
 }
