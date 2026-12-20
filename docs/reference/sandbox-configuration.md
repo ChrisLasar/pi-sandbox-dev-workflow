@@ -63,3 +63,13 @@ The project template enables only `schemaVersion: "1"`. Its other entries are co
 ## macOS requirements
 
 On macOS, [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/install/) requires Apple Silicon and macOS 14 or later, but not Docker Desktop. Native dependencies in the sandbox target `linux/arm64`; host-built `node_modules` and Python virtual environments are not portable to that environment.
+
+## Host clipboard access
+
+The `clipboard.textCopy` key is a host `sbx` setting, not part of the environment files above. Set it to let sandbox processes write text to the host clipboard, which enables Pi's `/copy` command and mouse selection:
+
+```bash
+sbx settings set clipboard.textCopy true
+```
+
+The setting applies to all local sandboxes, including those already running. Sandbox processes can then replace text on the host clipboard. When running untrusted code, check clipboard contents before pasting. In Ghostty, hold `Shift` while selecting text to use the terminal's native selection.
