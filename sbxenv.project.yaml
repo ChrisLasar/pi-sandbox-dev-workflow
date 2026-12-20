@@ -11,6 +11,7 @@ schemaVersion: "1"
 
 # kits:
 #   - /Users/DEIN-NAME/.sbx-kits/pi-web-access  # optional: Pi-Websuche über Exa
+#   - /Users/DEIN-NAME/.sbx-kits/pi-skills      # optional: Schreib-Skills für Pi
 #   - ./sandbox/projekt-spezifisches-kit
 
 # sandboxOptions:
