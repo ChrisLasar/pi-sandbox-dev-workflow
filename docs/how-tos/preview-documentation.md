@@ -1,7 +1,7 @@
 ---
 title: Preview the documentation
-parent: How-to guides
-nav_order: 4
+parent: Contributing and maintenance
+nav_order: 1
 render_with_liquid: false
 ---
 
