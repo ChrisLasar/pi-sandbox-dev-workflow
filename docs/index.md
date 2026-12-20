@@ -6,7 +6,7 @@ permalink: /
 
 # Agentic development workflows on your own machine
 
-This project helps developers run agentic development work without building their workflow around a hosted agent platform. The agent runs in a sandbox on the developer's own machine, and the developer reviews the result before publishing it.
+This project is a starter kit for running agentic development work on your own machine. It combines a documented workflow, reusable sandbox configuration, modular kits, and a smoke-test script so you can start with a working setup and adapt it to your own projects. The agent runs in a local sandbox, and you review the result on the host before publishing it.
 
 ## Provider dependence
 
@@ -16,15 +16,17 @@ This dependence also narrows the workflow itself. The platform decides where the
 
 ## Local workflows with replaceable parts
 
-The workflows in this project run on a platform the developer controls, such as their own computer. The agent runs commands in a local sandbox, but requests to a remote model provider still leave the machine.
+The workflows in this project run on a platform the developer controls, such as their own computer. The agent runs commands in a local sandbox, while requests to a remote model provider still leave the machine.
 
-To keep individual tools replaceable, each workflow is described through separate roles: an agent harness, an isolation mechanism, a model provider, and a review step on the host. Pi is the first agent harness and Docker Sandboxes (`sbx`) the first isolation mechanism. The aim is to make it easier to replace individual tools and adapt the workflow to the project.
+To keep individual tools replaceable, each workflow separates four roles: an agent harness, an isolation mechanism, a model provider, and a review step on the host. Different projects can combine these roles into different workflow shapes. This starter kit starts with Pi as the agent harness, Docker Sandboxes (`sbx`) as the isolation mechanism, and a Git-based workflow.
 
-## Current and planned workflows
+## Starter kit contents
 
-The documentation covers one simple Git-based workflow: [Make your first change with Pi](./tutorials/first-sandbox-change.md) in a practice repository, or [Change an existing repository](./how-tos/change-an-existing-repository.md) in your own project.
+The documentation covers a Git-based workflow in clone mode. You start Pi in an isolated sandbox, fetch the resulting commits back to your host repository, review them locally, and push from the host. The guides also show how to [reuse a sandbox for a follow-up](./how-tos/reuse-a-sandbox-for-a-follow-up.md) and [open a web preview](./how-tos/open-a-web-preview.md) of a sandboxed development server in your host browser.
 
-Workflows for temporary projects without Git and workflows with closer GitHub integration are planned.
+Alongside the guides, the repository provides global and project-level sandbox environment files and modular kits that you can extend for your own repositories. The default setup includes persistent Pi sessions on the host, Python 3, and a `/commit` prompt template. Optional kits add capabilities per project, such as [web search in Pi](./how-tos/enable-web-search.md) and [writing skills](./how-tos/install-writing-skills.md).
+
+Before installing changes to your global configuration or custom kits, you can validate them with the included smoke-test script. It tests your candidate files in a temporary Git repository and leaves your installed host configuration unchanged.
 
 ## Choose a starting point
 
@@ -33,6 +35,7 @@ Workflows for temporary projects without Git and workflows with closer GitHub in
 | Prepare your machine for Pi and Docker Sandboxes | [Set up a machine](./how-tos/set-up-a-machine.md) |
 | Learn by making and fetching a small change in a practice repository | [Make your first change with Pi](./tutorials/first-sandbox-change.md) |
 | Make and review a change in your own project | [Change an existing repository](./how-tos/change-an-existing-repository.md) |
-| Validate a sandbox configuration before installing it | [Test sandbox changes](./how-tos/test-sandbox.md) |
+| Add optional capabilities such as web search or a host web preview | [How-to guides](./how-tos/index.md) |
+| Validate custom sandbox configuration or kits before installing them | [Test sandbox changes](./how-tos/test-sandbox.md) |
 | Look up configuration, kits, or script behavior | [Reference](./reference/index.md) |
 | Understand why the workflow uses clone mode and how the Git repositories fit together | [Why the workflow uses clone mode](./explanation/clone-mode.md) |
