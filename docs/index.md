@@ -4,9 +4,27 @@ nav_order: 1
 permalink: /
 ---
 
-# Pi sandbox development workflow
+# Agentic development workflows on your own machine
 
-Run Pi interactively in a Docker Sandbox (`sbx`), then review its commits on your machine in VS Code before you push to GitHub. [Clone mode](./explanation/clone-mode.md) keeps the sandbox edits separate from your host checkout.
+This project helps developers run agentic development work without building their workflow around a hosted agent platform. The agent runs in a sandbox on the developer's own machine, and the developer reviews the result before publishing it.
+
+## Provider dependence
+
+A hosted agent platform bundles the execution environment, the agent software, and model access into one provider's service. The provider sets the prices and limits for that bundle. If the provider raises prices, tightens limits, or changes the service, the developer has to adapt an established workflow to new conditions or rebuild it elsewhere.
+
+This dependence also narrows the workflow itself. The platform decides where the agent runs, which tools it can use, and how its steps fit together. A workflow shaped around those decisions is hard to move and hard to adapt to a project that needs a different shape.
+
+## Local workflows with replaceable parts
+
+The workflows in this project run on a platform the developer controls, such as their own computer. The agent runs commands in a local sandbox, but requests to a remote model provider still leave the machine.
+
+To keep individual tools replaceable, each workflow is described through separate roles: an agent harness, an isolation mechanism, a model provider, and a review step on the host. Pi is the first agent harness and Docker Sandboxes (`sbx`) the first isolation mechanism. The aim is to make it easier to replace individual tools and adapt the workflow to the project.
+
+## Current and planned workflows
+
+The documentation covers one simple Git-based workflow: [Make your first change with Pi](./tutorials/first-sandbox-change.md) in a practice repository, or [Change an existing repository](./how-tos/change-an-existing-repository.md) in your own project.
+
+Workflows for temporary projects without Git and workflows with closer GitHub integration are planned.
 
 ## Choose a starting point
 
