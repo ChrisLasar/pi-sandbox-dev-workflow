@@ -1,4 +1,5 @@
 {
   "defaultProvider": "openrouter",
-  "defaultModel": "openrouter/auto-code"
+  "defaultModel": "openrouter/auto-code",
+  "defaultThinkingLevel": "high"
 }
