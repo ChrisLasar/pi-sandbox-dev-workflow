@@ -5,4 +5,4 @@ nav_order: 5
 
 # Explanation
 
-Understand how the workflow fits together and why it uses a separate clone for everyday project work.
+[Why the workflow uses clone mode](./clone-mode.md): understand what the sandbox can read and how commits move between Git repositories.

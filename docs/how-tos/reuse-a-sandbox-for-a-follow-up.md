@@ -6,9 +6,7 @@ nav_order: 9
 
 # Reuse a sandbox for a follow-up
 
-Use this guide after merging a change into `main` if you want to start another branch in the same running clone-mode sandbox. Replace `<my-change>` with the existing sandbox name.
-
-After a merge on the host, Pi is still on the old branch. Fetch the host's local `main` into the sandbox first. This works without pushing or accessing GitHub from inside the sandbox.
+Start a follow-up branch from the host's updated `main` without recreating your running clone-mode sandbox. Fetch `main` from the read-only host mount, so Pi needs no GitHub access for this step. Replace `<my-change>`, including the angle brackets, with the existing sandbox name.
 
 ## 1. On the host: check the base branch
 
@@ -22,13 +20,13 @@ Enter the commands one at a time in Pi. Use `!git status` to check that you are 
 !git fetch /run/sandbox/source main
 ```
 
-Only if the fetch succeeds does `FETCH_HEAD` now refer to the host's `main`. Compare it with the current sandbox branch:
+After a successful fetch, compare the fetched host branch with the current sandbox branch:
 
 ```text
 !git diff FETCH_HEAD HEAD
 ```
 
-Investigate unexpected differences so you do not leave out a needed change. Before the next fetch, create a new branch with an unused name:
+Resolve any unexpected differences before continuing. Create the branch before another fetch can replace `FETCH_HEAD`:
 
 ```text
 !git switch -c feat/<my-change>-follow-up FETCH_HEAD
@@ -47,9 +45,6 @@ git switch --no-track -c feat/<my-change>-follow-up sandbox-<my-change>/feat/<my
 
 Compare the follow-up with `main` in VS Code and test it. If everything looks good, use the process your project requires:
 
-- **Pull request:** Follow the [push instructions](./change-an-existing-repository.md#push-the-feature-branch) with `feat/<my-change>-follow-up` and open a pull request. Use this option if direct pushes to `main` are blocked.
-- **Merge directly into `main`:** Check that local `main` is up to date. Switch to it with `git switch main`, then run `git merge --ff-only feat/<my-change>-follow-up`. If the merge succeeds, test again and push it yourself with `git push origin main`.
+For a pull request, [push the feature branch](./change-an-existing-repository.md#push-the-feature-branch) using `feat/<my-change>-follow-up`.
 
-## If `git merge --ff-only` fails
-
-The target branch stays unchanged. Check whether new commits were made independently on the host, in the sandbox, or on GitHub. Decide how to integrate those changes before pushing.
+If the project allows direct pushes to `main`, check that local `main` is current. Switch to it with `git switch main` and run `git merge --ff-only feat/<my-change>-follow-up`. After a successful merge, test again before running `git push origin main`. If the [fast-forward merge fails](./change-an-existing-repository.md#git-merge---ff-only-fails), resolve the divergence before pushing.

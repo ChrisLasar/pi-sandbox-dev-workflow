@@ -6,30 +6,26 @@ nav_order: 2
 
 # Change an existing repository with Pi
 
-Pi works in a local `sbx` sandbox in clone mode. Your host checkout stays unchanged until you bring the changes over with Git. You review the changes in VS Code and push them to GitHub yourself.
-
-Before you start, [set up your machine for Pi and `sbx`](./set-up-a-machine.md).
-
-For an overview of the host, sandbox and GitHub repositories, see [why the workflow uses clone mode](../explanation/clone-mode.md).
+Have Pi commit a change in a local sandbox, then fetch it to the host for review in VS Code. You decide what to push to GitHub. Before you start, [set up your machine for Pi and `sbx`](./set-up-a-machine.md).
 
 ## 1. Prepare the base branch
 
-Open a terminal at the root of the Git repository on the host. Use `git status` to check that you are on the intended base branch, and update it if needed. The examples use `main`. If Pi needs any uncommitted changes as a starting point, commit them on the base branch before creating the sandbox.
+Open a host terminal at the repository root. Run `git status` and verify that you are on the intended base branch. These examples use `main`. Update it if needed and commit any changes Pi needs as a starting point. See [which host files the clone starts with](../explanation/clone-mode.md).
 
 ## 2. Create the sandbox and start Pi
 
-The global configuration applies automatically. If the project needs additional settings, copy the [project template](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sbxenv.project.yaml) to `sbxenv.yaml` in the project root and add only what the project needs. See the [configuration reference](../reference/sandbox-configuration.md) for the available settings and kits.
+If the project needs extra settings, copy the [project template](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sbxenv.project.yaml) to `sbxenv.yaml` at the project root. Use the [configuration reference](../reference/sandbox-configuration.md) to choose what to add.
 
-Replace `<my-change>`, including the angle brackets, with your sandbox name in every command, for example `login-form`. Run the commands on the host from the project root **without a path argument**. An explicit path skips `~/.sbxenv.yaml`:
+Replace `<my-change>`, including the angle brackets, with your sandbox name in every command, for example `login-form`. Run both commands on the host from the project root [without a path argument](../reference/sandbox-configuration.md#configuration-files):
 
 ```bash
 sbx env plan --name <my-change>
 sbx env run --name <my-change>
 ```
 
-Check the plan before approving it: it must show `clone: true`. Install project dependencies in the sandbox using the versions and lockfiles the project specifies.
+Run `sbx env run` only after the plan shows `clone: true` and the intended workspace path. Install project dependencies in the sandbox using the project's versions and lockfiles.
 
-Kit configuration and secrets are applied at creation time. To change them, use a new sandbox name or [fetch all needed commits to the host](#4-fetch-and-review-the-result-on-the-host) before recreating the sandbox.
+If you [changed kits or secrets](../reference/sandbox-configuration.md#configuration-files), use a new sandbox name. To reuse the same name, [fetch all needed commits](#4-fetch-and-review-the-result-on-the-host), [remove the old sandbox](#6-clean-up), and run the commands again.
 
 `sbx env run` starts Pi directly. Use `/model` to pick a model **under the `openrouter` provider**. If the key is configured on the host, you do not need `/login`. Check the connection with a short prompt that contains no project data, such as “Reply only with OK.”
 
@@ -43,11 +39,9 @@ Give Pi the goal and acceptance criteria. For example, add these instructions to
 
 Stay in the running Pi session. Ask Pi to commit for you or run Git yourself.
 
-**Ask Pi:** Enter `/commit`. The [prompt template kit](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-prompts/pi-prompts.yaml) expands it to the following instruction, or you can type it yourself:
+To ask Pi to commit, enter `/commit`. The [prompt template](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-prompts/pi-prompts.yaml) asks Pi to stage only the files for the change, commit, and report the branch and commit hash without pushing.
 
-> Check `git status` and the diff. Stage only the files for this change and commit them. Tell me the branch name and commit hash. Do not push to GitHub.
-
-**Commit yourself:** Enter the following lines one at a time in Pi. The `!` prefix runs a command directly in the sandbox instead of sending it to the model. Check with `git status` that you are on `feat/<my-change>`. Replace `path/to/file` with the actual path and use `git diff --cached` before committing to check that only the intended changes are staged.
+To commit yourself, enter the following lines one at a time in Pi. The `!` prefix runs a command directly in the sandbox instead of sending it to the model. Check with `git status` that you are on `feat/<my-change>`. Replace `path/to/file` with the actual path and use `git diff --cached` before committing to check that only the intended changes are staged.
 
 ```text
 !git status
@@ -58,7 +52,7 @@ Stay in the running Pi session. Ask Pi to commit for you or run Git yourself.
 !git log -1 --oneline
 ```
 
-The commit exists only in the sandbox clone for now. Bring it over to the host in the next step.
+Check that the commit is on `feat/<my-change>`. Leave Pi running for the host fetch.
 
 ## 4. Fetch and review the result on the host
 
@@ -69,7 +63,7 @@ git fetch sandbox-<my-change>
 git switch --no-track -c feat/<my-change> sandbox-<my-change>/feat/<my-change>
 ```
 
-The local branch must not already exist. `--no-track` prevents it from using the short-lived sandbox remote as its upstream. `git fetch` transfers only committed changes.
+Use these commands for the first fetch of the feature branch. `--no-track` keeps the sandbox remote from becoming the branch's upstream. If the local branch already exists, [update it instead](#revise-the-same-branch).
 
 Compare the branch with `main` in VS Code (see below) and rerun the checks needed to validate the change.
 
@@ -83,7 +77,7 @@ Avoid **Compare with Merge Base** here: VS Code infers the base from the branch'
 
 ## 5. Decide what to do after review
 
-| What do you want to do? | Next step |
+| Goal | Next step |
 | --- | --- |
 | Have Pi revise the change after a test or review. | [Revise the same branch](#revise-the-same-branch), even before the first push. |
 | Send the finished change to GitHub. | [Push the feature branch](#push-the-feature-branch). |
@@ -92,9 +86,9 @@ Avoid **Compare with Merge Base** here: VS Code infers the base from the branch'
 
 ### Revise the same branch
 
-**In Pi:** Ask Pi to make the revisions on `feat/<my-change>` and commit as in step 3. Keep the sandbox running.
+In Pi, make the revisions on `feat/<my-change>` and [commit them](#commit-in-the-sandbox). Keep the sandbox running.
 
-**On the host:** Use `git status` to check that the working tree is clean. Save any uncommitted changes first. The branch from step 4 already exists, so update it rather than creating it again:
+On the host, use `git status` to check that the working tree is clean. Save any uncommitted changes first. The branch from step 4 already exists, so update it rather than creating it again:
 
 ```bash
 git fetch sandbox-<my-change>
@@ -106,7 +100,7 @@ git merge --ff-only sandbox-<my-change>/feat/<my-change>
 
 ### Push the feature branch
 
-**On the host:** Push the reviewed branch for the first time with:
+On the host, push the reviewed branch for the first time with:
 
 ```bash
 git push -u origin feat/<my-change>
@@ -114,13 +108,20 @@ git push -u origin feat/<my-change>
 
 After that, `git push` is enough on this branch. Open a pull request if needed. If you do not expect more changes, [clean up](#6-clean-up).
 
-### If `git merge --ff-only` fails
+### `git merge --ff-only` fails
 
 The target branch stays unchanged. Check whether new commits were made independently on the host, in the sandbox, or on GitHub. Decide how to integrate those changes before pushing.
 
 ## 6. Clean up
 
-Once all the commits you need are on the host and you are done with the sandbox, stop it with `sbx stop <my-change>` and remove the environment with `sbx env rm --name <my-change>`. Run both commands from the project root without a path argument. This also removes the sandbox remote.
+Check that a host branch contains every commit you want to keep. From the project root on the host, stop and remove the sandbox:
+
+```bash
+sbx stop <my-change>
+sbx env rm --name <my-change>
+```
+
+See [what sandbox removal deletes](../explanation/clone-mode.md#sandbox-removal).
 
 For more details, see the [Docker documentation on clone mode](https://docs.docker.com/ai/sandboxes/workflows/git/#clone-mode).
 

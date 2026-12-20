@@ -7,7 +7,7 @@ render_with_liquid: false
 
 # Build and preview this site locally
 
-Use the optional Jekyll kit to build and preview this site in a **local** Pi sandbox without installing Ruby on your host. First [set up your machine for Pi and `sbx`](./set-up-a-machine.md). The kit requires `sbx` v0.47.0 or later. If you already have Ruby on your machine, you can [preview the site on the host](#preview-the-site-on-the-host) instead.
+Build this Jekyll site before publishing so you can inspect the rendered pages, navigation, and links. If you have Ruby 3.3 and Bundler, [preview the site on the host](#preview-the-site-on-the-host). Otherwise use the optional Jekyll kit after [setting up Pi and `sbx`](./set-up-a-machine.md). See the [kit requirements](../reference/sandbox-configuration.md#optional-kits).
 
 ## 1. Enable the kit for this repository
 
@@ -30,7 +30,7 @@ The preview uses the sandbox clone, not the host checkout. Commit host edits bef
 
 ## 2. Open the preview
 
-Jekyll starts in the background each time the sandbox starts. Bundler installs missing gems into `vendor/bundle/` without changing `Gemfile.lock`, so the first start may take a little longer. Jekyll builds the site into `_site/` and watches `docs/` for changes.
+The [Jekyll kit](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/jekyll/jekyll.yaml) checks for missing gems at startup and installs them without changing `Gemfile.lock`. It runs Jekyll in the background and watches `docs/` for changes.
 
 The kit forwards sandbox port 4000 to a loopback port chosen by `sbx`. In a second host terminal, look up the current port:
 
@@ -65,4 +65,8 @@ bundle install
 bundle exec jekyll serve --source docs
 ```
 
-Open <http://localhost:4000/>. Jekyll serves `docs/index.md` as the home page and rebuilds when you save changes under `docs/`.
+Open <http://localhost:4000/>. Jekyll rebuilds when you save changes under `docs/`.
+
+## Check the rendered pages
+
+Open the affected pages from the sidebar. Check that each page appears under the intended section and in the right order. Follow the changed links, including links to headings, and check any diagrams or code blocks on those pages.

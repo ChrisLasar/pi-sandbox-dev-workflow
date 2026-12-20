@@ -8,6 +8,8 @@ Keep the setup simple. Prefer few prerequisites and short, easy-to-follow steps.
 
 ## Documentation
 
+Load the `technical-writing` skill for technical prose.
+
 Follow [Diátaxis](https://diataxis.fr/) for all documentation in `docs/`. Choose the page type by what the reader needs:
 
 | Directory | Reader need | Page content |

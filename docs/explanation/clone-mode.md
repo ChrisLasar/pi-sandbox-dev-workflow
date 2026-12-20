@@ -6,11 +6,13 @@ nav_order: 1
 
 # Why the workflow uses clone mode
 
-In clone mode, Pi works in a separate Git repository. Your host working tree stays untouched while Pi edits, and you choose which commits to bring back for review in VS Code. The host is where you decide what to push to GitHub.
+Clone mode gives Pi a separate Git repository so you can decide which commits to bring back for review in VS Code. The [global configuration](../reference/sandbox-configuration.md#configuration-files) selects clone mode for regular project work.
 
-In direct mode, the sandbox works in the host working tree. Edits appear there immediately, without a Git transfer. Use it for short-lived projects or experiments where you don't need a separate working tree.
+Direct mode lets the sandbox edit the host working tree immediately. Use it for short-lived projects or experiments where you want to see edits without fetching commits.
 
-## How the Git repositories fit together
+## Git repositories and remotes
+
+The host repository, the sandbox clone, and GitHub are separate repositories. `origin` usually points to GitHub. The `sandbox-<my-change>` remote that `sbx` adds on the host points to the sandbox clone.
 
 ```mermaid
 sequenceDiagram
@@ -42,15 +44,22 @@ sequenceDiagram
     Note over GitHub: The pushed branch stays
 ```
 
-- **GitHub and host:** The GitHub repository and your host repository exist independently of the sandbox. Both survive sandbox removal. `origin` usually points to the GitHub repository; it is a remote configuration, not another local copy. `git fetch origin` updates remote-tracking refs without updating your local `main` branch.
-- **Sandbox:** On first launch, `sbx env run` creates a separate clone of the host repository. Pi edits and commits there. Changes are not automatically synced between the host and sandbox. Restarting an existing sandbox reuses its clone. The clone inherits network remotes such as `origin` by default, but in this workflow you push only from the host.
-- **Sandbox remote:** On creation, `sbx` configures `sandbox-<my-change>` in the host repository. This remote points to the clone; it is not another working directory. `git fetch` transfers commits and updates remote-tracking refs without changing files in the host working tree. `git switch -c` creates and checks out the local branch. Only `git push` sends the branch to GitHub.
-- **Cleanup:** `sbx stop` stops the sandbox without deleting its clone. The sandbox remote is unavailable until you restart the sandbox. `sbx env rm` removes the sandbox, clone, and sandbox remote. First make sure all commits you need are on a local branch: commits that exist only in the sandbox and uncommitted changes are lost when you remove it. The host branch and commits pushed to GitHub are unaffected.
+Fetching from a remote brings in commits and updates remote-tracking refs. It leaves the checked-out branch and working files unchanged. On the host, you can then check out the fetched commits on a local branch and review them before pushing.
 
-**Important:** Uncommitted host changes are not copied into the clone. However, the host repository is also mounted read-only at `/run/sandbox/source`, where the sandbox can read uncommitted files. The clone is not a Git worktree linked to the host repository.
+## Host files and later changes
+
+The clone starts from committed history and has its own working tree. Uncommitted host changes stay out of that working tree, but the sandbox can still read them through the read-only mount at `/run/sandbox/source`. Clone mode separates edits; it does not hide files in the mounted repository.
+
+Changes made after creation do not sync automatically. Restarting the sandbox reuses its existing clone. To start a follow-up from an updated host branch, [fetch it from the read-only mount](../how-tos/reuse-a-sandbox-for-a-follow-up.md).
+
+## Sandbox removal
+
+`sbx stop` keeps the clone but makes its remote unavailable until the sandbox restarts. `sbx env rm` deletes the sandbox and its clone and removes the sandbox remote from the host repository. The host and GitHub branches stay in place.
+
+Keep needed commits on a host branch before removing the sandbox. Removal discards commits that exist only in the clone and any uncommitted sandbox edits. See the [Docker clone mode documentation](https://docs.docker.com/ai/sandboxes/workflows/git/#clone-mode) for the repository lifecycle.
 
 ## Where the work runs
 
-The OpenRouter model runs remotely. Local resources go mainly to the sandbox, VS Code, and builds or tests. If memory pressure stays high, stop unused sandboxes before changing a new sandbox's [CPU and memory settings](../reference/sandbox-configuration.md#project-overrides).
+OpenRouter handles model requests remotely, while the sandbox uses local CPU and memory for commands such as builds and tests. The [project override settings](../reference/sandbox-configuration.md#project-overrides) control the resources assigned to the sandbox.
 
 For the commands to fetch, review, and remove a sandbox, see [Change an existing repository](../how-tos/change-an-existing-repository.md).

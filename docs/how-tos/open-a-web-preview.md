@@ -1,17 +1,18 @@
 ---
 title: Open a web preview
 parent: How-to guides
-nav_order: 6
+nav_order: 7
 ---
 
 # Open a web preview
 
-Use a [running sandbox](./change-an-existing-repository.md#2-create-the-sandbox-and-start-pi). Replace `<my-change>`, including the angle brackets, with its name.
+Open a development server from a [running sandbox](./change-an-existing-repository.md#2-create-the-sandbox-and-start-pi) in your host browser.
 
-Start the development server in the sandbox so it listens on `0.0.0.0`, for example with `npm run dev -- --host 0.0.0.0` for Vite. With the sandbox running, publish the port on the host:
+1. In the sandbox, start the server on `0.0.0.0`. For example, run `npm run dev -- --host 0.0.0.0` for a Vite project.
+2. On the host, run the command below. Replace `<my-change>`, including the angle brackets, with your sandbox name. If the server uses a port other than `5173`, replace the second `5173` with the sandbox port.
 
-```bash
-sbx port publish <my-change> 127.0.0.1:5173:5173
-```
+   ```bash
+   sbx port publish <my-change> 127.0.0.1:5173:5173
+   ```
 
-Open `http://127.0.0.1:5173` in your browser. Change the port number to match your project.
+Open <http://127.0.0.1:5173> on the host. If the page does not load, check that the server is still running and that its listening address and port match step 1.

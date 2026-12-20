@@ -6,11 +6,11 @@ nav_order: 3
 
 # Test sandbox changes before installing them
 
-Run [test-sandbox.sh](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/scripts/test-sandbox.sh) on the **host**, not inside the Pi sandbox that developed the change. You need Bash, Git, a local `sbx` installation and a Docker login. See [machine setup](./set-up-a-machine.md) for the optional OpenRouter check. You do not need to install the candidate configuration globally.
+Check a candidate sandbox configuration before installing it. Run the script on the host with the [script prerequisites](../reference/test-sandbox-script.md). The optional model check also needs the OpenRouter key from [machine setup](./set-up-a-machine.md).
 
 ## Keep the installed version stable
 
-The documented installation uses **symlinks**. Switching branches in the linked checkout changes what future sandboxes load, even without an installation step. Keep that checkout on a known-good commit. For example, after Pi commits to `feat/workflow-docs` in a running sandbox named `workflow-docs`, use a separate worktree on the host:
+If you installed the configuration with [symlinks](./set-up-a-machine.md), keep the linked checkout on a known-good commit. A branch switch there changes what new sandboxes load. For example, after Pi commits to `feat/workflow-docs` in a running sandbox named `workflow-docs`, use a separate worktree on the host:
 
 ```bash
 git fetch sandbox-workflow-docs
@@ -18,7 +18,7 @@ git worktree add --detach ../workflow-test sandbox-workflow-docs/feat/workflow-d
 cd ../workflow-test
 ```
 
-If your checkout is not linked to the global settings, you can test directly from its root. The script reads the working files, including uncommitted edits. Review configuration and kit changes before running them: a disposable workspace does not isolate host commands, shared Pi settings, sessions or globally configured credentials.
+If your checkout is not linked to the global settings, run the test from its root. Review the working files, including uncommitted edits, before running the test. The test sandbox can still use shared Pi settings, sessions, and configured credentials.
 
 ## Preview the candidate
 
@@ -34,7 +34,7 @@ Check for `agent: pi`, `clone: true`, a workspace ending in `/project`, and loca
 ./scripts/test-sandbox.sh
 ```
 
-**The worktree is not the test repository.** The worktree supplies the configuration. The script creates a separate temporary Git repository on the host, and Pi works in a clone of that temporary repository. Only the temporary repository has the test sandbox remote.
+The checkout supplies the candidate files. For the Git transfer check, use the remote in the [temporary test repository](../reference/test-sandbox-script.md#temporary-files-and-names).
 
 If you want to verify Git transfer, **copy the `git -C …` command before answering `y`**. Paste it into a second host terminal, but wait until you have created the `smoke` commit in Pi before running it. Each run uses a new path and remote.
 
@@ -64,19 +64,16 @@ In Pi, create a disposable commit:
 !git rev-parse HEAD
 ```
 
-**1. Identify the expected hash in Pi.** Keep the full commit hash printed by `!git rev-parse HEAD` visible, not the short ID in the commit summary. Leave Pi running.
-
-**2. Get the actual hash on the host.** In the second host terminal, run the command you copied before startup. You can stay in `workflow-test` or any other directory: `git -C` targets the temporary repository for both commands. Look for the full hash printed by `git rev-parse` after the fetch messages.
-
-**3. Compare the two hashes.** Example of a passing test (your hash will differ):
+1. Keep Pi running and leave the full hash from `!git rev-parse HEAD` visible.
+2. In the second host terminal, run the command you copied before startup. `git -C` targets the temporary repository regardless of your current directory.
+3. Compare the full hash printed after the fetch with the one in Pi. A passing test looks like this (your hash will differ):
 
 ```text
 Pi (HEAD):            7b2a193e04fd81c56709b4a18d362fce928ab650
 Host (remote smoke):  7b2a193e04fd81c56709b4a18d362fce928ab650
 ```
 
-- **PASS:** The fetch succeeded and both full hashes match exactly. The host fetched the same commit you created in Pi. No push is needed.
-- **FAIL:** A command failed, a hash is missing, or the hashes differ. Keep Pi running and check that you fetched the `smoke` branch from this run’s sandbox remote before retrying.
+The test passes if the fetch succeeds and both full hashes match. If a command fails, a hash is missing, or the hashes differ, keep Pi running. Verify that the fetch used this run's remote and the `smoke` branch, then retry.
 
 If you missed the command, run `sbx --cloud=false ls` on the host. Find your `pi-test-…` sandbox and copy its **WORKSPACE** path ending in `/project`. Use that path, not the worktree. Replace the placeholder below, then copy the full `sandbox-pi-test-…` name from the remote list, including `sandbox-`:
 
@@ -92,6 +89,6 @@ git rev-parse '<full remote name>/smoke'
 
 ## Clean up
 
-Exit Pi normally. The script force-removes the named test sandbox and deletes the temporary project, including all test commits. If startup or cleanup fails or you interrupt the run, use the recovery command printed before Pi started. If no sandbox was created, verify that first and remove only the printed temporary directory.
+Exit Pi normally and confirm that the script finishes without errors. The temporary repository and its test commits are disposable. If the run fails or you interrupt it, follow the [script cleanup instructions](../reference/test-sandbox-script.md#cleanup). If you verify that no sandbox was created, remove only the printed temporary directory.
 
 If you created the detached worktree above, return to the original checkout and run `git worktree remove ../workflow-test` after saving any edits. Only update the linked checkout once the candidate passes review and testing.

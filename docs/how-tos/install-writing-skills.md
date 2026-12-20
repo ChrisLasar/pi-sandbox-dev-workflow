@@ -16,7 +16,7 @@ The kit installs both skills in `~/.local/share/pi-skills/` inside the sandbox a
 
 ## 1. Enable the kit
 
-On the host, add the kit to the `kits` list in the project's `sbxenv.yaml`. If the file doesn't exist, create it at the project root. Use the absolute path to the kit in your home directory, for example:
+On the host, add the kit to the `kits` list in the project's `sbxenv.yaml`. If the file doesn't exist, create it at the project root. Use the absolute path to the kit under your host home directory:
 
 ```yaml
 schemaVersion: "1"
@@ -28,7 +28,7 @@ Leave the global configuration unchanged. The kit needs network access to the np
 
 ## 2. Create and check the sandbox
 
-Check that the plan lists `pi-skills` in addition to the global kits, then [create a new sandbox](./change-an-existing-repository.md#2-create-the-sandbox-and-start-pi). An existing sandbox will not pick up the new kit.
+[Plan and start a new sandbox](./change-an-existing-repository.md#2-create-the-sandbox-and-start-pi). Before approving the plan, check that it lists `pi-skills`.
 
 In Pi, verify both installed files:
 

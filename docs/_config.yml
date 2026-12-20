@@ -1,5 +1,5 @@
 title: pi-sandbox-dev-workflow
-description: Learn and use the Pi development workflow in Docker Sandboxes
+description: Run Pi in Docker Sandboxes and review its Git commits on the host
 lang: en
 url: https://chrislasar.github.io
 theme: just-the-docs

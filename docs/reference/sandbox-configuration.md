@@ -7,6 +7,8 @@ render_with_liquid: false
 
 # Sandbox configuration and kits
 
+The installed global file selects Pi and clone mode. The project file is optional and adds settings for one repository.
+
 ## Configuration files
 
 | Source in this repository | Where `sbx` reads it | Purpose |
@@ -14,18 +16,26 @@ render_with_liquid: false
 | [`sbxenv.global.yaml`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sbxenv.global.yaml) | `~/.sbxenv.yaml` via a symlink | Selects the Pi agent, enables clone mode, and loads the default kits. |
 | [`sbxenv.project.yaml`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sbxenv.project.yaml) | Optional `sbxenv.yaml` in the project root | Provides examples for project-specific overrides. |
 
-Without explicit file paths, `sbx env` combines the installed global settings with project settings. Project settings override individual values and extend lists such as `kits`. Passing explicit paths skips `~/.sbxenv.yaml` unless you name it.
+Without path arguments, `sbx env` combines the installed global settings with project settings. Project settings override individual values and extend lists such as `kits`. When you pass paths explicitly, `sbx env` skips `~/.sbxenv.yaml` unless you include it. See the [Docker environment file reference](https://docs.docker.com/ai/sandboxes/configuration/environment-files/).
 
-The global file uses `workspace.path: ${{ env.projectDir }}` and `workspace.clone: true`. The `${{ env.fileDir }}` expression is relative to the configuration file. In the installed global file it refers to the home directory, where `~/.sbx-kits` links to this repository's `sandbox/` directory. In a project-root `sbxenv.yaml` it refers to the project directory.
+| Global key | Value | Usage |
+| --- | --- | --- |
+| `schemaVersion` | `"1"` | Selects the environment file schema. |
+| `agent` | `pi` | Selects Pi for the interactive session. |
+| `workspace.path` | `${{ env.projectDir }}` | Uses the repository directory as the workspace. |
+| `workspace.clone` | `true` | Gives the sandbox a separate clone. |
+| `kits` | [Default kits](#default-kits) | Loads the base Pi kit and the listed add-ons. |
 
-Kit configuration and secrets are applied when a sandbox is created. Existing sandboxes must be recreated to pick up changes.
+`${{ env.fileDir }}` resolves relative to each configuration file. For `~/.sbxenv.yaml` it resolves to the home directory, where `~/.sbx-kits` links to `sandbox/` in this repository. For a project-root `sbxenv.yaml`, it resolves to the project directory.
+
+`sbx` applies kit configuration and secrets when it creates a sandbox. Recreate the sandbox to pick up changes to those settings.
 
 ## Default kits
 
 | Kit | What it provides |
 | --- | --- |
 | `docker.io/sbx/pi` | Pi, pinned by digest in the global configuration. |
-| `sbx/pi-sessions` | Pi sessions and personal settings that stay on the host when the sandbox is removed. |
+| `sbx/pi-sessions:latest` | Pi sessions and personal settings that stay on the host when the sandbox is removed. |
 | [`pi-packages`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-packages/pi-packages.yaml) | The global Pi package `npm:@juicesharp/rpiv-ask-user-question`. |
 | [`pi-prompts`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-prompts/pi-prompts.yaml) | The `/commit` prompt template. |
 | [`python`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/python/python.yaml) | Python 3 and support for virtual environments. |
@@ -41,12 +51,14 @@ Kit configuration and secrets are applied when a sandbox is created. Existing sa
 
 ## Project overrides
 
-| Key | Purpose |
-| --- | --- |
-| `env` | Project environment variables, such as `NODE_ENV`. |
-| `ports` | Sandbox-to-host port mappings. |
-| `kits` | Additional kits for this project. |
-| `sandboxOptions` | Sandbox resources such as `memory` and `cpus`. For a lightweight project, `memory: 4g` and `cpus: 4` are example values for a [local override file](https://docs.docker.com/ai/sandboxes/configuration/environment-files/#combine-team-defaults-and-personal-settings), not global defaults. |
+The project template enables only `schemaVersion: "1"`. Its other entries are commented-out examples.
+
+| Key | Template example | Usage |
+| --- | --- | --- |
+| `env` | `NODE_ENV: development` | Set environment variables for the project. |
+| `ports` | `sandbox: 5173`, `host: 5173` | Map a sandbox port to a host port. |
+| `kits` | `pi-web-access`, `pi-skills`, a project-specific kit | Load additional kits for the project. |
+| `sandboxOptions` | `memory: 4g`, `cpus: 4` | Set sandbox resources. See [personal settings](https://docs.docker.com/ai/sandboxes/configuration/environment-files/#combine-team-defaults-and-personal-settings) for a local override file. |
 
 ## macOS requirements
 

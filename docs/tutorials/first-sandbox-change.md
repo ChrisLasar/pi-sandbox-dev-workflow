@@ -6,11 +6,13 @@ nav_order: 1
 
 # Make your first change with Pi
 
-In this exercise, you'll ask Pi to edit a file in a sandbox and bring the resulting commit back to your machine. You'll use a throwaway Git repository, so you don't need a real project or a GitHub remote. Before you start, [set up your machine for Pi and Docker Sandboxes](../how-tos/set-up-a-machine.md).
+By the end of this exercise, you will have fetched a commit from Pi's sandbox and verified the edit in your host repository. You will use a disposable repository with no GitHub remote.
+
+Before you start, [set up your machine for Pi and Docker Sandboxes](../how-tos/set-up-a-machine.md).
 
 ## 1. Create a practice repository
 
-On the host, start in a directory outside any existing repository. Create a new directory and commit a one-line file:
+On the host, start outside any existing Git repository. Create a practice repository and commit a README:
 
 ```bash
 mkdir pi-first-change
@@ -29,7 +31,7 @@ In that same host terminal, preview the sandbox configuration:
 sbx env plan --name pi-first-change
 ```
 
-The plan should show `clone: true` and point at your practice repository. Then start Pi:
+Check that the plan shows `clone: true` and points to `pi-first-change` as the workspace. If both match, start Pi:
 
 ```bash
 sbx env run --name pi-first-change
@@ -43,20 +45,21 @@ Send Pi this prompt:
 
 > Create a branch named `practice`. Add the sentence “This edit was made in a sandbox.” below the heading in `README.md`. Show me the diff, but don't commit or push yet.
 
-Check that the diff only adds the requested sentence. Then enter `/commit` in Pi to commit the change. Pi should report the branch `practice` and the commit hash. Leave Pi running so you can fetch the commit.
+Check that the diff adds only the requested sentence. Enter `/commit` in Pi and keep the reported commit hash for comparison. Leave Pi running so the host can fetch the commit.
 
 ## 4. Bring the commit back to the host
 
-Open a second host terminal and go to the root of the practice repository you created in step 1. Check that the host still has the original file, then fetch Pi's branch:
+Open a second host terminal and go to the root of the practice repository you created in step 1. The host still has the original commit. Fetch Pi's branch and compare what Git prints before and after switching branches:
 
 ```bash
 git show HEAD:README.md
 git fetch sandbox-pi-first-change
 git switch --no-track -c practice sandbox-pi-first-change/practice
 git show HEAD:README.md
+git rev-parse HEAD
 ```
 
-The first `git show` should print only the heading. The second should also show “This edit was made in a sandbox.” You now have Pi's commit on a local branch without having pushed anything to GitHub.
+The first `git show` should print only the heading. The second should also show “This edit was made in a sandbox.” Check that `git rev-parse HEAD` prints the commit Pi reported.
 
 ## 5. Remove the practice sandbox
 
