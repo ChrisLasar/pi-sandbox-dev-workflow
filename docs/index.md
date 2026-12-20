@@ -12,7 +12,7 @@ This project is a starter kit for running agentic development work on your own m
 
 A hosted agent platform bundles execution, the agent, and model access under one provider's prices and limits. Running the workflow on your own machine avoids that single-provider lock-in.
 
-To keep tools replaceable and workflows adaptable across projects, this approach separates four roles: an agent harness, an isolation mechanism, a model provider, and review. This starter kit starts with Pi as the agent harness, Docker Sandboxes (`sbx`) as the isolation mechanism, and a Git-based workflow. See [Why keep the workflow adaptable](./explanation/adaptable-workflows.md) for the full rationale, role breakdown, and trade-offs.
+To keep tools replaceable and workflows adaptable across projects, this approach separates four roles: an agent harness, an isolation mechanism, a model provider, and review. This starter kit uses Pi as the agent harness, Docker Sandboxes (`sbx`) as the isolation mechanism, and a Git-based workflow. See [Why keep the workflow adaptable](./explanation/adaptable-workflows.md) for the full rationale, role breakdown, and trade-offs.
 
 ## Starter kit contents
 

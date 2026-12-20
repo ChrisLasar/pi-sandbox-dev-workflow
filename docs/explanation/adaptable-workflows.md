@@ -18,7 +18,7 @@ Bundling also fixes how the workflow operates. The platform controls where comma
 
 Running the workflow on your own machine lets you choose each component separately. Every workflow in this approach divides responsibilities across four roles:
 
-| Role | Responsibility | Current starter kit |
+| Role | Responsibility | Starter kit |
 | --- | --- | --- |
 | Agent harness | Runs the interactive agent loop, tool calls, and session history | Pi |
 | Isolation mechanism | Confines file edits, command execution, and network access | Docker Sandboxes (`sbx`) |
