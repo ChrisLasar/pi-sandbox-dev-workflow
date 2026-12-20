@@ -14,7 +14,9 @@ For regular project work, run Pi interactively in a sandbox in clone mode. Fetch
 
 | If you want to… | Go to… |
 | --- | --- |
-| Learn by making and fetching a small change in a practice repository | [Tutorials](./tutorials/index.md) |
-| Set up your machine, change a real project, or test a configuration | [How-to guides](./how-tos/index.md) |
+| Prepare your machine for Pi and Docker Sandboxes | [Set up a machine](./how-tos/set-up-a-machine.md) |
+| Learn by making and fetching a small change in a practice repository | [Make your first change with Pi](./tutorials/first-sandbox-change.md) |
+| Make and review a change in your own project | [Change an existing repository](./how-tos/change-an-existing-repository.md) |
+| Validate a sandbox configuration before installing it | [Test sandbox changes](./how-tos/test-sandbox.md) |
 | Look up configuration, kits, or script behavior | [Reference](./reference/index.md) |
 | Understand why the workflow uses clone mode and how the Git repositories fit together | [Explanation](./explanation/index.md) |
