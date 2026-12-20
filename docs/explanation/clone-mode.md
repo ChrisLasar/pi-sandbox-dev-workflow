@@ -1,7 +1,7 @@
 ---
 title: Why the workflow uses clone mode
 parent: Explanation
-nav_order: 1
+nav_order: 2
 ---
 
 # Why the workflow uses clone mode
