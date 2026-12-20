@@ -13,7 +13,7 @@ name=pi-test-$(printf '%s' "${tmp##*.}" | tr '[:upper:]' '[:lower:]')
 project="$tmp/project"
 cp "$root/sbxenv.global.yaml" "$tmp/sbxenv.yaml"
 cp -R "$root/sandbox" "$tmp/.sbx-kits"
-for kit in pi-packages python openrouter; do
+for kit in pi-packages pi-prompts python openrouter; do
   if [[ ! -f "$tmp/.sbx-kits/$kit/$kit.yaml" ]]; then
     echo "Missing kit: $kit" >&2
     exit 1

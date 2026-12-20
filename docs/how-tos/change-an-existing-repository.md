@@ -64,7 +64,7 @@ sbx env plan --name <my-change>
 sbx env run --name <my-change>
 ```
 
-Check the plan before approving it: it must show `clone: true`. The global configuration sets up Pi sessions, packages, Python, and OpenRouter access. Pi sessions and personal settings stay on the host when the sandbox is removed. The [local kits](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/tree/main/sandbox) list the packages they install and the network destinations they allow. Install project dependencies in the sandbox using the versions and lockfiles the project specifies.
+Check the plan before approving it: it must show `clone: true`. The global configuration sets up Pi sessions, packages, prompt templates, Python, and OpenRouter access. Pi sessions and personal settings stay on the host when the sandbox is removed. The [local kits](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/tree/main/sandbox) list the packages they install and the network destinations they allow. Install project dependencies in the sandbox using the versions and lockfiles the project specifies.
 
 Kit configuration and secrets are applied at creation time. To change them, use a new sandbox name or fetch all needed commits to the host first and recreate the sandbox (see step 4).
 
@@ -82,7 +82,7 @@ Give Pi the goal and acceptance criteria. For example, add these instructions to
 
 Stay in the running Pi session. Ask Pi to commit for you or run Git yourself.
 
-**Ask Pi:**
+**Ask Pi:** Enter `/commit`. The [prompt template kit](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-prompts/pi-prompts.yaml) expands it to the following instruction (in German), or you can type it yourself:
 
 > Check `git status` and the diff. Stage only the files for this change and commit them. Tell me the branch name and commit hash. Do not push to GitHub.
 

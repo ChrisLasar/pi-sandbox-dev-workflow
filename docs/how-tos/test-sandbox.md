@@ -46,11 +46,12 @@ Review the fresh plan, enter `y` and review any `sbx` approval prompts. In Pi, e
 !git log -1 --oneline
 !pi --version
 !pi list
+!cat ~/.local/share/pi-prompts/commit.md
 !python3 --version
 !python3 -m venv .venv && .venv/bin/python --version
 ```
 
-Expect a clean `main` with `Initialize test project`, the Pi version, the package declared in [the Pi package kit](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-packages/pi-packages.yaml), and Python working both directly and in a virtual environment. Add a check specific to the change under test.
+Expect a clean `main` with `Initialize test project`, the Pi version, the package declared in [the Pi package kit](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-packages/pi-packages.yaml), the `/commit` template from [the prompt template kit](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-prompts/pi-prompts.yaml) (type `/` to see it in the command list), and Python working both directly and in a virtual environment. Add a check specific to the change under test.
 
 Optionally select an OpenRouter model with `/model` and send `Reply only with OK.` This uses the configured provider and may incur charges. Do not paste a key into Pi.
 
