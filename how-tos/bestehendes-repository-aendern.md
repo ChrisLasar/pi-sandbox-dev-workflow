@@ -1,3 +1,9 @@
+---
+title: Repository ändern
+nav_order: 3
+render_with_liquid: false
+---
+
 # Ein bestehendes Repository mit Pi ändern
 
 Pi arbeitet in einer lokalen `sbx`-Sandbox im Clone-Modus. Der lokale Arbeitsbaum bleibt unverändert, bis du die Ergebnisse über Git übernimmst. Du prüfst die Änderung in VS Code und pushst sie selbst nach GitHub.
@@ -49,7 +55,7 @@ sequenceDiagram
 
 ## 2. Sandbox anlegen und Pi starten
 
-Die globale Konfiguration [`sbxenv.global.yaml`](../sbxenv.global.yaml) gilt automatisch für jedes Projekt. Projektspezifische Einstellungen sind optional: Kopiere bei Bedarf [`sbxenv.project.yaml`](../sbxenv.project.yaml) als `sbxenv.yaml` in den Projektstamm und ergänze dort nur, was dieses Projekt zusätzlich braucht (z. B. `env`, `ports`, zusätzliche `kits` oder `sandboxOptions`). Projektspezifische Werte überschreiben einzelne globale Werte; Listen wie `kits` werden ergänzt.
+Die globale Konfiguration [`sbxenv.global.yaml`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sbxenv.global.yaml) gilt automatisch für jedes Projekt. Projektspezifische Einstellungen sind optional: Kopiere bei Bedarf [`sbxenv.project.yaml`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sbxenv.project.yaml) als `sbxenv.yaml` in den Projektstamm und ergänze dort nur, was dieses Projekt zusätzlich braucht (z. B. `env`, `ports`, zusätzliche `kits` oder `sandboxOptions`). Projektspezifische Werte überschreiben einzelne globale Werte; Listen wie `kits` werden ergänzt.
 
 Ersetze in allen Befehlen `<meine-aenderung>` einschließlich der spitzen Klammern durch deinen Sandbox-Namen, etwa `login-formular`. Führe die Befehle auf dem Host im Projektstamm aus – **ohne Pfadangabe**, denn ein expliziter Pfad überspringt `~/.sbxenv.yaml`:
 
@@ -58,7 +64,7 @@ sbx env plan --name <meine-aenderung>
 sbx env run --name <meine-aenderung>
 ```
 
-Prüfe den Plan vor der Freigabe: Er muss `clone: true` anzeigen. Die globale Konfiguration ergänzt Pi um Sitzungen, Pakete, Python und OpenRouter-Zugriff. Pi-Sitzungen und persönliche Einstellungen bleiben auf dem Host beim Entfernen der Sandbox erhalten. Welche Pakete installiert und Netzwerkziele freigegeben werden, steht in den [lokalen Kits](../sandbox/). Projektabhängigkeiten installierst du gemäß den Versionen und Lockfiles des Projekts in der Sandbox.
+Prüfe den Plan vor der Freigabe: Er muss `clone: true` anzeigen. Die globale Konfiguration ergänzt Pi um Sitzungen, Pakete, Python und OpenRouter-Zugriff. Pi-Sitzungen und persönliche Einstellungen bleiben auf dem Host beim Entfernen der Sandbox erhalten. Welche Pakete installiert und Netzwerkziele freigegeben werden, steht in den [lokalen Kits](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/tree/main/sandbox). Projektabhängigkeiten installierst du gemäß den Versionen und Lockfiles des Projekts in der Sandbox.
 
 Kit-Konfiguration und Secrets werden beim Erstellen übernommen. Für Änderungen daran verwende einen neuen Sandbox-Namen oder hole zuerst alle benötigten Commits auf den Host und erstelle die Sandbox neu (siehe Schritt 4).
 
@@ -205,7 +211,7 @@ Weitere Details: [Docker-Dokumentation zum Clone-Modus](https://docs.docker.com/
 
 ### Pi-Websuche für ein Projekt
 
-Füge das Mixin [`pi-web-access`](../sandbox/pi-web-access/pi-web-access.yaml) in der `sbxenv.yaml` des Projekts hinzu. Ersetze den Pfad durch den absoluten Pfad zu deinem Home-Verzeichnis; `${{ env.fileDir }}` bezeichnet in der Projektdatei das Projektverzeichnis:
+Füge das Mixin [`pi-web-access`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-web-access/pi-web-access.yaml) in der `sbxenv.yaml` des Projekts hinzu. Ersetze den Pfad durch den absoluten Pfad zu deinem Home-Verzeichnis; `${{ env.fileDir }}` bezeichnet in der Projektdatei das Projektverzeichnis:
 
 ```yaml
 schemaVersion: "1"
