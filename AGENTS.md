@@ -19,17 +19,25 @@ Follow [Diátaxis](https://diataxis.fr/) for all documentation in `docs/`. Choos
 | `docs/reference/` | Look up facts | Configuration keys, defaults, commands, and behavior. |
 | `docs/explanation/` | Understand the workflow | Concepts, rationale, and trade-offs. |
 
-Keep workflow documentation for users adapting the starter kit in their own projects separate from guides for maintaining this repository or its site. Put repository and site maintenance guides under `Contributing and maintenance` (`docs/contributing/`).
+In the site navigation, keep guides for using or adapting the starter kit separate from guides for maintaining this repository or its site. Use `parent: Contributing and maintenance` for maintenance guides. For example, the [preview guide](./docs/how-tos/preview-documentation.md) appears in that section without moving out of `docs/how-tos/`.
 
 Give each page one primary purpose. If a topic needs several types, split the content and link between them rather than duplicating it. When changing a script, kit, or configuration key, check the relevant how-to, reference, and `sbxenv` examples. Update any that no longer match.
 
-Give new content pages `title`, `parent` (the section index title), and `nav_order` in their YAML front matter. Use relative links with the `.md` extension for other documentation pages. When adding or moving pages or changing `docs/_config.yml`, custom styles, or a Mermaid diagram, verify the rendered navigation, links, styles, and diagrams in a browser; a successful `jekyll build` alone does not verify browser rendering. In this repository's sandbox, `sandbox/jekyll/jekyll.yaml` already runs a persistent Jekyll preview server on port `4000`. Do not run `pkill -f "jekyll serve"` or bind a temporary server to port `4000`. For isolated checks (such as testing `--baseurl /pi-sandbox-dev-workflow`), use a temporary `--destination` and a different port, stop only your own PID, and use `chromium-headless-shell` (`--no-sandbox --disable-dev-shm-usage`) to inspect the rendered pages. See [Preview the documentation](./docs/how-tos/preview-documentation.md) for host preview details.
+Give new pages `title` and `nav_order` in their YAML front matter. For subpages, set `parent` to the section index title. Leave `parent` unset on top-level pages. Use relative links with the `.md` extension for other documentation pages.
+
+When adding or moving pages or changing `docs/_config.yml`, custom styles, or a Mermaid diagram, open the affected pages in a browser and verify what changed: navigation order, link targets, styles, or diagram rendering. A successful `jekyll build` is not a browser check. Use the [Jekyll preview](./docs/how-tos/preview-documentation.md) with an available browser, such as `chromium-headless-shell`. If you cannot run a browser check, report what remains unverified.
+
+If the optional Jekyll kit is enabled, leave its preview server on sandbox port `4000` running. For a separate test server, use a free port other than `4000` and a temporary `--destination`. Stop only the process you started, not all Jekyll processes.
 
 ## Workflow
 
-1. The documented `sbx` workflow assumes the developer explicitly starts Pi in a sandbox and works interactively in the Pi shell. Use `--clone` for regular project work and direct mode only for short-lived projects or experiments. You may edit this repository in the existing working tree. Do not create a separate `sbx` sandbox unless the user asks for one.
-2. Prepare changes so the user can review and validate them in VS Code. In clone mode, distinguish uncommitted changes from commits the user can fetch. Report which checks ran, what remains unverified, and any required host steps with the actual sandbox name.
-3. The user validates the results in VS Code and pushes them to GitHub. Agents do not push.
+In the documented `sbx` workflow, the developer starts Pi and works interactively in the Pi shell. The workflow uses `--clone` for regular project work and direct mode only for short-lived projects or experiments.
+
+When working on this repository:
+
+- Use the existing working tree. Do not create a separate `sbx` sandbox unless the user asks for one.
+- Prepare changes for the user to review in VS Code. Commit only when the user asks. Do not push to GitHub; the user reviews and pushes from the host.
+- Report which checks ran and what remains unverified. In clone mode, distinguish uncommitted changes from commits the user can fetch. Include the actual sandbox name in any required host steps.
 
 Use `.pi/settings.json` for Pi settings that apply only to this repository. Do not change global Pi settings or document repository-specific Pi settings as workflow defaults.
 
