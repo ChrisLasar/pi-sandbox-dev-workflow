@@ -15,3 +15,4 @@ For regular project work, run Pi interactively in a sandbox in clone mode. Fetch
 - [Set up a machine](./how-tos/set-up-a-machine.md) — install Docker Sandboxes and configure OpenRouter and the shared sandbox defaults.
 - [Change an existing repository](./how-tos/change-an-existing-repository.md) — run Pi in a sandbox, then bring the changes back to the host for review.
 - [Test sandbox changes](./how-tos/test-sandbox.md) — smoke-test a candidate configuration without replacing the installed version.
+- [Preview the documentation](./how-tos/preview-documentation.md) — build this Jekyll site in a sandbox and open it in your browser.

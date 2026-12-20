@@ -1,0 +1,25 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Jekyll documentation preview
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - rubygems.org:443
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - command: [apt-get, update]
+          user: "0"
+          description: Update Debian package lists
+        - command: [apt-get, install, -y, --no-install-recommends, ruby, ruby-dev, bundler, build-essential]
+          user: "0"
+          description: Install Ruby, Bundler and native gem build tools
+  - type: com.docker.sandbox/port@1
+    config:
+      name: jekyll
+      container: 4000
+      family: ipv4
