@@ -40,7 +40,7 @@ sequenceDiagram
     Host->>GitHub: Push the branch
     User->>Host: sbx stop and sbx env rm
     Host->>Sandbox: Remove the sandbox and its clone
-    Note over Host: The sandbox remote is removed; the local branch stays
+    Note over Host: The sandbox remote is removed and the local branch stays
     Note over GitHub: The pushed branch stays
 ```
 
