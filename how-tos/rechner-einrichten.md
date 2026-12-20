@@ -1,3 +1,9 @@
+---
+title: Rechner einrichten
+nav_order: 2
+render_with_liquid: false
+---
+
 # Rechner für Pi und `sbx` einrichten
 
 Diese Einrichtung ist einmalig pro Rechner nötig. Danach kannst du [ein bestehendes Repository mit Pi ändern](./bestehendes-repository-aendern.md).

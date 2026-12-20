@@ -1,6 +1,12 @@
+---
+title: Test sandbox changes
+nav_order: 4
+lang: en
+---
+
 # Test sandbox changes before installing them
 
-Run [test-sandbox.sh](../scripts/test-sandbox.sh) on the **host**, not inside the Pi sandbox that developed the change. You need Bash, Git, a local `sbx` installation and a Docker login. See [machine setup](./rechner-einrichten.md) for the optional OpenRouter check. You do not need to install the candidate configuration globally.
+Run [test-sandbox.sh](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/scripts/test-sandbox.sh) on the **host**, not inside the Pi sandbox that developed the change. You need Bash, Git, a local `sbx` installation and a Docker login. See [machine setup](./rechner-einrichten.md) for the optional OpenRouter check. You do not need to install the candidate configuration globally.
 
 ## Keep the installed version stable
 
@@ -20,7 +26,7 @@ If your checkout is not linked to the global settings, you can test directly fro
 ./scripts/test-sandbox.sh --plan
 ```
 
-The script copies [the global template](../sbxenv.global.yaml) and [kits](../sandbox/) into a temporary directory and creates a small Git repository with an initial commit. Two explicit environment paths bypass the installed defaults. The first file sets the project directory and contains only the schema version. The second resolves its kit paths relative to the temporary installation. This tests the global defaults, not optional project overrides.
+The script copies [the global template](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sbxenv.global.yaml) and [kits](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/tree/main/sandbox) into a temporary directory and creates a small Git repository with an initial commit. Two explicit environment paths bypass the installed defaults. The first file sets the project directory and contains only the schema version. The second resolves its kit paths relative to the temporary installation. This tests the global defaults, not optional project overrides.
 
 Check for `agent: pi`, `clone: true`, a workspace ending in `/project`, and local kits under the temporary `.sbx-kits` directory. The Git remote should belong to the temporary project. A plan does not install kits or prove that Pi starts. Preview mode removes the temporary files on exit.
 
@@ -45,7 +51,7 @@ Review the fresh plan, enter `y` and review any `sbx` approval prompts. In Pi, e
 !python3 -m venv .venv && .venv/bin/python --version
 ```
 
-Expect a clean `main` with `Initialize test project`, the Pi version, the package declared in [the Pi package kit](../sandbox/pi-packages/pi-packages.yaml), and Python working both directly and in a virtual environment. Add a check specific to the change under test.
+Expect a clean `main` with `Initialize test project`, the Pi version, the package declared in [the Pi package kit](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-packages/pi-packages.yaml), and Python working both directly and in a virtual environment. Add a check specific to the change under test.
 
 Optionally select an OpenRouter model with `/model` and send `Reply only with OK.` This uses the configured provider and may incur charges. Do not paste a key into Pi.
 
