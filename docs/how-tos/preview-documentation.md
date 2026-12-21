@@ -19,12 +19,6 @@ kits:
   - ${{ env.fileDir }}/sandbox/jekyll
 ```
 
-For screenshot checks of rendered pages, add the headless browser kit to the same list:
-
-```yaml
-  - ${{ env.fileDir }}/sandbox/headless-browser
-```
-
 From the repository root, check that the plan lists the Jekyll kit and `clone: true`, then start a new sandbox. An existing sandbox will not pick up the new kit.
 
 ```bash
@@ -45,18 +39,6 @@ sbx --cloud=false port ls jekyll-preview
 ```
 
 Open `http://127.0.0.1:<host-port>/` in your host browser, replacing `<host-port>` with the listed host port. Save changes under `docs/` in the sandbox clone, then refresh the browser to see the rebuilt page.
-
-### Check a rendered page
-
-The [headless browser kit](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/headless-browser/headless-browser.yaml) installs `chromium-headless-shell` for checks without a browser window. Add it as shown in step 1 before creating the sandbox. The preview serves each page at the root of the site, without the `docs/` directory and with an `.html` extension, for example `/how-tos/preview-documentation.html`.
-
-To take a screenshot of a page, run this in Pi and replace the page path with the one to check:
-
-```text
-!chromium-headless-shell --no-sandbox --disable-gpu --hide-scrollbars --window-size=1280,2400 --screenshot=page.png http://127.0.0.1:4000/how-tos/preview-documentation.html
-```
-
-The command writes `page.png` to the current directory. Open the file to check the navigation order, the link targets, and the rendered tables or diagrams. Delete the screenshot afterwards.
 
 ## 3. Check the log or stop the preview
 

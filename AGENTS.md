@@ -29,7 +29,7 @@ Give each page one primary purpose. If a topic needs several types, split the co
 
 Give new pages `title` and `nav_order` in their YAML front matter. For subpages, set `parent` to the section index title. Leave `parent` unset on top-level pages. Use relative links with the `.md` extension for other documentation pages.
 
-When adding or moving pages or changing `docs/_config.yml`, custom styles, or a Mermaid diagram, open the affected pages in a browser and verify what changed: navigation order, link targets, styles, or diagram rendering. A successful `jekyll build` is not a browser check. Use the [Jekyll preview](./docs/how-tos/preview-documentation.md) with an available browser, such as `chromium-headless-shell`. If you cannot run a browser check, report what remains unverified.
+When adding or moving pages or changing `docs/_config.yml`, verify the generated HTML from the [Jekyll preview](./docs/how-tos/preview-documentation.md) (for example `#site-nav` and the rendered page content) to confirm navigation order and output structure. For changes to custom styles or Mermaid diagrams, report that visual rendering remains to be checked in the host browser via the forwarded preview port.
 
 Check internal links and anchors with `python3 scripts/check-doc-links.py` against the running Jekyll preview, or with `--page /<section>/<page>.html` for a single page. The script reports missing pages and anchors and exits nonzero when it finds one.
 
