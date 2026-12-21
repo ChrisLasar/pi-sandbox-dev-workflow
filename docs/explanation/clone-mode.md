@@ -56,7 +56,7 @@ Changes made after creation do not sync automatically. Restarting the sandbox re
 
 `sbx stop` keeps the clone but makes its remote unavailable until the sandbox restarts. `sbx env rm` deletes the sandbox and its clone and removes the sandbox remote from the host repository. The host and GitHub branches stay in place.
 
-Keep needed commits on a host branch before removing the sandbox. Removal discards commits that exist only in the clone and any uncommitted sandbox edits. See the [Docker clone mode documentation](https://docs.docker.com/ai/sandboxes/workflows/git/#clone-mode) for the repository lifecycle.
+Keep needed commits on a host branch before removing the sandbox. Removal discards commits that exist only in the clone and any uncommitted sandbox edits. See the [Docker clone mode documentation](https://docs.docker.com/sandboxes-cli/workflows/git/#clone-mode) for the repository lifecycle.
 
 ## Where the work runs
 

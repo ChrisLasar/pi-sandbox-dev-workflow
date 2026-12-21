@@ -14,7 +14,7 @@ The sandbox kit supplies Pi, so there is nothing to install on the host for this
 
 ## Isolation mechanism: Docker Sandboxes
 
-1. Install [Docker Sandboxes (`sbx`)](https://docs.docker.com/ai/sandboxes/install/) on the host. Check the [macOS requirements](../reference/sandbox-configuration.md#macos-requirements) if applicable, then sign in with `sbx login`.
+1. Follow Docker’s [installation and sign-in instructions](https://docs.docker.com/sandboxes-cli/install/) to set up `sbx` on the host.
 2. Prepare the sandbox configuration. Use the repository's environment files as they are, adapt them, or create your own configuration. To use the repository's files, clone the [workflow repository](https://github.com/ChrisLasar/pi-sandbox-dev-workflow) to a fixed location, such as `~/dev/pi-sandbox-dev-workflow`. Check whether `~/.sbxenv.yaml` or `~/.sbx-kits` already exists before running `ln`. If either exists, review it and preserve any settings you need before replacing it with a symlink.
 
    ```bash

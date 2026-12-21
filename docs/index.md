@@ -14,6 +14,8 @@ A hosted agent platform bundles execution, the agent, and model access under one
 
 To keep tools replaceable and workflows adaptable across projects, this approach separates four roles: an agent harness, an isolation mechanism, a model provider, and review. This starter kit uses Pi as the agent harness and Docker Sandboxes (`sbx`) as the isolation mechanism. See [Why keep the workflow adaptable](./explanation/adaptable-workflows.md) for the full rationale, role breakdown, and trade-offs.
 
+The examples show how to use `sbx` as one part of a development workflow you can adapt to your own projects. For how to use and configure `sbx` itself, see Docker’s [Sandboxes CLI documentation](https://docs.docker.com/sandboxes-cli/).
+
 ## Starter kit contents
 
 The [Git-based review workflow](./how-tos/git-based-review-workflow.md) uses a sandbox in clone mode. You start Pi in an isolated sandbox, fetch the resulting commits back to your host repository, review them locally, and push from the host. The guides also show how to [reuse a sandbox for a follow-up](./how-tos/reuse-a-sandbox-for-a-follow-up.md) and [open a web preview](./how-tos/open-a-web-preview.md) of a sandboxed development server in your host browser.

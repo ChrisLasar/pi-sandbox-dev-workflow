@@ -16,7 +16,7 @@ The repository's global file selects Pi and clone mode. The project file is opti
 | [`sbxenv.global.yaml`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sbxenv.global.yaml) | `~/.sbxenv.yaml` via a symlink | Selects the Pi agent, enables clone mode, and loads kits. |
 | [`sbxenv.project.yaml`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sbxenv.project.yaml) | Optional `sbxenv.yaml` in the project root | Provides examples for project-specific overrides. |
 
-Without path arguments, `sbx env` combines the installed global settings with project settings. Project settings override individual values and extend lists such as `kits`. When you pass paths explicitly, `sbx env` skips `~/.sbxenv.yaml` unless you include it. See the [Docker environment file reference](https://docs.docker.com/ai/sandboxes/configuration/environment-files/).
+Without path arguments, `sbx env` combines the installed global settings with project settings. Project settings override individual values and extend lists such as `kits`. When you pass paths explicitly, `sbx env` skips `~/.sbxenv.yaml` unless you include it. See the [Docker environment file reference](https://docs.docker.com/sandboxes-cli/configuration/environment-files/).
 
 | Global key | Value | Usage |
 | --- | --- | --- |
@@ -39,11 +39,11 @@ The project template enables only `schemaVersion: "1"`. Its other entries are co
 | `env` | `NODE_ENV: development` | Set environment variables for the project. |
 | `ports` | `sandbox: 5173`, `host: 5173` | Map a sandbox port to a host port. |
 | `kits` | `pi-web-access`, `pi-skills`, a project-specific kit | Load kits for the project. |
-| `sandboxOptions` | `memory: 4g`, `cpus: 4` | Set sandbox resources. See [personal settings](https://docs.docker.com/ai/sandboxes/configuration/environment-files/#combine-team-defaults-and-personal-settings) for a local override file. |
+| `sandboxOptions` | `memory: 4g`, `cpus: 4` | Set sandbox resources. See [personal settings](https://docs.docker.com/sandboxes-cli/configuration/environment-files/#combine-team-defaults-and-personal-settings) for a local override file. |
 
 ## macOS requirements
 
-On macOS, [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/install/) requires Apple Silicon and macOS 14 or later, but not Docker Desktop. Native dependencies in the sandbox target `linux/arm64`; host-built `node_modules` and Python virtual environments are not portable to that environment.
+Check Docker’s [macOS prerequisites](https://docs.docker.com/sandboxes-cli/install/#macos). On a Mac, install native dependencies inside the sandbox for `linux/arm64` rather than reusing host-built `node_modules` or Python virtual environments.
 
 ## Host clipboard access
 

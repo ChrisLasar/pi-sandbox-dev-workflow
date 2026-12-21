@@ -10,6 +10,8 @@ Keep the setup simple. Prefer few prerequisites and short, easy-to-follow steps.
 
 Load the `technical-writing` skill for technical prose.
 
+Show how this starter kit uses `sbx` in practical workflows. Keep the commands and settings needed to follow each example, and link to the relevant Docker documentation for general installation, configuration, and CLI behavior.
+
 Follow [Diátaxis](https://diataxis.fr/) for all documentation in `docs/`. Choose the page type by what the reader needs:
 
 | Directory | Reader need | Page content |
@@ -51,5 +53,5 @@ Use `.pi/settings.json` for Pi settings that apply only to this repository. Do n
 
 Prefer direct Markdown links when looking up a topic so you do not have to navigate HTML pages.
 
-- **`sbx` (Docker Sandboxes):** [Overview](https://docs.docker.com/ai/sandboxes.md), [CLI reference](https://docs.docker.com/reference/cli/sbx.md), and [`sbx create` with `--clone`](https://docs.docker.com/reference/cli/sbx/create.md). See the [Docker documentation index for LLMs](https://docs.docker.com/llms.txt) for more topics.
+- **`sbx` (Docker Sandboxes):** [Overview](https://docs.docker.com/sandboxes-cli.md), [CLI reference](https://docs.docker.com/reference/cli/sbx.md), and [`sbx create` with `--clone`](https://docs.docker.com/reference/cli/sbx/create.md). See the [Docker documentation index for LLMs](https://docs.docker.com/llms.txt) for more topics.
 - **Pi:** [Coding agent README](https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/README.md) for an overview and [settings](https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/settings.md) for a direct Markdown reference.

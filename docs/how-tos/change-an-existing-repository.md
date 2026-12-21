@@ -125,7 +125,7 @@ sbx env rm --name <my-change>
 
 See [what sandbox removal deletes](../explanation/clone-mode.md#sandbox-removal).
 
-For more details, see the [Docker documentation on clone mode](https://docs.docker.com/ai/sandboxes/workflows/git/#clone-mode).
+For more details, see the [Docker documentation on clone mode](https://docs.docker.com/sandboxes-cli/workflows/git/#clone-mode).
 
 ## Related tasks
 
