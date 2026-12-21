@@ -7,7 +7,7 @@ nav_order: 1
 
 # Change an existing repository with Pi
 
-Have Pi commit a change in a local sandbox, then fetch it to the host for review in VS Code. You decide what to push to GitHub. Before you start, [set up your machine for Pi and `sbx`](./set-up-a-machine.md) and [connect a model provider](./connect-a-model-provider.md).
+Have Pi commit a change in a local sandbox, then fetch it to the host for review. You decide what to push to GitHub. Before you start, [set up your machine for Pi and `sbx`](./set-up-a-machine.md) and [connect a model provider](./connect-a-model-provider.md).
 
 ## 1. Prepare the base branch
 
@@ -66,15 +66,15 @@ git switch --no-track -c feat/<my-change> sandbox-<my-change>/feat/<my-change>
 
 Use these commands for the first fetch of the feature branch. `--no-track` keeps the sandbox remote from becoming the branch's upstream. If the local branch already exists, [update it instead](#revise-the-same-branch).
 
-Compare the branch with `main` in VS Code (see below) and rerun the checks needed to validate the change.
+### Compare the branch with `main`
 
-### Compare the branch with `main` in VS Code
+With the feature branch checked out on the host, run:
 
-1. Open **Source Control** in VS Code and right-click the tip commit of `feat/<my-change>` in the **Source Control Graph**.
-2. Choose **Compare with...** and select `main` (local branch) or `origin/main` (remote-tracking branch). If needed, run `git fetch origin` first to update the remote-tracking branch. This does not update local `main`.
-3. The multi-file diff shows changes since the common ancestor (merge base). The comparison does not switch branches or change working files.
+```bash
+git diff main...HEAD
+```
 
-Avoid **Compare with Merge Base** here: VS Code infers the base from the branch's source and may compare with the sandbox remote instead of `main`.
+The diff shows committed changes from the common ancestor of `main` and the feature branch to the feature branch tip. Review the diff and rerun the checks needed to validate the change.
 
 ## 5. Decide what to do after review
 

@@ -44,7 +44,7 @@ git fetch sandbox-<my-change>
 git switch --no-track -c feat/<my-change>-follow-up sandbox-<my-change>/feat/<my-change>-follow-up
 ```
 
-Compare the follow-up with `main` in VS Code and test it. If everything looks good, use the process your project requires:
+[Compare the checked-out follow-up with `main`](./change-an-existing-repository.md#compare-the-branch-with-main) and test it. If everything looks good, use the process your project requires:
 
 For a pull request, [push the feature branch](./change-an-existing-repository.md#push-the-feature-branch) using `feat/<my-change>-follow-up`.
 
