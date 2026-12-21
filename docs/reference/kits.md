@@ -13,7 +13,7 @@ Add a kit to the `kits` list in the [sandbox configuration](./sandbox-configurat
 
 | Kit | What it provides |
 | --- | --- |
-| `docker.io/sbx/pi` | Pi, pinned by digest in the global configuration. |
+| `docker.io/sbx/pi` | Pi, pinned by digest in `sbxenv.global.yaml`. |
 | `sbx/pi-sessions:latest` | Pi sessions and personal settings that stay on the host when the sandbox is removed. |
 | [`pi-packages`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-packages/pi-packages.yaml) | The global Pi package `npm:@juicesharp/rpiv-ask-user-question`. |
 | [`pi-prompts`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-prompts/pi-prompts.yaml) | The `/commit` prompt template. |

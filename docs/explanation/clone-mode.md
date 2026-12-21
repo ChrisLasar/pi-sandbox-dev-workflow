@@ -6,7 +6,7 @@ nav_order: 2
 
 # Why the workflow uses clone mode
 
-Clone mode gives Pi a separate Git repository so you can decide which commits to bring back for review in VS Code. The [global configuration](../reference/sandbox-configuration.md#configuration-files) selects clone mode for regular project work.
+Clone mode gives Pi a separate Git repository so you can decide which commits to bring back for review in VS Code. The [example configuration](../reference/sandbox-configuration.md#configuration-files) selects clone mode for regular project work.
 
 Direct mode lets the sandbox edit the host working tree immediately. Use it for short-lived projects or experiments where you want to see edits without fetching commits.
 

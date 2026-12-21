@@ -15,14 +15,14 @@ The sandbox kit supplies Pi, so there is nothing to install on the host for this
 ## Isolation mechanism: Docker Sandboxes
 
 1. Install [Docker Sandboxes (`sbx`)](https://docs.docker.com/ai/sandboxes/install/) on the host. Check the [macOS requirements](../reference/sandbox-configuration.md#macos-requirements) if applicable, then sign in with `sbx login`.
-2. Link the shared sandbox configuration. It defines the sandboxes `sbx` creates, including the kits that supply Pi. Clone the [workflow repository](https://github.com/ChrisLasar/pi-sandbox-dev-workflow) to a fixed location, such as `~/dev/pi-sandbox-dev-workflow`. Check whether `~/.sbxenv.yaml` or `~/.sbx-kits` already exists before running `ln`. If either exists, review it and preserve any settings you need before replacing it with a symlink.
+2. Prepare the sandbox configuration. Use the repository's environment files as they are, adapt them, or create your own configuration. To use the repository's files, clone the [workflow repository](https://github.com/ChrisLasar/pi-sandbox-dev-workflow) to a fixed location, such as `~/dev/pi-sandbox-dev-workflow`. Check whether `~/.sbxenv.yaml` or `~/.sbx-kits` already exists before running `ln`. If either exists, review it and preserve any settings you need before replacing it with a symlink.
 
    ```bash
    ln -s ~/dev/pi-sandbox-dev-workflow/sbxenv.global.yaml ~/.sbxenv.yaml
    ln -s ~/dev/pi-sandbox-dev-workflow/sandbox ~/.sbx-kits
    ```
 
-   Keep the checkout at that location so the symlinks continue to resolve. See [which files `sbx env` loads](../reference/sandbox-configuration.md#configuration-files).
+   If you use these symlinks, keep the checkout at that location so they continue to resolve. See [which files `sbx env` loads](../reference/sandbox-configuration.md#configuration-files).
 
 ## Model provider
 

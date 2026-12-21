@@ -21,7 +21,7 @@ Follow [Diátaxis](https://diataxis.fr/) for all documentation in `docs/`. Choos
 
 Describe what a tool does, not what it leaves undone. Name the condition under which the reader gets a different result instead of stating the absent behavior.
 
-Name the kit that provides a feature the text relies on, such as a prompt template or stored Pi sessions, at the place where the text uses it. Describe kits as adaptable configuration snippets, and state which configuration loads a kit when that matters. Do not divide kits into default and optional categories.
+Name the kit that provides a feature the text relies on, such as a prompt template or stored Pi sessions, at the place where the text uses it. Describe kits as adaptable configuration snippets, and state which configuration loads a kit when that matters. Do not divide kits into default and optional categories. Present the repository's environment files as examples that readers can use, adapt, or replace with their own configuration. Do not assume readers use `sbxenv.global.yaml`.
 
 In the site navigation, keep guides for using or adapting the starter kit separate from guides for maintaining this repository or its site. Use `parent: Contributing and maintenance` for maintenance guides. For example, the [preview guide](./docs/how-tos/preview-documentation.md) appears in that section without moving out of `docs/how-tos/`.
 

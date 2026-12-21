@@ -16,7 +16,7 @@ Every provider connection has three parts. The OpenRouter steps that follow set 
 
 | Part | Purpose | In this workflow |
 | --- | --- | --- |
-| Network access | A kit allows the sandbox to reach the provider's host at runtime. | The supplied global configuration loads the `openrouter` kit, which allows `openrouter.ai:443`. |
+| Network access | The sandbox can reach the provider's host at runtime. | The `openrouter` kit allows `openrouter.ai:443`. |
 | Credential | An API key stored on the host as an `sbx` secret. The sandbox proxy injects the key into requests to the provider's host, while Pi only receives a placeholder. | An `OPENROUTER_API_KEY` secret scoped to `openrouter.ai`. |
 | Selection in Pi | You choose the provider and a model in Pi with `/model`. | A model under the `openrouter` provider. |
 
@@ -24,7 +24,7 @@ To use a different provider, you replace these three parts with that provider's 
 
 ## 1. Store the OpenRouter key on the host
 
-The network part is already in place: the supplied global configuration loads the [`openrouter` kit](../reference/kits.md), so you only add the credential.
+Make sure your configuration allows the sandbox to reach `openrouter.ai:443`. You can use the [`openrouter` kit](../reference/kits.md) or configure the access yourself.
 
 Create a key under [OpenRouter → API Keys](https://openrouter.ai/settings/keys) and set a spending limit if needed. Store the key **on the host**:
 

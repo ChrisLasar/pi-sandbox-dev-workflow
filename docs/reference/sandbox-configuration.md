@@ -7,7 +7,7 @@ render_with_liquid: false
 
 # Sandbox configuration
 
-The installed global file selects Pi and clone mode. The project file is optional and adds settings for one repository.
+The repository's global file selects Pi and clone mode. The project file is optional and adds settings for one repository.
 
 ## Configuration files
 
