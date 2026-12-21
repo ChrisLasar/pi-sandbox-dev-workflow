@@ -6,7 +6,9 @@ permalink: /
 
 # Agentic development workflows on your own machine
 
-This project is a starter kit for running agentic development work on your own machine. It combines a documented workflow, reusable sandbox configuration, modular kits, and a smoke-test script so you can start with a working setup and adapt it to your own projects. The agent runs in a local sandbox, and you review the result before publishing it.
+Let the agent do the work in a local sandbox while you stay in control of what you accept and publish. The agent works in a separate Git clone, leaving your working tree untouched. You bring its commits back for review, then decide what to integrate into your project or push to a remote.
+
+This starter kit combines a documented workflow, reusable sandbox configuration, modular kits, and a smoke-test script so you can start with a working setup and adapt it to your own projects.
 
 ## Adaptable local workflows
 
