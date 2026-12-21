@@ -11,7 +11,14 @@ Start a follow-up branch from the host's updated `main` without recreating your 
 
 ## 1. On the host: check the base branch
 
-Use `git status` to confirm that `main` is checked out and the working tree is clean. Use `git log -1 --oneline` to verify that it contains the commit you expect. If the pull request was merged on GitHub, update your local `main` first.
+If the pull request was merged on GitHub, update your local `main` first. Then run on the host:
+
+```bash
+git status
+git log -1 --oneline
+```
+
+Confirm that `main` is checked out, the working tree is clean, and the latest commit is the one you expect.
 
 ## 2. In Pi: create a branch from the host's `main`
 
@@ -48,4 +55,15 @@ git switch --no-track -c feat/<my-change>-follow-up sandbox-<my-change>/feat/<my
 
 For a pull request, [push the feature branch](./change-an-existing-repository.md#push-the-feature-branch) using `feat/<my-change>-follow-up`.
 
-If the project allows direct pushes to `main`, check that local `main` is current. Switch to it with `git switch main` and run `git merge --ff-only feat/<my-change>-follow-up`. After a successful merge, test again before running `git push origin main`. If the [fast-forward merge fails](./change-an-existing-repository.md#git-merge---ff-only-fails), resolve the divergence before pushing.
+If the project allows direct pushes to `main`, check that local `main` is current. Then switch to it and merge the follow-up branch:
+
+```bash
+git switch main
+git merge --ff-only feat/<my-change>-follow-up
+```
+
+If the [fast-forward merge fails](./change-an-existing-repository.md#git-merge---ff-only-fails), resolve the divergence before pushing. After a successful merge, test again. Then push:
+
+```bash
+git push origin main
+```
