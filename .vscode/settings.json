@@ -1,0 +1,66 @@
+{
+  // Draft: workspace settings for reviewing sandbox changes in VS Code.
+  // Copy this file into the .vscode folder of your own project and adapt it.
+  // Settings marked "adapt" assume this workflow's conventions; drop any
+  // setting your project does not want.
+
+  // --- Review safety -------------------------------------------------------
+  // Protect the base branch: VS Code warns before committing directly on it
+  // and asks for confirmation before syncing (push/pull in one step), so a
+  // reviewed feature branch is pushed deliberately from the host.
+  "git.branchProtection": ["main"],
+  "git.confirmSync": true,
+  // Stage files deliberately instead of committing everything unstaged.
+  // This matches the workflow's rule to check "git diff --cached" first.
+  "git.enableSmartCommit": false,
+  // The review tasks fetch explicitly ("Sandbox review: Refresh refs"), so
+  // background fetching cannot change refs in the middle of a comparison.
+  "git.autofetch": false,
+
+  // --- Review presentation -------------------------------------------------
+  // List changed files as a tree in Source Control; with nested project
+  // folders this keeps same-named files distinguishable while reviewing.
+  "scm.defaultViewMode": "tree",
+  // Use the built-in merge editor when a fast-forward update fails and
+  // diverged host and sandbox histories have to be integrated manually.
+  "git.mergeEditor": true,
+
+  // --- Terminals: host vs. sandbox ----------------------------------------
+  // The workflow depends on running fetches on the host and Pi inside the
+  // sandbox. Named profiles with distinct icons make the two contexts
+  // visible in the terminal tabs. Adjust the shell paths to your machine;
+  // Windows users: define "terminal.integrated.profiles.windows" and a
+  // matching default profile instead, and use your shell's syntax.
+  //
+  // Adapt the "Pi sandbox" profile per sandbox: replace the placeholder
+  // with the sandbox name. The profile starts "sbx env run" on the host,
+  // which attaches to the sandbox and starts Pi there. If VS Code was not
+  // started from a shell, "sbx" may not be on its PATH; then use the full
+  // path to the sbx binary.
+  "terminal.integrated.profiles.osx": {
+    "Host (repo root)": {
+      "path": "/bin/zsh",
+      "args": ["-l"],
+      "icon": "home"
+    },
+    "Pi sandbox": {
+      "path": "sbx",
+      "args": ["env", "run", "--name", "REPLACE-WITH-SANDBOX-NAME"],
+      "icon": "vm"
+    }
+  },
+  "terminal.integrated.profiles.linux": {
+    "Host (repo root)": {
+      "path": "/bin/bash",
+      "args": ["-l"],
+      "icon": "home"
+    },
+    "Pi sandbox": {
+      "path": "sbx",
+      "args": ["env", "run", "--name", "REPLACE-WITH-SANDBOX-NAME"],
+      "icon": "vm"
+    }
+  },
+  "terminal.integrated.defaultProfile.osx": "Host (repo root)",
+  "terminal.integrated.defaultProfile.linux": "Host (repo root)"
+}
