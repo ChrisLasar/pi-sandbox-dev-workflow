@@ -1,7 +1,8 @@
 ---
 title: Reuse a sandbox for a follow-up
-parent: How-to guides
-nav_order: 8
+parent: Git-based review workflow
+grand_parent: How-to guides
+nav_order: 2
 ---
 
 # Reuse a sandbox for a follow-up

@@ -1,7 +1,8 @@
 ---
 title: Change an existing repository
-parent: How-to guides
-nav_order: 3
+parent: Git-based review workflow
+grand_parent: How-to guides
+nav_order: 1
 ---
 
 # Change an existing repository with Pi

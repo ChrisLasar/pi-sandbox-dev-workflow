@@ -12,11 +12,11 @@ This project is a starter kit for running agentic development work on your own m
 
 A hosted agent platform bundles execution, the agent, and model access under one provider's prices and limits. Running the workflow on your own machine avoids that single-provider lock-in.
 
-To keep tools replaceable and workflows adaptable across projects, this approach separates four roles: an agent harness, an isolation mechanism, a model provider, and review. This starter kit uses Pi as the agent harness, Docker Sandboxes (`sbx`) as the isolation mechanism, and a Git-based workflow. See [Why keep the workflow adaptable](./explanation/adaptable-workflows.md) for the full rationale, role breakdown, and trade-offs.
+To keep tools replaceable and workflows adaptable across projects, this approach separates four roles: an agent harness, an isolation mechanism, a model provider, and review. This starter kit uses Pi as the agent harness and Docker Sandboxes (`sbx`) as the isolation mechanism. See [Why keep the workflow adaptable](./explanation/adaptable-workflows.md) for the full rationale, role breakdown, and trade-offs.
 
 ## Starter kit contents
 
-The documented workflow uses Git in clone mode. You start Pi in an isolated sandbox, fetch the resulting commits back to your host repository, review them locally, and push from the host. The guides also show how to [reuse a sandbox for a follow-up](./how-tos/reuse-a-sandbox-for-a-follow-up.md) and [open a web preview](./how-tos/open-a-web-preview.md) of a sandboxed development server in your host browser.
+The [Git-based review workflow](./how-tos/git-based-review-workflow.md) uses a sandbox in clone mode. You start Pi in an isolated sandbox, fetch the resulting commits back to your host repository, review them locally, and push from the host. The guides also show how to [reuse a sandbox for a follow-up](./how-tos/reuse-a-sandbox-for-a-follow-up.md) and [open a web preview](./how-tos/open-a-web-preview.md) of a sandboxed development server in your host browser.
 
 Alongside the guides, the repository provides global and project-level sandbox environment files and modular kits that you can extend for your own repositories. The default setup includes persistent Pi sessions on the host, Python 3, and a `/commit` prompt template. Optional kits add capabilities per project, such as [web search in Pi](./how-tos/enable-web-search.md) and [writing skills](./how-tos/install-writing-skills.md).
 
@@ -30,7 +30,7 @@ Before installing changes to your global configuration or custom kits, you can v
 | Prepare your machine for Pi and Docker Sandboxes | [Set up a machine](./how-tos/set-up-a-machine.md) |
 | Learn by making and fetching a small change in a practice repository | [Make your first change with Pi](./tutorials/first-sandbox-change.md) |
 | Make and review a change in your own project | [Change an existing repository](./how-tos/change-an-existing-repository.md) |
-| Add optional capabilities such as web search or a host web preview | [How-to guides](./how-tos/index.md) |
+| Add optional capabilities such as web search or a host web preview | [Optional sandbox tasks](./how-tos/index.md#optional-sandbox-tasks) |
 | Validate custom sandbox configuration or kits before installing them | [Test sandbox changes](./how-tos/test-sandbox.md) |
 | Look up configuration, kits, or script behavior | [Reference](./reference/index.md) |
 | Understand why the workflow uses clone mode and how the Git repositories fit together | [Why the workflow uses clone mode](./explanation/clone-mode.md) |
