@@ -19,6 +19,10 @@ Follow [Diátaxis](https://diataxis.fr/) for all documentation in `docs/`. Choos
 | `docs/reference/` | Look up facts | Configuration keys, defaults, commands, and behavior. |
 | `docs/explanation/` | Understand the workflow | Concepts, rationale, and trade-offs. |
 
+Describe what a tool does, not what it leaves undone. Name the condition under which the reader gets a different result instead of stating the absent behavior.
+
+Name the kit that provides a feature the text relies on, such as a prompt template or stored Pi sessions, at the place where the text uses it. Do not present a kit as available by default, even when the reference lists it under the default kits.
+
 In the site navigation, keep guides for using or adapting the starter kit separate from guides for maintaining this repository or its site. Use `parent: Contributing and maintenance` for maintenance guides. For example, the [preview guide](./docs/how-tos/preview-documentation.md) appears in that section without moving out of `docs/how-tos/`.
 
 Give each page one primary purpose. If a topic needs several types, split the content and link between them rather than duplicating it. When changing a script, kit, or configuration key, check the relevant how-to, reference, and `sbxenv` examples. Update any that no longer match.
