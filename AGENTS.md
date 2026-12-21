@@ -31,6 +31,8 @@ Give new pages `title` and `nav_order` in their YAML front matter. For subpages,
 
 When adding or moving pages or changing `docs/_config.yml`, custom styles, or a Mermaid diagram, open the affected pages in a browser and verify what changed: navigation order, link targets, styles, or diagram rendering. A successful `jekyll build` is not a browser check. Use the [Jekyll preview](./docs/how-tos/preview-documentation.md) with an available browser, such as `chromium-headless-shell`. If you cannot run a browser check, report what remains unverified.
 
+Check internal links and anchors with `python3 scripts/check-doc-links.py` against the running Jekyll preview, or with `--page /<section>/<page>.html` for a single page. The script reports missing pages and anchors and exits nonzero when it finds one.
+
 If the optional Jekyll kit is enabled, leave its preview server on sandbox port `4000` running. For a separate test server, use a free port other than `4000` and a temporary `--destination`. Stop only the process you started, not all Jekyll processes.
 
 ## Workflow
