@@ -10,8 +10,8 @@ schemaVersion: "1"
 #     host: 5173
 
 # kits:
-#   - /Users/DEIN-NAME/.sbx-kits/pi-web-access  # optional: Pi-Websuche über Exa
-#   - /Users/DEIN-NAME/.sbx-kits/pi-skills      # optional: Schreib-Skills für Pi
+#   - /Users/DEIN-NAME/.sbx-kits/pi-web-access  # Pi-Websuche über Exa
+#   - /Users/DEIN-NAME/.sbx-kits/pi-skills      # Schreib-Skills für Pi
 #   - ./sandbox/projekt-spezifisches-kit
 
 # sandboxOptions:

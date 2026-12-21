@@ -16,7 +16,7 @@ A sandbox is running, stopped, or removed. Stopping a sandbox keeps its clone, t
 | `sbx stop` | Stops | Stay | Unavailable until the sandbox restarts |
 | `sbx env rm` | Removes the sandbox and the clone | Deleted | Removed |
 
-With the [`sbx/pi-sessions` kit](../reference/sandbox-configuration.md#default-kits), Pi sessions are stored on the host and stay available when the sandbox stops or is removed.
+With the [`sbx/pi-sessions` kit](../reference/kits.md), Pi sessions are stored on the host and stay available when the sandbox stops or is removed.
 
 The host reaches the clone only while the sandbox runs, so [fetch commits to the host](../how-tos/change-an-existing-repository.md#4-fetch-and-review-the-result-on-the-host) before you stop it. For what removal deletes, see [Sandbox removal](./clone-mode.md#sandbox-removal).
 

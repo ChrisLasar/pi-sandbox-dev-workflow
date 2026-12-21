@@ -7,7 +7,7 @@ render_with_liquid: false
 
 # Build and preview this site locally
 
-Build this Jekyll site before publishing so you can inspect the rendered pages, navigation, and links. If you have Ruby 3.3 and Bundler, [preview the site on the host](#preview-the-site-on-the-host). Otherwise use the optional Jekyll kit after [setting up Pi and `sbx`](./set-up-a-machine.md). See the [kit requirements](../reference/sandbox-configuration.md#optional-kits).
+Build this Jekyll site before publishing so you can inspect the rendered pages, navigation, and links. If you have Ruby 3.3 and Bundler, [preview the site on the host](#preview-the-site-on-the-host). Otherwise use the Jekyll kit after [setting up Pi and `sbx`](./set-up-a-machine.md). See the [kit requirements](../reference/kits.md).
 
 ## 1. Enable the kit for this repository
 

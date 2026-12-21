@@ -5,7 +5,7 @@ Usage:
     python3 scripts/check-doc-links.py [BASE_URL] [--page PATH]
 
 BASE_URL defaults to http://127.0.0.1:4000, the Jekyll preview port used by
-the optional Jekyll kit. The checker crawls the site from / and verifies
+the Jekyll kit. The checker crawls the site from / and verifies
 that every internal page link resolves and that every #fragment exists on
 the target page. Use --page to check the links of a single page instead
 of crawling the whole site.

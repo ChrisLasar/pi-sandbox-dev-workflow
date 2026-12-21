@@ -18,7 +18,7 @@ To keep tools replaceable and workflows adaptable across projects, this approach
 
 The [Git-based review workflow](./how-tos/git-based-review-workflow.md) uses a sandbox in clone mode. You start Pi in an isolated sandbox, fetch the resulting commits back to your host repository, review them locally, and push from the host. The guides also show how to [reuse a sandbox for a follow-up](./how-tos/reuse-a-sandbox-for-a-follow-up.md) and [open a web preview](./how-tos/open-a-web-preview.md) of a sandboxed development server in your host browser.
 
-Alongside the guides, the repository provides global and project-level sandbox environment files and modular kits that you can extend for your own repositories. The default setup includes persistent Pi sessions on the host, Python 3, and a `/commit` prompt template. Optional kits add capabilities per project, such as [web search in Pi](./how-tos/enable-web-search.md) and [writing skills](./how-tos/install-writing-skills.md).
+Alongside the guides, the repository provides global and project-level sandbox environment files and modular [kits](./reference/kits.md). Each kit is a reusable configuration snippet that gives you a quick starting point. Review and adapt it to your project where needed. The supplied global configuration loads kits for persistent Pi sessions on the host, Python 3, and a `/commit` prompt template. You can add kits per project for capabilities such as [web search in Pi](./how-tos/enable-web-search.md) and [writing skills](./how-tos/install-writing-skills.md).
 
 Before installing changes to your global configuration or custom kits, you can validate them with the included smoke-test script. It tests your candidate files in a temporary Git repository and leaves your installed host configuration unchanged.
 
@@ -30,7 +30,7 @@ Before installing changes to your global configuration or custom kits, you can v
 | Prepare your machine for Pi and Docker Sandboxes | [Set up a machine](./how-tos/set-up-a-machine.md) |
 | Learn by making and fetching a small change in a practice repository | [Make your first change with Pi](./tutorials/first-sandbox-change.md) |
 | Make and review a change in your own project | [Change an existing repository](./how-tos/change-an-existing-repository.md) |
-| Add optional capabilities such as web search or a host web preview | [Optional sandbox tasks](./how-tos/index.md#optional-sandbox-tasks) |
+| Add capabilities such as web search or a host web preview | [Sandbox tasks](./how-tos/index.md#sandbox-tasks) |
 | Validate custom sandbox configuration or kits before installing them | [Test sandbox changes](./how-tos/test-sandbox.md) |
 | Look up configuration, kits, or script behavior | [Reference](./reference/index.md) |
 | Understand why the workflow uses clone mode and how the Git repositories fit together | [Why the workflow uses clone mode](./explanation/clone-mode.md) |

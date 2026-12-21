@@ -7,7 +7,7 @@ render_with_liquid: false
 
 # Install writing skills in Pi
 
-Use the optional [`pi-skills`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-skills/pi-skills.yaml) kit to install these skills with the [skills.sh CLI](https://skills.sh/docs/cli):
+Use the [`pi-skills`](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-skills/pi-skills.yaml) kit to install these skills with the [skills.sh CLI](https://skills.sh/docs/cli):
 
 - `documentation-writer` from [`github/awesome-copilot`](https://github.com/github/awesome-copilot)
 - `technical-writing` from [`riekelt/technical-writer`](https://github.com/riekelt/technical-writer)
