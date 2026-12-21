@@ -2,7 +2,7 @@
 
 ## Purpose of this repository
 
-This repository documents a personal workflow for agent-assisted development with Pi. Write documentation in English.
+This repository documents workflows that let developers run agentic development work on their own machines, with the agent isolated in a sandbox and the developer reviewing the result before publishing it. The motivation is to avoid dependence on a single provider: a hosted agent platform or a single model provider sets prices and limits for the whole workflow, and a price rise or tighter limits forces the developer to accept new conditions or rebuild the workflow. Keep the workflows flexible instead: describe each workflow in terms of an agent harness, an isolation mechanism, a model provider, and review, so individual tools can be replaced and the workflow can adapt to the project. Pi is the first agent harness and Docker Sandboxes (`sbx`) the first isolation mechanism. The only workflow documented so far is a simple Git-based one; temporary projects without Git and workflows with closer GitHub interaction are planned directions, so do not present them as documented until a page describes them. The [home page](./docs/index.md) covers the motivation, the starter-kit contents, and the abstract idea of adaptable workflows without naming a specific model provider or listing unbuilt workflows. Write documentation in English.
 
 Keep the setup simple. Prefer few prerequisites and short, easy-to-follow steps. Add tools, dependencies, configuration, or automation only when they meet a concrete need that the existing setup cannot reasonably handle.
 
@@ -19,17 +19,27 @@ Follow [Diátaxis](https://diataxis.fr/) for all documentation in `docs/`. Choos
 | `docs/reference/` | Look up facts | Configuration keys, defaults, commands, and behavior. |
 | `docs/explanation/` | Understand the workflow | Concepts, rationale, and trade-offs. |
 
+In the site navigation, keep guides for using or adapting the starter kit separate from guides for maintaining this repository or its site. Use `parent: Contributing and maintenance` for maintenance guides. For example, the [preview guide](./docs/how-tos/preview-documentation.md) appears in that section without moving out of `docs/how-tos/`.
+
 Give each page one primary purpose. If a topic needs several types, split the content and link between them rather than duplicating it. When changing a script, kit, or configuration key, check the relevant how-to, reference, and `sbxenv` examples. Update any that no longer match.
 
-Give new content pages `title`, `parent` (the section index title), and `nav_order` in their YAML front matter. Use relative links with the `.md` extension for other documentation pages. When adding or moving pages or changing `docs/_config.yml` or a Mermaid diagram, use the [Jekyll preview](./docs/how-tos/preview-documentation.md) to check affected navigation, links, and diagrams in the browser. A successful build alone does not verify browser rendering.
+Give new pages `title` and `nav_order` in their YAML front matter. For subpages, set `parent` to the section index title. Leave `parent` unset on top-level pages. Use relative links with the `.md` extension for other documentation pages.
+
+When adding or moving pages or changing `docs/_config.yml`, custom styles, or a Mermaid diagram, open the affected pages in a browser and verify what changed: navigation order, link targets, styles, or diagram rendering. A successful `jekyll build` is not a browser check. Use the [Jekyll preview](./docs/how-tos/preview-documentation.md) with an available browser, such as `chromium-headless-shell`. If you cannot run a browser check, report what remains unverified.
+
+If the optional Jekyll kit is enabled, leave its preview server on sandbox port `4000` running. For a separate test server, use a free port other than `4000` and a temporary `--destination`. Stop only the process you started, not all Jekyll processes.
 
 ## Workflow
 
-1. The documented `sbx` workflow assumes the developer explicitly starts Pi in a sandbox and works interactively in the Pi shell. Use `--clone` for regular project work and direct mode only for short-lived projects or experiments. You may edit this repository in the existing working tree. Do not create a separate `sbx` sandbox unless the user asks for one.
-2. Prepare changes so the user can review and validate them in VS Code. In clone mode, distinguish uncommitted changes from commits the user can fetch. Report which checks ran, what remains unverified, and any required host steps with the actual sandbox name.
-3. The user validates the results in VS Code and pushes them to GitHub. Agents do not push.
+In the documented `sbx` workflow, the developer starts Pi and works interactively in the Pi shell. The workflow uses `--clone` for regular project work and direct mode only for short-lived projects or experiments.
 
-Use `.pi/settings.json` for Pi settings that apply only to this repository. Do not change global Pi settings or document repository-specific model choices as workflow defaults.
+When working on this repository:
+
+- Use the existing working tree. Do not create a separate `sbx` sandbox unless the user asks for one.
+- Prepare changes for the user to review in VS Code. Commit only when the user asks. Do not push to GitHub; the user reviews and pushes from the host.
+- Report which checks ran and what remains unverified. In clone mode, distinguish uncommitted changes from commits the user can fetch. Include the actual sandbox name in any required host steps.
+
+Use `.pi/settings.json` for Pi settings that apply only to this repository. Do not change global Pi settings or document repository-specific Pi settings as workflow defaults.
 
 ## Official online documentation for agents
 

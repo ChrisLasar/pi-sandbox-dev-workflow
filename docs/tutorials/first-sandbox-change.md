@@ -8,7 +8,7 @@ nav_order: 1
 
 By the end of this exercise, you will have fetched a commit from Pi's sandbox and verified the edit in your host repository. You will use a disposable repository with no GitHub remote.
 
-Before you start, [set up your machine for Pi and Docker Sandboxes](../how-tos/set-up-a-machine.md).
+Before you start, [set up your machine for Pi and Docker Sandboxes](../how-tos/set-up-a-machine.md) and [connect a model provider](../how-tos/connect-a-model-provider.md).
 
 ## 1. Create a practice repository
 
@@ -37,7 +37,7 @@ Check that the plan shows `clone: true` and points to `pi-first-change` as the w
 sbx env run --name pi-first-change
 ```
 
-Review the approval prompts before continuing. In Pi, use `/model` to choose a model under `openrouter`. The next prompt uses the configured provider and may incur charges.
+Review the approval prompts before continuing. In Pi, use `/model` to choose a model under your configured provider. The next prompt uses the configured provider and may incur charges.
 
 ## 3. Ask Pi to make the change
 

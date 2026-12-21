@@ -1,12 +1,13 @@
 ---
 title: Change an existing repository
-parent: How-to guides
-nav_order: 2
+parent: Git-based review workflow
+grand_parent: How-to guides
+nav_order: 1
 ---
 
 # Change an existing repository with Pi
 
-Have Pi commit a change in a local sandbox, then fetch it to the host for review in VS Code. You decide what to push to GitHub. Before you start, [set up your machine for Pi and `sbx`](./set-up-a-machine.md).
+Have Pi commit a change in a local sandbox, then fetch it to the host for review in VS Code. You decide what to push to GitHub. Before you start, [set up your machine for Pi and `sbx`](./set-up-a-machine.md) and [connect a model provider](./connect-a-model-provider.md).
 
 ## 1. Prepare the base branch
 
@@ -27,7 +28,7 @@ Run `sbx env run` only after the plan shows `clone: true` and the intended works
 
 If you [changed kits or secrets](../reference/sandbox-configuration.md#configuration-files), use a new sandbox name. To reuse the same name, [fetch all needed commits](#4-fetch-and-review-the-result-on-the-host), [remove the old sandbox](#6-clean-up), and run the commands again.
 
-`sbx env run` starts Pi directly. Use `/model` to pick a model **under the `openrouter` provider**. If the key is configured on the host, you do not need `/login`. Check the connection with a short prompt that contains no project data, such as “Reply only with OK.”
+`sbx env run` starts Pi directly. Use `/model` to pick a model under your configured provider.
 
 ## 3. Make the change in the sandbox
 
