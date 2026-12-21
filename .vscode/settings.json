@@ -23,44 +23,5 @@
   "scm.defaultViewMode": "tree",
   // Use the built-in merge editor when a fast-forward update fails and
   // diverged host and sandbox histories have to be integrated manually.
-  "git.mergeEditor": true,
-
-  // --- Terminals: host vs. sandbox ----------------------------------------
-  // The workflow depends on running fetches on the host and Pi inside the
-  // sandbox. Named profiles with distinct icons make the two contexts
-  // visible in the terminal tabs. Adjust the shell paths to your machine;
-  // Windows users: define "terminal.integrated.profiles.windows" and a
-  // matching default profile instead, and use your shell's syntax.
-  //
-  // Adapt the "Pi sandbox" profile per sandbox: replace the placeholder
-  // with the sandbox name. The profile starts "sbx env run" on the host,
-  // which attaches to the sandbox and starts Pi there. If VS Code was not
-  // started from a shell, "sbx" may not be on its PATH; then use the full
-  // path to the sbx binary.
-  "terminal.integrated.profiles.osx": {
-    "Host (repo root)": {
-      "path": "/bin/zsh",
-      "args": ["-l"],
-      "icon": "home"
-    },
-    "Pi sandbox": {
-      "path": "sbx",
-      "args": ["env", "run", "--name", "REPLACE-WITH-SANDBOX-NAME"],
-      "icon": "vm"
-    }
-  },
-  "terminal.integrated.profiles.linux": {
-    "Host (repo root)": {
-      "path": "/bin/bash",
-      "args": ["-l"],
-      "icon": "home"
-    },
-    "Pi sandbox": {
-      "path": "sbx",
-      "args": ["env", "run", "--name", "REPLACE-WITH-SANDBOX-NAME"],
-      "icon": "vm"
-    }
-  },
-  "terminal.integrated.defaultProfile.osx": "Host (repo root)",
-  "terminal.integrated.defaultProfile.linux": "Host (repo root)"
+  "git.mergeEditor": true
 }
