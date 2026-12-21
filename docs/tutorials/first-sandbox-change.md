@@ -45,7 +45,7 @@ Send Pi this prompt:
 
 > Create a branch named `practice`. Add the sentence “This edit was made in a sandbox.” below the heading in `README.md`. Show me the diff, but don't commit or push yet.
 
-Check that the diff adds only the requested sentence. Enter `/commit` in Pi and keep the reported commit hash for comparison. Leave Pi running so the host can fetch the commit.
+Check that the diff adds only the requested sentence. If the `pi-prompts` kit is loaded, enter `/commit` in Pi and keep the reported commit hash for comparison. Otherwise, ask Pi to commit the change. Leave Pi running so the host can fetch the commit.
 
 ## 4. Bring the commit back to the host
 

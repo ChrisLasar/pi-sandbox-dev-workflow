@@ -34,3 +34,4 @@ Before installing changes to your global configuration or custom kits, you can v
 | Validate custom sandbox configuration or kits before installing them | [Test sandbox changes](./how-tos/test-sandbox.md) |
 | Look up configuration, kits, or script behavior | [Reference](./reference/index.md) |
 | Understand why the workflow uses clone mode and how the Git repositories fit together | [Why the workflow uses clone mode](./explanation/clone-mode.md) |
+| Know what survives stopping a sandbox and when to restart or replace it | [Sandbox lifecycle](./explanation/sandbox-lifecycle.md) |

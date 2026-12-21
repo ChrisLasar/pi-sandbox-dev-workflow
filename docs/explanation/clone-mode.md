@@ -50,7 +50,7 @@ Fetching from a remote brings in commits and updates remote-tracking refs. It le
 
 The clone starts from committed history and has its own working tree. Uncommitted host changes stay out of that working tree, but the sandbox can still read them through the read-only mount at `/run/sandbox/source`. Clone mode separates edits; it does not hide files in the mounted repository.
 
-Changes made after creation do not sync automatically. Restarting the sandbox reuses its existing clone. To start a follow-up from an updated host branch, [fetch it from the read-only mount](../how-tos/reuse-a-sandbox-for-a-follow-up.md).
+Changes made after creation do not sync automatically. Restarting the sandbox reuses its existing clone. To start a follow-up from an updated host branch, [fetch it from the read-only mount](../how-tos/reuse-a-sandbox-for-a-follow-up.md). For the states a sandbox moves through and when to restart or replace it, see [Sandbox lifecycle](./sandbox-lifecycle.md).
 
 ## Sandbox removal
 

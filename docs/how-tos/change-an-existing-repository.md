@@ -26,7 +26,7 @@ sbx env run --name <my-change>
 
 Run `sbx env run` only after the plan shows `clone: true` and the intended workspace path. Install project dependencies in the sandbox using the project's versions and lockfiles.
 
-If you [changed kits or secrets](../reference/sandbox-configuration.md#configuration-files), use a new sandbox name. To reuse the same name, [fetch all needed commits](#4-fetch-and-review-the-result-on-the-host), [remove the old sandbox](#6-clean-up), and run the commands again.
+To use [changed kits or secrets](../reference/sandbox-configuration.md#configuration-files), create a new sandbox. See [Reuse or create a new sandbox](../explanation/sandbox-lifecycle.md#reuse-or-create-a-new-sandbox) for the options.
 
 `sbx env run` starts Pi directly. Use `/model` to pick a model under your configured provider.
 
@@ -40,7 +40,7 @@ Give Pi the goal and acceptance criteria. For example, add these instructions to
 
 Stay in the running Pi session. Ask Pi to commit for you or run Git yourself.
 
-To ask Pi to commit, enter `/commit`. The [prompt template](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-prompts/pi-prompts.yaml) asks Pi to stage only the files for the change, commit, and report the branch and commit hash without pushing.
+If the `pi-prompts` kit is loaded, enter `/commit` to ask Pi to commit. The [prompt template](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-prompts/pi-prompts.yaml) asks Pi to stage only the files for the change, commit, and report the branch and commit hash without pushing.
 
 To commit yourself, enter the following lines one at a time in Pi. The `!` prefix runs a command directly in the sandbox instead of sending it to the model. Check with `git status` that you are on `feat/<my-change>`. Replace `path/to/file` with the actual path and use `git diff --cached` before committing to check that only the intended changes are staged.
 
@@ -82,8 +82,9 @@ Avoid **Compare with Merge Base** here: VS Code infers the base from the branch'
 | --- | --- |
 | Have Pi revise the change after a test or review. | [Revise the same branch](#revise-the-same-branch), even before the first push. |
 | Send the finished change to GitHub. | [Push the feature branch](#push-the-feature-branch). |
-| Have Pi build on a change already in local `main`. | [Continue from `main` in the same sandbox](./reuse-a-sandbox-for-a-follow-up.md). |
 | Remove the sandbox. | [Clean up](#6-clean-up). |
+
+For the next change, [Reuse or create a new sandbox](../explanation/sandbox-lifecycle.md#reuse-or-create-a-new-sandbox) compares continuing in this sandbox with creating a new one.
 
 ### Revise the same branch
 
