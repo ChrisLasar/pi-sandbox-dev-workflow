@@ -40,6 +40,18 @@ sbx --cloud=false port ls jekyll-preview
 
 Open `http://127.0.0.1:<host-port>/` in your host browser, replacing `<host-port>` with the listed host port. Save changes under `docs/` in the sandbox clone, then refresh the browser to see the rebuilt page.
 
+### Check a rendered page
+
+The kit installs the headless browser `chromium-headless-shell` for checks without a browser window. The preview serves each page at the root of the site, without the `docs/` directory and with an `.html` extension, for example `/how-tos/preview-documentation.html`.
+
+To take a screenshot of a page, run this in Pi and replace the page path with the one to check:
+
+```text
+!chromium-headless-shell --no-sandbox --disable-gpu --hide-scrollbars --window-size=1280,2400 --screenshot=page.png http://127.0.0.1:4000/how-tos/preview-documentation.html
+```
+
+The command writes `page.png` to the current directory. Open the file to check the navigation order, the link targets, and the rendered tables or diagrams. Delete the screenshot afterwards.
+
 ## 3. Check the log or stop the preview
 
 If the page does not load, check the preview log from a host terminal:
