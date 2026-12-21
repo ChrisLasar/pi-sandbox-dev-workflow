@@ -12,15 +12,12 @@ capabilities:
   - type: com.docker.sandbox/lifecycle@1
     config:
       install:
-        - command: [apt-get, update]
-          user: "0"
-          description: Update Debian package lists
-        - command: [apt-get, install, -y, --no-install-recommends, ruby, ruby-dev, bundler, build-essential]
+        - command: |
+            set -eu
+            apt-get update
+            apt-get install -y --no-install-recommends ruby ruby-dev bundler build-essential
           user: "0"
           description: Install Ruby, Bundler and native gem build tools
-        - command: [apt-get, install, -y, --no-install-recommends, chromium-headless-shell]
-          user: "0"
-          description: Install a headless browser for checking rendered pages
       startup:
         - command: |
             set -eu

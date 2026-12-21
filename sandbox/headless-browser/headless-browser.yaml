@@ -1,0 +1,15 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Headless browser
+
+capabilities:
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - command: |
+            set -eu
+            apt-get update
+            apt-get install -y --no-install-recommends chromium-headless-shell
+          user: "0"
+          description: Install a headless browser for checking rendered pages
