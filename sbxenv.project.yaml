@@ -11,7 +11,13 @@ schemaVersion: "1"
 
 # kits:
 #   - /Users/DEIN-NAME/.sbx-kits/pi-web-access  # Pi-Websuche über Exa
-#   - /Users/DEIN-NAME/.sbx-kits/pi-skills      # Schreib-Skills für Pi
+#   - /Users/DEIN-NAME/.sbx-kits/pi-skills      # Skills für Pi (Standardliste)
+#   # Oder eigene Skill-Liste im Format owner/repo:skill (ersetzt die Standardliste):
+#   - source: /Users/DEIN-NAME/.sbx-kits/pi-skills
+#     args:
+#       skills: |
+#         github/awesome-copilot:documentation-writer
+#         riekelt/technical-writer:technical-writing
 #   - ./sandbox/projekt-spezifisches-kit
 
 # sandboxOptions:

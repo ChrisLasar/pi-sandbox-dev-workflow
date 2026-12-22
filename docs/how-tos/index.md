@@ -19,5 +19,5 @@ has_toc: false
 
 - [Test sandbox changes](./test-sandbox.md): check candidate settings without installing them globally.
 - [Enable web search in Pi](./enable-web-search.md): install the web access kit for one project.
-- [Install writing skills in Pi](./install-writing-skills.md): enable the skills kit and check the installation.
+- [Install skills in Pi](./install-skills.md): enable the skills kit, configure which skills to install, and check the installation.
 - [Open a web preview](./open-a-web-preview.md): open a sandboxed development server in your host browser.

@@ -1,10 +1,16 @@
 # syntax=docker/sandbox-kit:3
 schemaVersion: "3"
 kind: mixin
-displayName: Pi writing skills
+displayName: Pi skills
 
 requires:
   - pi
+
+args:
+  skills:
+    default: "github/awesome-copilot:documentation-writer riekelt/technical-writer:technical-writing"
+    pattern: '^[\s,]*[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9][A-Za-z0-9._-]*:[A-Za-z0-9][A-Za-z0-9._-]*([\s,]+[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9][A-Za-z0-9._-]*:[A-Za-z0-9][A-Za-z0-9._-]*)*[\s,]*$'
+    description: GitHub skills to install in owner/repo:skill format, separated by spaces, commas, or newlines
 
 capabilities:
   - type: com.docker.sandbox/network-policy@1
@@ -16,43 +22,119 @@ capabilities:
   - type: com.docker.sandbox/lifecycle@1
     config:
       install:
-        - command: |
-            set -eu
-            dir="$HOME/.local/share/pi-skills"
-            agent_dir="$HOME/.pi/agent"
-            stage=$(mktemp -d)
-            trap 'rm -rf -- "$stage"' EXIT
-            cd "$stage"
+        - command:
+            - sh
+            - -c
+            - |
+              set -eu
+              set -f
+              raw_skills=$1
+              dir="$HOME/.local/share/pi-skills"
+              agent_dir="$HOME/.pi/agent"
+              stage=$(mktemp -d)
+              trap 'rm -rf -- "$stage"' EXIT
+              cd "$stage"
 
-            # Docker Sandboxes can mount ~/.agents/skills read-only.
-            export DISABLE_TELEMETRY=1
-            HOME="$stage" npx --yes skills add https://github.com/github/awesome-copilot \
-              --skill documentation-writer --global --agent pi --yes
-            HOME="$stage" npx --yes skills add https://github.com/riekelt/technical-writer \
-              --skill technical-writing --global --agent pi --yes
+              IFS=$(printf ' ,\t\r\nx')
+              IFS=${IFS%x}
 
-            skills="$stage/.agents/skills"
-            for name in documentation-writer technical-writing; do
-              if [ ! -s "$skills/$name/SKILL.md" ]; then
-                printf 'Pi skill installation failed: %s/SKILL.md is missing or empty\n' "$name" >&2
+              # Validate all entries and reject duplicate skill directory names first.
+              seen=" "
+              for spec in $raw_skills; do
+                case "$spec" in
+                  *:*:*)
+                    printf 'Invalid skill entry (expected owner/repo:skill): %s\n' "$spec" >&2
+                    exit 1
+                    ;;
+                  *:*)
+                    repo=${spec%%:*}
+                    name=${spec#*:}
+                    ;;
+                  *)
+                    printf 'Invalid skill entry (expected owner/repo:skill): %s\n' "$spec" >&2
+                    exit 1
+                    ;;
+                esac
+                case "$repo" in
+                  */*/*)
+                    printf 'Invalid GitHub repository in skill entry: %s\n' "$spec" >&2
+                    exit 1
+                    ;;
+                  */*)
+                    owner=${repo%%/*}
+                    reponame=${repo#*/}
+                    ;;
+                  *)
+                    printf 'Invalid GitHub repository in skill entry: %s\n' "$spec" >&2
+                    exit 1
+                    ;;
+                esac
+                case "$owner" in
+                  ""|-*|.|..)
+                    printf 'Invalid GitHub owner in skill entry: %s\n' "$spec" >&2
+                    exit 1
+                    ;;
+                esac
+                case "$reponame" in
+                  ""|-*|.|..)
+                    printf 'Invalid GitHub repository in skill entry: %s\n' "$spec" >&2
+                    exit 1
+                    ;;
+                esac
+                case "$name" in
+                  ""|-*|.|..|*/*)
+                    printf 'Invalid skill name in skill entry: %s\n' "$spec" >&2
+                    exit 1
+                    ;;
+                esac
+                case "$seen" in
+                  *" $name "*)
+                    printf 'Duplicate skill name: %s\n' "$name" >&2
+                    exit 1
+                    ;;
+                esac
+                seen="$seen$name "
+              done
+
+              if [ "$seen" = " " ]; then
+                printf 'Pi skill installation failed: args.skills is empty\n' >&2
                 exit 1
               fi
-            done
-            mkdir -p "$dir" "$agent_dir"
-            cp -R "$skills/documentation-writer" "$skills/technical-writing" "$dir/"
 
-            node - "$agent_dir/settings.json" "$dir" <<'EOF'
-            const fs = require("node:fs");
-            const [file, dir] = process.argv.slice(2);
-            let settings = {};
-            try { settings = JSON.parse(fs.readFileSync(file, "utf8")); } catch (error) {
-              if (error.code !== "ENOENT") throw error;
-            }
-            settings.skills ??= [];
-            if (!settings.skills.includes(dir)) {
-              settings.skills.push(dir);
-              fs.writeFileSync(file, JSON.stringify(settings, null, 2) + "\n");
-            }
-            EOF
+              # Docker Sandboxes can mount ~/.agents/skills read-only.
+              export DISABLE_TELEMETRY=1
+              skills="$stage/.agents/skills"
+              for spec in $raw_skills; do
+                repo=${spec%%:*}
+                name=${spec#*:}
+                HOME="$stage" npx --yes skills add "https://github.com/$repo" \
+                  --skill "$name" --global --agent pi --yes
+                if [ ! -s "$skills/$name/SKILL.md" ]; then
+                  printf 'Pi skill installation failed: %s/SKILL.md is missing or empty\n' "$name" >&2
+                  exit 1
+                fi
+              done
+
+              mkdir -p "$dir" "$agent_dir"
+              IFS=" "
+              for name in $seen; do
+                cp -R "$skills/$name" "$dir/"
+              done
+
+              node - "$agent_dir/settings.json" "$dir" <<'EOF'
+              const fs = require("node:fs");
+              const [file, dir] = process.argv.slice(2);
+              let settings = {};
+              try { settings = JSON.parse(fs.readFileSync(file, "utf8")); } catch (error) {
+                if (error.code !== "ENOENT") throw error;
+              }
+              settings.skills ??= [];
+              if (!settings.skills.includes(dir)) {
+                settings.skills.push(dir);
+                fs.writeFileSync(file, JSON.stringify(settings, null, 2) + "\n");
+              }
+              EOF
+            - _
+            - "${{ kit.args.skills }}"
           user: agent
-          description: Install and register global Pi writing skills
+          description: Install and register global Pi skills
