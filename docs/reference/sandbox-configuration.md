@@ -49,7 +49,7 @@ Commands in this starter kit for secrets, documentation preview, and `scripts/te
 
 ## macOS requirements
 
-Check Docker’s [macOS prerequisites](https://docs.docker.com/sandboxes-cli/install/#macos). On a Mac, install native dependencies inside the sandbox for `linux/arm64` rather than reusing host-built `node_modules` or Python virtual environments.
+Check Docker's [macOS prerequisites](https://docs.docker.com/sandboxes-cli/install/#macos). On a Mac, install native dependencies inside the sandbox for `linux/arm64` rather than reusing host-built `node_modules` or Python virtual environments.
 
 ## Host clipboard access
 

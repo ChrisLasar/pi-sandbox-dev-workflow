@@ -15,4 +15,4 @@ Open a development server from a [running sandbox](./change-an-existing-reposito
    sbx port publish <my-change> 127.0.0.1:5173:5173
    ```
 
-Open <http://127.0.0.1:5173> on the host. If the page does not load, check that the server is still running and that its listening address and port match steps 1 and 2. For other port mappings and bind addresses, see Docker’s [`sbx port publish` reference](https://docs.docker.com/reference/cli/sbx/port/publish/).
+Open <http://127.0.0.1:5173> on the host. If the page does not load, check that the server is still running and that its listening address and port match steps 1 and 2. For other port mappings and bind addresses, see Docker's [`sbx port publish` reference](https://docs.docker.com/reference/cli/sbx/port/publish/).
