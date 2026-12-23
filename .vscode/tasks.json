@@ -1,0 +1,113 @@
+{
+  // Draft: review tasks for the sandbox workflow (clone mode).
+  // Copy this file into the .vscode folder of your own project and adapt it.
+  //
+  // Conventions used here, matching docs/how-tos/change-an-existing-repository.md:
+  // - The sandbox remote on the host is called "sandbox-<sandbox name>".
+  // - The feature branch defaults to "feat/<sandbox name>". For a follow-up
+  //   branch such as "feat/<sandbox name>-follow-up", enter the full branch
+  //   name when the task asks for it.
+  // - Every task runs on the HOST, in the repository checked out in VS Code.
+  //   Never run these fetches inside the sandbox.
+  //
+  // Add your project's checks as a separate task (for example label
+  // "Sandbox review: Run project checks", running your lint and test
+  // commands) and run it after "Fetch and check out" or "Update branch".
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "sandboxName",
+      "type": "promptString",
+      "description": "Sandbox name (the <my-change> in sbx env run --name <my-change>)",
+      "default": ""
+    },
+    {
+      "id": "featureBranch",
+      "type": "promptString",
+      "description": "Feature branch (leave empty for feat/<sandbox name>)",
+      "default": ""
+    },
+    {
+      "id": "baseRef",
+      "type": "pickString",
+      "description": "Base ref to compare against",
+      "options": ["origin/main", "main"],
+      "default": "origin/main"
+    }
+  ],
+  "tasks": [
+    {
+      // Guard: switching branches and fast-forward merges need a clean tree.
+      "label": "Sandbox review: Assert clean host tree",
+      "type": "shell",
+      "command": "if [ -n \"$(git status --porcelain)\" ]; then echo 'Host working tree is not clean. Commit, stash, or discard these changes first:'; git status --short; exit 1; fi; echo 'Host working tree is clean.'",
+      "presentation": { "reveal": "always", "panel": "shared", "focus": false },
+      "problemMatcher": []
+    },
+    {
+      // Refresh both remote-tracking ref sets before comparing anything.
+      // "origin" gives a current origin/main; the sandbox remote gives the
+      // commits Pi made.
+      "label": "Sandbox review: Refresh refs",
+      "type": "shell",
+      "command": "git fetch origin && git fetch \"sandbox-${input:sandboxName}\" && echo 'Refs refreshed for sandbox-${input:sandboxName}.'",
+      "presentation": { "reveal": "always", "panel": "shared", "focus": false },
+      "problemMatcher": []
+    },
+    {
+      // First review: create the local branch from the sandbox branch.
+      // --no-track keeps the sandbox remote from becoming the upstream,
+      // so a later plain "git push" cannot target the sandbox by accident.
+      // Fails on purpose if the local branch already exists; use
+      // "Update branch (ff-only)" for revisions instead.
+      "label": "Sandbox review: Fetch and check out",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Sandbox review: Assert clean host tree",
+        "Sandbox review: Refresh refs"
+      ],
+      "type": "shell",
+      "command": "branch='${input:featureBranch}'; [ -n \"$branch\" ] || branch='feat/${input:sandboxName}'; if git show-ref --verify --quiet \"refs/heads/$branch\"; then echo \"Local branch $branch already exists. Use 'Sandbox review: Update branch (ff-only)' instead.\"; exit 1; fi; git switch --no-track -c \"$branch\" \"sandbox-${input:sandboxName}/$branch\" && git log -1 --oneline",
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": true },
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      // Revision round: fetch Pi's new commits and fast-forward the local
+      // branch that is already checked out for review. A failed ff-only
+      // merge leaves the branch unchanged; see the how-to for divergence.
+      "label": "Sandbox review: Update branch (ff-only)",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Sandbox review: Assert clean host tree",
+        "Sandbox review: Refresh refs"
+      ],
+      "type": "shell",
+      "command": "branch='${input:featureBranch}'; [ -n \"$branch\" ] || branch='feat/${input:sandboxName}'; git switch \"$branch\" && git merge --ff-only \"sandbox-${input:sandboxName}/$branch\" && git log -1 --oneline",
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": true },
+      "problemMatcher": []
+    },
+    {
+      // Text summary of the review scope. For the file-by-file diff, use
+      // "Compare with..." on the branch tip in the Source Control Graph
+      // against the same base ref.
+      "label": "Sandbox review: Diff summary against base",
+      "type": "shell",
+      "command": "echo 'Commits on this branch:'; git log --oneline '${input:baseRef}..HEAD'; echo; echo 'Changed files:'; git diff --stat '${input:baseRef}...HEAD'",
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": true },
+      "problemMatcher": []
+    },
+    {
+      // Safety check before "sbx stop" / "sbx env rm": lists commits that
+      // exist in the sandbox clone but not on the local host branch.
+      // An empty list means every sandbox commit is on the host branch.
+      // Uncommitted edits inside the sandbox are not covered by this check;
+      // removing the sandbox deletes them as well.
+      "label": "Sandbox review: Check for unfetched sandbox commits",
+      "type": "shell",
+      "command": "branch='${input:featureBranch}'; [ -n \"$branch\" ] || branch='feat/${input:sandboxName}'; git fetch \"sandbox-${input:sandboxName}\" || exit 1; if ! git show-ref --verify --quiet \"refs/heads/$branch\"; then echo \"No local branch $branch. These commits exist only in the sandbox:\"; git log --oneline '${input:baseRef}'..\"sandbox-${input:sandboxName}/$branch\"; exit 1; fi; missing=$(git log --oneline \"$branch\"..\"sandbox-${input:sandboxName}/$branch\"); if [ -n \"$missing\" ]; then echo 'Commits that exist only in the sandbox:'; echo \"$missing\"; echo 'Fetch and update the host branch before removing the sandbox.'; exit 1; fi; echo 'All sandbox commits are on the local branch. Safe to remove the sandbox (uncommitted sandbox edits are still lost).'",
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": true },
+      "problemMatcher": []
+    }
+  ]
+}

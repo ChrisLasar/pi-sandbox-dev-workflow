@@ -1,0 +1,27 @@
+{
+  // Draft: workspace settings for reviewing sandbox changes in VS Code.
+  // Copy this file into the .vscode folder of your own project and adapt it.
+  // Settings marked "adapt" assume this workflow's conventions; drop any
+  // setting your project does not want.
+
+  // --- Review safety -------------------------------------------------------
+  // Protect the base branch: VS Code warns before committing directly on it
+  // and asks for confirmation before syncing (push/pull in one step), so a
+  // reviewed feature branch is pushed deliberately from the host.
+  "git.branchProtection": ["main"],
+  "git.confirmSync": true,
+  // Stage files deliberately instead of committing everything unstaged.
+  // This matches the workflow's rule to check "git diff --cached" first.
+  "git.enableSmartCommit": false,
+  // The review tasks fetch explicitly ("Sandbox review: Refresh refs"), so
+  // background fetching cannot change refs in the middle of a comparison.
+  "git.autofetch": false,
+
+  // --- Review presentation -------------------------------------------------
+  // List changed files as a tree in Source Control; with nested project
+  // folders this keeps same-named files distinguishable while reviewing.
+  "scm.defaultViewMode": "tree",
+  // Use the built-in merge editor when a fast-forward update fails and
+  // diverged host and sandbox histories have to be integrated manually.
+  "git.mergeEditor": true
+}
