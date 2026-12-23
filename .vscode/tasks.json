@@ -1,8 +1,10 @@
 {
-  // Draft: review tasks for the sandbox workflow (clone mode).
+  // Review tasks for the sandbox workflow (clone mode).
   // Copy this file into the .vscode folder of your own project and adapt it.
+  // See docs/how-tos/set-up-vs-code-for-sandbox-review.md for setup and
+  // docs/how-tos/review-sandbox-changes-in-vs-code.md for the review flow.
   //
-  // Conventions used here, matching docs/how-tos/change-an-existing-repository.md:
+  // Suggested conventions used here, matching docs/reference/naming-conventions.md:
   // - The sandbox remote on the host is called "sandbox-<sandbox name>".
   // - The feature branch defaults to "feat/<sandbox name>". For a follow-up
   //   branch such as "feat/<sandbox name>-follow-up", enter the full branch

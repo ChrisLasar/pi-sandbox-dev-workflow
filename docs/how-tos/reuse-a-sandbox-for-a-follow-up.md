@@ -7,7 +7,7 @@ nav_order: 2
 
 # Reuse a sandbox for a follow-up
 
-Start a follow-up branch from the host's updated `main` without recreating your running clone-mode sandbox. Fetch `main` from the read-only host mount, so Pi needs no GitHub access for this step. Replace `<my-change>`, including the angle brackets, with the existing sandbox name.
+Start a follow-up branch from the host's updated `main` without recreating your running clone-mode sandbox. Fetch `main` from the read-only host mount, so Pi needs no GitHub access for this step. Replace `<my-change>`, including the angle brackets, with the existing sandbox name, using the [suggested naming conventions](../reference/naming-conventions.md).
 
 ## 1. On the host: check the base branch
 
@@ -40,7 +40,7 @@ Resolve any unexpected differences before continuing. Create the branch before a
 !git switch -c feat/<my-change>-follow-up FETCH_HEAD
 ```
 
-The old branch stays intact. Even after a squash merge, the follow-up starts from the history of `main` rather than the old individual commits. Have Pi work and commit on the new branch. Keep the sandbox running.
+The old branch stays intact, and `git switch -c` confirms that you are now on `feat/<my-change>-follow-up`. Even after a squash merge, the follow-up starts from the history of `main` rather than the old individual commits. Have Pi work and commit on the new branch, and check the branch name before fetching as described in [Commit in the sandbox](./change-an-existing-repository.md#commit-in-the-sandbox). Keep the sandbox running.
 
 ## 3. On the host: fetch and review the follow-up
 

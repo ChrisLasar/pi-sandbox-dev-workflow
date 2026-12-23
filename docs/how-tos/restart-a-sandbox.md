@@ -7,7 +7,7 @@ nav_order: 3
 
 # Restart a sandbox and resume work
 
-Start a sandbox that you stopped or left earlier, open the Pi session from before, and check whether the host's `main` moved in the meantime. The sandbox keeps its clone, so you continue on the branch you left. Replace `<my-change>`, including the angle brackets, with the existing sandbox name.
+Start a sandbox that you stopped or left earlier, open the Pi session from before, and check whether the host's `main` moved in the meantime. The sandbox keeps its clone, so you continue on the branch you left. Replace `<my-change>`, including the angle brackets, with the existing sandbox name, using the [suggested naming conventions](../reference/naming-conventions.md).
 
 To use changed kits, secrets, or other configuration, create a new sandbox. See [Reuse or create a new sandbox](../explanation/sandbox-lifecycle.md#reuse-or-create-a-new-sandbox) for the choice.
 
@@ -38,7 +38,7 @@ Then check the state of the clone:
 !git log -1 --oneline
 ```
 
-`git status` shows the current branch and any uncommitted edits that survived the stop.
+`git status` shows the current branch and any uncommitted edits that survived the stop. Confirm that it matches the branch you intend to continue on (or run `!git switch <branch>` first) before prompting Pi.
 
 ## 3. In Pi: compare with the host's `main`
 

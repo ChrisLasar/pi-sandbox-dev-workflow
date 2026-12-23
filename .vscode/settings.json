@@ -1,6 +1,8 @@
 {
-  // Draft: workspace settings for reviewing sandbox changes in VS Code.
+  // Workspace settings for reviewing sandbox changes in VS Code.
   // Copy this file into the .vscode folder of your own project and adapt it.
+  // See docs/how-tos/set-up-vs-code-for-sandbox-review.md for setup and
+  // docs/how-tos/review-sandbox-changes-in-vs-code.md for the review flow.
   // Settings marked "adapt" assume this workflow's conventions; drop any
   // setting your project does not want.
 

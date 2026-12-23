@@ -17,7 +17,7 @@ Open a host terminal at the repository root. Run `git status` and verify that yo
 
 If the project needs extra settings, copy the [project template](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sbxenv.project.yaml) to `sbxenv.yaml` at the project root. Use the [configuration reference](../reference/sandbox-configuration.md) to choose what to add.
 
-Replace `<my-change>`, including the angle brackets, with your sandbox name in every command, for example `login-form`. Run both commands on the host from the project root [without a path argument](../reference/sandbox-configuration.md#configuration-files):
+Replace `<my-change>`, including the angle brackets, with your sandbox name in every command, for example `login-form`. See the [suggested naming conventions](../reference/naming-conventions.md) for how the sandbox name, remote, and branch names relate. Run both commands on the host from the project root [without a path argument](../reference/sandbox-configuration.md#configuration-files):
 
 ```bash
 sbx env plan --name <my-change>
@@ -32,7 +32,18 @@ To use [changed kits or secrets](../reference/sandbox-configuration.md#configura
 
 ## 3. Make the change in the sandbox
 
-Give Pi the goal and acceptance criteria. For example, add these instructions to your prompt:
+Make sure the sandbox clone is on the intended branch before you commit. Choose either option:
+
+- **Create and check out the branch yourself** in Pi before prompting, so Pi starts on the right branch:
+
+  ```text
+  !git switch -c feat/<my-change>
+  !git branch --show-current
+  ```
+
+- **Ask Pi to create the branch** in your prompt, and check the active branch afterward with `!git branch --show-current` (or `!git status`).
+
+For example, give Pi the goal, acceptance criteria, and branch instruction:
 
 > Create the Git branch `feat/<my-change>` from `main`. Make only the requested change, update the affected documentation, and run the relevant checks. Report what you checked and what remains unverified. Do not push to GitHub.
 
@@ -40,7 +51,7 @@ Give Pi the goal and acceptance criteria. For example, add these instructions to
 
 Stay in the running Pi session. Ask Pi to commit for you or run Git yourself.
 
-If the `pi-prompts` kit is loaded, enter `/commit` to ask Pi to commit. The [prompt template](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-prompts/pi-prompts.yaml) asks Pi to stage only the files for the change, commit, and report the branch and commit hash without pushing.
+If the `pi-prompts` kit is loaded, enter `/commit` to ask Pi to commit. The [prompt template](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-prompts/pi-prompts.yaml) asks Pi to stage only the files for the change, commit, and report the branch and commit hash without pushing. Confirm that the reported branch name matches `feat/<my-change>` before fetching on the host.
 
 To commit yourself, enter the following lines one at a time in Pi. The `!` prefix runs a command directly in the sandbox instead of sending it to the model. Check with `git status` that you are on `feat/<my-change>`. Replace `path/to/file` with the actual path and use `git diff --cached` before committing to check that only the intended changes are staged.
 
@@ -53,7 +64,7 @@ To commit yourself, enter the following lines one at a time in Pi. The `!` prefi
 !git log -1 --oneline
 ```
 
-Check that the commit is on `feat/<my-change>`. Leave Pi running for the host fetch.
+Check that the commit is on `feat/<my-change>`. If you committed on a different branch, move the commit to `feat/<my-change>` or fetch the branch that holds the commit on the host. Leave Pi running for the host fetch.
 
 ## 4. Fetch and review the result on the host
 
@@ -88,7 +99,7 @@ For the next change, [Reuse or create a new sandbox](../explanation/sandbox-life
 
 ### Revise the same branch
 
-In Pi, make the revisions on `feat/<my-change>` and [commit them](#commit-in-the-sandbox). Keep the sandbox running.
+In Pi, check the active branch with `!git branch --show-current` and switch with `!git switch feat/<my-change>` if another branch is checked out. Make the revisions on `feat/<my-change>` and [commit them](#commit-in-the-sandbox). Keep the sandbox running.
 
 On the host, use `git status` to check that the working tree is clean. Save any uncommitted changes first. The branch from step 4 already exists, so update it rather than creating it again:
 

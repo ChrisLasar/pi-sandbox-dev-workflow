@@ -12,7 +12,7 @@ Direct mode lets the sandbox edit the host working tree immediately. Use it for 
 
 ## Git repositories and remotes
 
-The host repository, the sandbox clone, and GitHub are separate repositories. `origin` usually points to GitHub. The `sandbox-<my-change>` remote that `sbx` adds on the host points to the sandbox clone.
+The host repository, the sandbox clone, and GitHub are separate repositories. `origin` usually points to GitHub. The `sandbox-<my-change>` remote that `sbx` adds on the host points to the sandbox clone. See [naming conventions](../reference/naming-conventions.md) for the sandbox, remote, and branch names used across the guides.
 
 ```mermaid
 sequenceDiagram
