@@ -1,7 +1,7 @@
 ---
 title: Open a web preview
 parent: How-to guides
-nav_order: 7
+nav_order: 6
 ---
 
 # Open a web preview
