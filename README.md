@@ -8,7 +8,7 @@ The documentation follows [Diátaxis](https://diataxis.fr/), with separate tutor
 
 ## Install the documentation skills
 
-Run these commands on the host to add this repository’s documentation skills to the [shared `sbx` skill store](https://docs.docker.com/sandboxes-cli/workflows/agent-skills/):
+If you plan to contribute to this repository’s documentation, install both skills before you start. You can use the starter kit without them. Run these commands on the host to add the skills to the [shared `sbx` skill store](https://docs.docker.com/sandboxes-cli/workflows/agent-skills/):
 
 ```bash
 sbx skills add github/awesome-copilot --skill documentation-writer
