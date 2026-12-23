@@ -24,7 +24,7 @@ For Gemini-backed video analysis, store the key on the host before creating the 
 sbx --cloud=false secret set-custom --host generativelanguage.googleapis.com --env GEMINI_API_KEY --header x-goog-api-key
 ```
 
-Enter the key only at the interactive prompt. If you already started your sandbox, [recreate it to pick up the new secret](./change-an-existing-repository.md#2-create-the-sandbox-and-start-pi). The kit permits access to Gemini and the listed YouTube hosts. It does not install `yt-dlp` or `ffmpeg` for local frame extraction.
+Enter the key only at the interactive prompt. If you already started your sandbox, [recreate it to pick up the new secret](./change-an-existing-repository.md#2-create-the-sandbox-and-start-pi). The kit permits access to Gemini and the listed YouTube hosts. Local frame extraction requires installing `yt-dlp` and `ffmpeg` separately.
 
 ## Network access and data
 
