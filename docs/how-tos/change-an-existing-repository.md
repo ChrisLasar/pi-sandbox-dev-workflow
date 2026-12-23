@@ -34,14 +34,14 @@ To use [changed kits or secrets](../reference/sandbox-configuration.md#configura
 
 Make sure the sandbox clone is on the intended branch before you commit. Choose either option:
 
-- **Create and check out the branch yourself** in Pi before prompting, so Pi starts on the right branch:
+- Create and check out the branch yourself in Pi before prompting, so Pi starts on the right branch:
 
   ```text
   !git switch -c feat/<my-change>
   !git branch --show-current
   ```
 
-- **Ask Pi to create the branch** in your prompt, and check the active branch afterward with `!git branch --show-current` (or `!git status`).
+- Ask Pi to create the branch in your prompt, and check the active branch afterward with `!git branch --show-current` (or `!git status`).
 
 For example, give Pi the goal, acceptance criteria, and branch instruction:
 
