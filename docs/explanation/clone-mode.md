@@ -12,7 +12,7 @@ Direct mode lets the sandbox edit the host working tree immediately. Use it for 
 
 ## Git repositories and remotes
 
-The host repository, the sandbox clone, and GitHub are separate repositories. `origin` usually points to GitHub. The `sandbox-<my-change>` remote that `sbx` adds on the host points to the sandbox clone.
+The host repository, the sandbox clone, and GitHub are separate repositories. `origin` usually points to GitHub. The `sandbox-<my-change>` remote that `sbx` adds on the host points to the sandbox clone. See [naming conventions](../reference/naming-conventions.md) for the sandbox, remote, and branch names used across the guides.
 
 ```mermaid
 sequenceDiagram
@@ -48,7 +48,7 @@ Fetching from a remote brings in commits and updates remote-tracking refs. It le
 
 ## Host files and later changes
 
-The clone starts from committed history and has its own working tree. Uncommitted host changes stay out of that working tree, but the sandbox can still read them through the read-only mount at `/run/sandbox/source`. Clone mode separates edits; it does not hide files in the mounted repository.
+The clone starts from committed history and has its own working tree. Uncommitted host changes stay out of that working tree, but the sandbox can still read them through the read-only mount at `/run/sandbox/source`. Clone mode separates edits while keeping host files readable through `/run/sandbox/source`.
 
 Changes made after creation do not sync automatically. Restarting the sandbox reuses its existing clone. To start a follow-up from an updated host branch, [fetch it from the read-only mount](../how-tos/reuse-a-sandbox-for-a-follow-up.md). For the states a sandbox moves through and when to restart or replace it, see [Sandbox lifecycle](./sandbox-lifecycle.md).
 

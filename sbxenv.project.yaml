@@ -1,5 +1,5 @@
-# Projektspezifische Ergänzungen zur globalen Konfiguration (~/.sbxenv.yaml).
-# Als sbxenv.yaml in den Projektstamm kopieren und nur bei Bedarf anpassen.
+# Project-specific additions to the global configuration (~/.sbxenv.yaml).
+# Copy to sbxenv.yaml at the project root and adapt only as needed.
 schemaVersion: "1"
 
 # env:
@@ -10,8 +10,8 @@ schemaVersion: "1"
 #     host: 5173
 
 # kits:
-#   - /Users/DEIN-NAME/.sbx-kits/pi-web-access  # Pi-Websuche über Exa
-#   - ./sandbox/projekt-spezifisches-kit
+#   - /Users/YOUR-NAME/.sbx-kits/pi-web-access  # Pi web search via Exa
+#   - ./sandbox/project-specific-kit
 
 # sandboxOptions:
 #   memory: 4g

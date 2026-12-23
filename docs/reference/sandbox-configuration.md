@@ -41,9 +41,15 @@ The project template enables only `schemaVersion: "1"`. Its other entries are co
 | `kits` | `pi-web-access`, a project-specific kit | Load kits for the project. |
 | `sandboxOptions` | `memory: 4g`, `cpus: 4` | Set sandbox resources. See [personal settings](https://docs.docker.com/sandboxes-cli/configuration/environment-files/#combine-team-defaults-and-personal-settings) for a local override file. |
 
+## Local execution flag
+
+By default, `sbx` runs commands against the local `sandboxd` daemon. Passing `--cloud=false` selects the local daemon explicitly instead of relying on the default. The `--cloud` flag dispatches supported commands to the Docker Cloud Sandboxes API; see the [Docker `sbx` CLI reference](https://docs.docker.com/reference/cli/sbx/#options).
+
+Commands in this starter kit for secrets, documentation preview, and `scripts/test-sandbox.sh` pass `--cloud=false` so they target local sandboxes explicitly. Workflow commands that omit the flag also target the local daemon unless you pass `--cloud`.
+
 ## macOS requirements
 
-Check Docker’s [macOS prerequisites](https://docs.docker.com/sandboxes-cli/install/#macos). On a Mac, install native dependencies inside the sandbox for `linux/arm64` rather than reusing host-built `node_modules` or Python virtual environments.
+Check Docker's [macOS prerequisites](https://docs.docker.com/sandboxes-cli/install/#macos). On a Mac, install native dependencies inside the sandbox for `linux/arm64` rather than reusing host-built `node_modules` or Python virtual environments.
 
 ## Host clipboard access
 
