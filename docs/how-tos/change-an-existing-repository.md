@@ -140,5 +140,9 @@ For more details, see the [Docker documentation on clone mode](https://docs.dock
 
 ## Related tasks
 
+- [Reuse a sandbox for a follow-up](./reuse-a-sandbox-for-a-follow-up.md)
+- [Restart a sandbox and resume work](./restart-a-sandbox.md)
+- [Review sandbox changes in VS Code](./review-sandbox-changes-in-vs-code.md)
+- [Set up VS Code for sandbox review](./set-up-vs-code-for-sandbox-review.md)
 - [Enable web search in Pi](./enable-web-search.md)
 - [Open a web preview](./open-a-web-preview.md)
