@@ -94,8 +94,8 @@ def check(base: str, start: str, single_page: bool) -> int:
                 if target.fragment not in page.ids:
                     failures.append(f"{page_path} -> {href}: anchor missing")
                 continue
-            if not target.path.endswith(".html"):
-                continue  # asset or directory link
+            if not (target.path.endswith(".html") or target.path.endswith("/")):
+                continue  # asset
             checked += 1
             target_path = canonical(target.path)
             linked = load(target_path)
@@ -132,8 +132,11 @@ def main(argv: list[str]) -> int:
         except IndexError:
             print("Missing path after --page.", file=sys.stderr)
             return 2
-        if not start.startswith("/") or not start.endswith(".html"):
-            print("Use an absolute .html path, e.g. /how-tos/preview-documentation.html.", file=sys.stderr)
+        if not start.startswith("/") or not (start.endswith(".html") or start.endswith("/")):
+            print(
+                "Use an absolute .html or / path, e.g. /how-tos/preview-documentation.html or /how-tos/.",
+                file=sys.stderr,
+            )
             return 2
         single_page = True
         del args[index : index + 2]
