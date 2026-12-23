@@ -6,6 +6,12 @@ displayName: Pi packages
 requires:
   - pi
 
+args:
+  packages:
+    default: "npm:@juicesharp/rpiv-ask-user-question"
+    pattern: '^[ ,\t\r\n]*npm:(@[A-Za-z0-9][A-Za-z0-9._-]*/)?[A-Za-z0-9][A-Za-z0-9._-]*(@[A-Za-z0-9][A-Za-z0-9._+-]*)?([ ,\t\r\n]+npm:(@[A-Za-z0-9][A-Za-z0-9._-]*/)?[A-Za-z0-9][A-Za-z0-9._-]*(@[A-Za-z0-9][A-Za-z0-9._+-]*)?)*[ ,\t\r\n]*$'
+    description: npm package sources to install in Pi, separated by spaces, commas, or newlines
+
 capabilities:
   - type: com.docker.sandbox/network-policy@1
     config:
@@ -15,9 +21,19 @@ capabilities:
   - type: com.docker.sandbox/lifecycle@1
     config:
       install:
-        - command: |
-            set -eu
-            cd /home/agent
-            pi install npm:@juicesharp/rpiv-ask-user-question
+        - command:
+            - sh
+            - -c
+            - |
+              set -eu
+              set -f
+              cd /home/agent
+              IFS=$(printf ' ,\t\r\nx')
+              IFS=${IFS%x}
+              for package in $1; do
+                pi install "$package"
+              done
+            - _
+            - "${{ kit.args.packages }}"
           user: agent
           description: Install global Pi packages

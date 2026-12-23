@@ -50,7 +50,7 @@ Review the fresh plan, enter `y` and review any `sbx` approval prompts. In Pi, e
 !python3 -m venv .venv && .venv/bin/python --version
 ```
 
-Expect a clean `main` with `Initialize test project`, the Pi version, the package declared in [the Pi package kit](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-packages/pi-packages.yaml), the `/commit` template from [the prompt template kit](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-prompts/pi-prompts.yaml) (type `/` to see it in the command list), and Python working both directly and in a virtual environment. Add a check specific to the change under test.
+Expect a clean `main` with `Initialize test project`, the Pi version, the packages listed under `args.packages` for [`pi-packages`](../reference/kits.md#pi-package-list) in `sbxenv.global.yaml`, the `/commit` template from [the prompt template kit](https://github.com/ChrisLasar/pi-sandbox-dev-workflow/blob/main/sandbox/pi-prompts/pi-prompts.yaml) (type `/` to see it in the command list), and Python working both directly and in a virtual environment. Add a check specific to the change under test.
 
 Optionally select a model with `/model` under your configured provider and send `Reply only with OK.` This uses the configured provider and may incur charges. Do not paste a key into Pi.
 
