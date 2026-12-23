@@ -5,3 +5,14 @@ Workflows for developers who run agentic development work on their own machines 
 Start with the [documentation](./docs/index.md) or browse the [published site](https://chrislasar.github.io/pi-sandbox-dev-workflow/). The [agent instructions](./AGENTS.md) describe how Pi and GitHub Copilot should work in this repository.
 
 The documentation follows [Diátaxis](https://diataxis.fr/), with separate tutorials, how-to guides, reference, and explanation. To preview this site, see [Contributing and maintenance](./docs/contributing/index.md).
+
+## Install the documentation skills
+
+Run these commands on the host to add this repository’s documentation skills to the [shared `sbx` skill store](https://docs.docker.com/sandboxes-cli/workflows/agent-skills/):
+
+```bash
+sbx skills add github/awesome-copilot --skill documentation-writer
+sbx skills add riekelt/technical-writer --skill technical-writing
+```
+
+Start a new Pi session in a local sandbox with the shared store mounted. To explicitly request a read-only mount when creating a sandbox, set `sandboxOptions.skills: readonly` in `sbxenv.yaml`.

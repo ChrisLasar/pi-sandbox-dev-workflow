@@ -38,7 +38,7 @@ The project template enables only `schemaVersion: "1"`. Its other entries are co
 | --- | --- | --- |
 | `env` | `NODE_ENV: development` | Set environment variables for the project. |
 | `ports` | `sandbox: 5173`, `host: 5173` | Map a sandbox port to a host port. |
-| `kits` | `pi-web-access`, `pi-skills`, a project-specific kit | Load kits for the project. |
+| `kits` | `pi-web-access`, a project-specific kit | Load kits for the project. |
 | `sandboxOptions` | `memory: 4g`, `cpus: 4` | Set sandbox resources. See [personal settings](https://docs.docker.com/sandboxes-cli/configuration/environment-files/#combine-team-defaults-and-personal-settings) for a local override file. |
 
 ## macOS requirements

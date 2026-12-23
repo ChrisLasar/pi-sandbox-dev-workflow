@@ -22,7 +22,7 @@ The examples show how to use `sbx` as one part of a development workflow you can
 
 The [Git-based review workflow](./how-tos/git-based-review-workflow.md) uses a sandbox in clone mode. You start Pi in an isolated sandbox, fetch the resulting commits back to your host repository, review them locally, and push from the host. The guides also show how to [reuse a sandbox for a follow-up](./how-tos/reuse-a-sandbox-for-a-follow-up.md) and [open a web preview](./how-tos/open-a-web-preview.md) of a sandboxed development server in your host browser.
 
-Alongside the guides, the repository provides example environment files and modular [kits](./reference/kits.md). Each kit is a reusable configuration snippet that gives you a quick starting point. Use the examples as they are, adapt them to your project, or build an entirely different configuration. The kit examples cover persistent Pi sessions on the host, Python 3, a `/commit` prompt template, [web search in Pi](./how-tos/enable-web-search.md), and [skills in Pi](./how-tos/install-skills.md).
+Alongside the guides, the repository provides example environment files and modular [kits](./reference/kits.md). Each kit is a reusable configuration snippet that gives you a quick starting point. Use the examples as they are, adapt them to your project, or build an entirely different configuration. The kit examples cover persistent Pi sessions on the host, Python 3, a `/commit` prompt template, and [web search in Pi](./how-tos/enable-web-search.md).
 
 Before installing changes to your global configuration or custom kits, you can validate them with the included smoke-test script. It tests your candidate files in a temporary Git repository and leaves your installed host configuration unchanged.
 
